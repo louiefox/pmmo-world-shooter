@@ -1,11 +1,4 @@
 {
-  "arena": {
-    "label": "Enter the warehouse to join",
-    "offset": [
-      0,
-      0
-    ]
-  },
   "quests": {
     "hidden": true
   },
