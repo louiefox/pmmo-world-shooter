@@ -7,6 +7,6 @@
   "firearm": {
     "damage": 20,
     "speed": 120,
-    "interval_ticks": 6
+    "interval_ticks": 3
   }
 }
