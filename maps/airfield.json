@@ -2,6 +2,9 @@
   "field_limit": 145,
   "sky_color": "416c93",
   "horizon_color": "ffe5c2",
+  "generator": "meadow",
+  "grass_density": 68,
+  "scatter_count": 84,
   "meadow_seed": 28942,
   "landscape": {
     "grass": [
@@ -405,6 +408,6 @@
         -9
       ]
     ],
-    "goal": 10
+    "mode": "team_deathmatch"
   }
 }

@@ -1,0 +1,27 @@
+{
+  "teams": [
+    {
+      "name": "Blue",
+      "color": "5ac6ff"
+    },
+    {
+      "name": "Orange",
+      "color": "ff9360"
+    }
+  ],
+  "assignment": [
+    0,
+    1,
+    0,
+    1
+  ],
+  "min_players": 2,
+  "countdown_seconds": 10,
+  "start_protection": 2,
+  "respawn_protection": 1,
+  "finish_seconds": 5,
+  "reset_on_leave": true,
+  "kill_points": 1,
+  "goal": 10,
+  "scripted_start": false
+}

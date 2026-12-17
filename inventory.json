@@ -1,4 +1,27 @@
 {
+  "layout": {
+    "slots": [
+      "main",
+      "sidearm",
+      "ammo",
+      "grenade",
+      "armor"
+    ],
+    "labels": {
+      "main": "Primary",
+      "title": "Loadout",
+      "pockets": "Supplies"
+    },
+    "pockets": [
+      4,
+      2
+    ],
+    "pack_width": 4,
+    "loot": [
+      4,
+      3
+    ]
+  },
   "starter": [
     {
       "kind": "m4",
