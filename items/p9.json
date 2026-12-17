@@ -5,6 +5,7 @@
   "model": "pistol",
   "tint": "ffdc76",
   "firearm": {
+    "compact": true,
     "damage": 25,
     "speed": 96,
     "interval_ticks": 10

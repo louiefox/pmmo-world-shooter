@@ -38,6 +38,7 @@
     "prefabs/rear_wall.json",
     "prefabs/side_wall.json",
     "scripts/server/arena.luau",
+    "scripts/server/loadout.luau",
     "scripts/shared/rules.luau",
     "scripts/client/scoreboard.luau",
     "vehicle_bases/helicopter.json",
