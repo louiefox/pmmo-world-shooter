@@ -1,0 +1,8 @@
+{
+  "name": "Kevlar Vest",
+  "size": [2, 2],
+  "slot": "armor",
+  "model": "kevlar",
+  "tint": "a8be81",
+  "armor": 4
+}

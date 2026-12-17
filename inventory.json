@@ -8,7 +8,8 @@
       "armor"
     ],
     "labels": {
-      "main": "Primary",
+      "main": "Primary [1]",
+      "sidearm": "Sidearm [2]",
       "title": "Loadout",
       "pockets": "Supplies"
     },
@@ -22,10 +23,19 @@
       3
     ]
   },
+  "replenish_starter": true,
   "starter": [
     {
       "kind": "m4",
       "slot": "main"
+    },
+    {
+      "kind": "p9",
+      "slot": "sidearm"
+    },
+    {
+      "kind": "kevlar",
+      "slot": "armor"
     }
   ]
 }

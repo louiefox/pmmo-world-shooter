@@ -1,0 +1,12 @@
+{
+  "name": "P9 Pistol",
+  "size": [2, 1],
+  "slot": "sidearm",
+  "model": "pistol",
+  "tint": "ffdc76",
+  "firearm": {
+    "damage": 25,
+    "speed": 96,
+    "interval_ticks": 10
+  }
+}

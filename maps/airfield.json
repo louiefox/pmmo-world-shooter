@@ -21,6 +21,9 @@
     ]
   },
   "sound_sets": {
+    "pistol": [
+      "rifle_2"
+    ],
     "rifle": [
       "rifle_1",
       "rifle_2"

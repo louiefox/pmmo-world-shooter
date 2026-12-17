@@ -43,3 +43,25 @@ hook.Add("Draw", "Arena.streak", function()
     draw.rect(16, 86, 164, 34, "111b2bed")
     draw.text(30, 108, "Kill streak   " .. view.data.streak, 15, "ffdc76")
 end)
+
+hook.Add("Draw", "Arena.loadout", function()
+    local gear = view.equipped
+    if not gear or not (gear.main or gear.sidearm or gear.armor) then return end
+    local x = view.width - 180
+    local y = view.height - 100
+    if view.width < 660 then y -= 96 end
+    local mint = "55ebbd"
+    local muted = "95a8bf"
+    draw.rect(x, y, 164, 84, "111b2bed")
+    if view.weapon_slot == "main" then
+        draw.rect(x, y + 5, 3, 22, mint)
+    elseif view.weapon_slot == "sidearm" then
+        draw.rect(x, y + 29, 3, 22, mint)
+    end
+    local main = view.weapon_slot == "main" and mint or muted
+    local sidearm = view.weapon_slot == "sidearm" and mint or muted
+    draw.text(x + 12, y + 21, "[1]   " .. (gear.main and "M4 Carbine" or "Empty"), 14, main)
+    draw.text(x + 12, y + 45, "[2]   " .. (gear.sidearm and "P9 Pistol" or "Empty"), 14, sidearm)
+    draw.line(x + 12, y + 55, x + 152, y + 55, "405068")
+    draw.text(x + 12, y + 74, gear.armor and "Kevlar equipped" or "No armor", 13, gear.armor and white or muted)
+end)

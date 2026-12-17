@@ -1,0 +1,18 @@
+[
+  {"anchor":"weapon","shape":"cube","position":[0,-0.012,0.008],"size":[0.056,0.17,0.073],"rotation":[-0.23,0,0],"color":"262e34"},
+  {"anchor":"weapon","shape":"cube","position":[0,-0.099,0.028],"size":[0.064,0.022,0.082],"rotation":[-0.15,0,0],"color":"48525a","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.054,-0.064],"size":[0.061,0.044,0.235],"color":"38434b"},
+  {"anchor":"weapon","shape":"cube","position":[0,0.005,-0.057],"size":[0.022,0.012,0.085],"color":"38434b","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.025,-0.096],"size":[0.022,0.048,0.012],"rotation":[-0.26,0,0],"color":"38434b","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.027,-0.053],"size":[0.015,0.032,0.011],"rotation":[0.32,0,0],"color":"b39166","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.096,-0.071],"size":[0.067,0.058,0.259],"color":"b59565"},
+  {"anchor":"weapon","shape":"cube","position":[0,0.124,-0.071],"size":[0.053,0.012,0.256],"color":"d6bb8a","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.113,-0.047],"size":[0.069,0.034,0.065],"color":"48525a","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.095,0.037],"size":[0.07,0.047,0.009],"rotation":[0.26,0,0],"color":"745c40","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.095,0.02],"size":[0.07,0.047,0.009],"rotation":[0.26,0,0],"color":"745c40","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.095,0.003],"size":[0.07,0.047,0.009],"rotation":[0.26,0,0],"color":"745c40","ink":false},
+  {"anchor":"weapon","shape":"pole","position":[0,0.095,-0.199],"size":[0.039,0.022,0.039],"rotation":[1.5708,0,0],"color":"262e34","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.138,0.036],"size":[0.054,0.018,0.022],"color":"262e34","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.139,-0.178],"size":[0.013,0.018,0.019],"color":"262e34","ink":false},
+  {"anchor":"weapon","shape":"cube","position":[0,0.143,-0.167],"size":[0.009,0.01,0.005],"color":"ffdc76","glow":true,"ink":false}
+]
