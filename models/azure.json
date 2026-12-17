@@ -1,0 +1,8 @@
+[
+  {"shape":"cube","position":[0,1.65,0],"size":[0.35,3.3,7],"color":"249dff","ink":false},
+  {"shape":"cube","position":[0,0.25,0],"size":[0.4,0.5,7],"color":"263344","ink":false},
+  {"shape":"cube","position":[0,3.27,0],"size":[0.4,0.14,7],"color":"e1eff3","ink":false,"glow":true},
+  {"shape":"cube","position":[0,1.65,-3.4],"size":[0.46,3.3,0.15],"color":"263344","ink":false},
+  {"shape":"cube","position":[0,1.65,0],"size":[0.46,3.3,0.15],"color":"263344","ink":false},
+  {"shape":"cube","position":[0,1.65,3.4],"size":[0.46,3.3,0.15],"color":"263344","ink":false}
+]

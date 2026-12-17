@@ -1,0 +1,410 @@
+{
+  "field_limit": 145,
+  "sky_color": "416c93",
+  "horizon_color": "ffe5c2",
+  "meadow_seed": 28942,
+  "landscape": {
+    "grass": [
+      "496752",
+      "aeb477"
+    ],
+    "trees": [
+      "29473d",
+      "557659"
+    ],
+    "hills": [
+      "4b606b",
+      "878681"
+    ]
+  },
+  "sound_sets": {
+    "rifle": [
+      "rifle_1",
+      "rifle_2"
+    ]
+  },
+  "player_spawns": [
+    [
+      -2,
+      18
+    ],
+    [
+      2,
+      18
+    ],
+    [
+      -5,
+      18
+    ],
+    [
+      5,
+      18
+    ],
+    [
+      -2,
+      21
+    ],
+    [
+      2,
+      21
+    ],
+    [
+      -5,
+      21
+    ],
+    [
+      5,
+      21
+    ],
+    [
+      -2,
+      24
+    ],
+    [
+      2,
+      24
+    ],
+    [
+      -5,
+      24
+    ],
+    [
+      5,
+      24
+    ],
+    [
+      -2,
+      27
+    ],
+    [
+      2,
+      27
+    ],
+    [
+      -5,
+      27
+    ],
+    [
+      5,
+      27
+    ]
+  ],
+  "vehicles": [
+    {
+      "id": "west0",
+      "kind": "scout_helicopter",
+      "x": -16,
+      "z": 18,
+      "yaw": -0.23
+    },
+    {
+      "id": "west1",
+      "kind": "utility_helicopter",
+      "x": -31,
+      "z": 18,
+      "yaw": -0.23
+    },
+    {
+      "id": "east0",
+      "kind": "scout_helicopter",
+      "x": 16,
+      "z": 18,
+      "yaw": 0.23
+    },
+    {
+      "id": "east1",
+      "kind": "utility_helicopter",
+      "x": 31,
+      "z": 18,
+      "yaw": 0.23
+    }
+  ],
+  "objects": [
+    {
+      "prefab": "side_wall",
+      "x": -20,
+      "z": -15
+    },
+    {
+      "prefab": "rear_wall",
+      "x": -10,
+      "z": -30
+    },
+    {
+      "prefab": "front_wall",
+      "x": -11.5,
+      "z": 0
+    },
+    {
+      "prefab": "side_wall",
+      "x": 20,
+      "z": -15
+    },
+    {
+      "prefab": "rear_wall",
+      "x": 10,
+      "z": -30
+    },
+    {
+      "prefab": "front_wall",
+      "x": 11.5,
+      "z": 0
+    },
+    {
+      "prefab": "azure",
+      "x": -12,
+      "z": -22
+    },
+    {
+      "prefab": "azure",
+      "x": -12,
+      "z": -8
+    },
+    {
+      "prefab": "azure",
+      "x": -4,
+      "z": -15
+    },
+    {
+      "prefab": "divider",
+      "x": -6,
+      "z": -24
+    },
+    {
+      "prefab": "divider",
+      "x": -6,
+      "z": -6
+    },
+    {
+      "prefab": "divider",
+      "x": -15,
+      "z": -15
+    },
+    {
+      "prefab": "crate",
+      "x": -8,
+      "z": -18
+    },
+    {
+      "prefab": "crate",
+      "x": -8,
+      "z": -12
+    },
+    {
+      "prefab": "crate",
+      "x": -1.9,
+      "z": -22
+    },
+    {
+      "prefab": "crate",
+      "x": -16,
+      "z": -26
+    },
+    {
+      "prefab": "crate",
+      "x": -16,
+      "z": -4
+    },
+    {
+      "prefab": "ember",
+      "x": 12,
+      "z": -22
+    },
+    {
+      "prefab": "ember",
+      "x": 12,
+      "z": -8
+    },
+    {
+      "prefab": "ember",
+      "x": 4,
+      "z": -15
+    },
+    {
+      "prefab": "divider",
+      "x": 6,
+      "z": -24
+    },
+    {
+      "prefab": "divider",
+      "x": 6,
+      "z": -6
+    },
+    {
+      "prefab": "divider",
+      "x": 15,
+      "z": -15
+    },
+    {
+      "prefab": "crate",
+      "x": 8,
+      "z": -18
+    },
+    {
+      "prefab": "crate",
+      "x": 8,
+      "z": -12
+    },
+    {
+      "prefab": "crate",
+      "x": 1.9,
+      "z": -22
+    },
+    {
+      "prefab": "crate",
+      "x": 16,
+      "z": -26
+    },
+    {
+      "prefab": "crate",
+      "x": 16,
+      "z": -4
+    },
+    {
+      "prefab": "divider",
+      "x": 0,
+      "z": -3.5
+    },
+    {
+      "prefab": "crate",
+      "x": 0,
+      "z": -15
+    }
+  ],
+  "decorations": [
+    {
+      "visual": "landing_pad",
+      "x": -16,
+      "z": 18,
+      "yaw": 0
+    },
+    {
+      "visual": "landing_pad",
+      "x": -31,
+      "z": 18,
+      "yaw": 0
+    },
+    {
+      "visual": "landing_pad",
+      "x": 16,
+      "z": 18,
+      "yaw": 0
+    },
+    {
+      "visual": "landing_pad",
+      "x": 31,
+      "z": 18,
+      "yaw": 0
+    },
+    {
+      "visual": "landing_pad",
+      "x": -105,
+      "z": -92,
+      "yaw": 0
+    },
+    {
+      "visual": "landing_pad",
+      "x": -105,
+      "z": 90,
+      "yaw": 0
+    },
+    {
+      "visual": "landing_pad",
+      "x": 105,
+      "z": -92,
+      "yaw": 0
+    },
+    {
+      "visual": "landing_pad",
+      "x": 105,
+      "z": 90,
+      "yaw": 0
+    },
+    {
+      "visual": "roof",
+      "x": 0,
+      "z": -15,
+      "yaw": 0
+    },
+    {
+      "visual": "floor",
+      "x": 0,
+      "z": -15,
+      "yaw": 0
+    },
+    {
+      "visual": "tarmac",
+      "x": 0,
+      "z": 15,
+      "yaw": 0
+    },
+    {
+      "visual": "apron",
+      "x": -22,
+      "z": 18,
+      "yaw": 0
+    },
+    {
+      "visual": "apron",
+      "x": 22,
+      "z": 18,
+      "yaw": 0
+    },
+    {
+      "visual": "beacon",
+      "x": -111,
+      "z": -92,
+      "yaw": 0
+    },
+    {
+      "visual": "beacon",
+      "x": -111,
+      "z": 90,
+      "yaw": 0
+    },
+    {
+      "visual": "beacon",
+      "x": 111,
+      "z": -92,
+      "yaw": 0
+    },
+    {
+      "visual": "beacon",
+      "x": 111,
+      "z": 90,
+      "yaw": 0
+    }
+  ],
+  "arena": {
+    "bounds": [
+      -20,
+      -30,
+      20,
+      0
+    ],
+    "roof": 8,
+    "exit": [
+      0,
+      5
+    ],
+    "spawns": [
+      [
+        -16,
+        -22
+      ],
+      [
+        16,
+        -22
+      ],
+      [
+        -16,
+        -9
+      ],
+      [
+        16,
+        -9
+      ]
+    ],
+    "goal": 10
+  }
+}

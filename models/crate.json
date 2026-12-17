@@ -1,0 +1,7 @@
+[
+  {"shape":"cube","position":[0,0.8,0],"size":[2.4,1.6,2.4],"color":"ba9057","ink":false},
+  {"shape":"cube","position":[-1,0.8,0],"size":[0.13,1.65,2.44],"color":"263344","ink":false},
+  {"shape":"cube","position":[0,0.8,-1],"size":[2.44,1.65,0.13],"color":"263344","ink":false},
+  {"shape":"cube","position":[1,0.8,0],"size":[0.13,1.65,2.44],"color":"263344","ink":false},
+  {"shape":"cube","position":[0,0.8,1],"size":[2.44,1.65,0.13],"color":"263344","ink":false}
+]

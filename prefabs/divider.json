@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    6,
+    3.2,
+    0.42
+  ],
+  "visual": "divider",
+  "player_radius": 0.36
+}
