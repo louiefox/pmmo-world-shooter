@@ -52,7 +52,7 @@ hook.Add("Step", "Raid.loop", function(tick, players)
             data.lost = true
             p.saved.entry = 0
         elseif entry == 0 and p.zones.hub then
-            if p.zones.gate and not p.seated then
+            if p.zones.gate then
                 if p.inventory_open then
                     data.waiting = true
                 else
@@ -61,20 +61,20 @@ hook.Add("Step", "Raid.loop", function(tick, players)
                     p.saved.entry = entry
                 end
             end
-        elseif entry == 0 and not p.seated then
+        elseif entry == 0 then
             p.reset = "return_pad"
         end
 
         if p.hp > 0 and entry > 0 then
             -- A saved field loadout returns through its insertion point on reconnect.
-            if p.zones.hub and not p.seated then
+            if p.zones.hub then
                 p.reset = entries[entry]
                 p.yaw = p.reset == "north" and math.pi or 0
             end
             data.deployed = true
             closest(p, data)
             local z = p.zones
-            if not p.seated and not p.inventory_open and (z.ex_west or z.ex_east or z.ex_southwest or z.ex_southeast) then
+            if not p.inventory_open and (z.ex_west or z.ex_east or z.ex_southwest or z.ex_southeast) then
                 local finish = holding[p.id] or tick + shared.HOLD * HZ
                 nextHolding[p.id] = finish
                 data.remaining = math.ceil((finish - tick) / HZ)
@@ -93,7 +93,7 @@ hook.Add("Step", "Raid.loop", function(tick, players)
             end
         end
 
-        local hub = p.hp > 0 and not p.seated and not data.deployed and (p.zones.hub or p.reset == "return_pad")
+        local hub = p.hp > 0 and not data.deployed and (p.zones.hub or p.reset == "return_pad")
         p.inventory_panel = hub and stash or nil
         p.can_trade = hub
         p.can_travel = hub
@@ -105,7 +105,7 @@ hook.Add("Step", "Raid.loop", function(tick, players)
         if p.view.deployed then
             p.targets = {}
             for _, other in ipairs(players) do
-                if other.id ~= p.id and other.view.deployed and not other.seated then
+                if other.id ~= p.id and other.view.deployed then
                     p.targets[#p.targets + 1] = other.id
                 end
             end

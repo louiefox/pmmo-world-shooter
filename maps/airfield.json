@@ -95,36 +95,6 @@
       128
     ]
   ],
-  "vehicles": [
-    {
-      "id": "west0",
-      "kind": "scout_helicopter",
-      "x": -16,
-      "z": 18,
-      "yaw": -0.23
-    },
-    {
-      "id": "west1",
-      "kind": "utility_helicopter",
-      "x": -31,
-      "z": 18,
-      "yaw": -0.23
-    },
-    {
-      "id": "east0",
-      "kind": "scout_helicopter",
-      "x": 16,
-      "z": 18,
-      "yaw": 0.23
-    },
-    {
-      "id": "east1",
-      "kind": "utility_helicopter",
-      "x": 31,
-      "z": 18,
-      "yaw": 0.23
-    }
-  ],
   "objects": [
     {
       "prefab": "side_wall",
@@ -419,54 +389,6 @@
   ],
   "decorations": [
     {
-      "visual": "landing_pad",
-      "x": -16,
-      "z": 18,
-      "yaw": 0
-    },
-    {
-      "visual": "landing_pad",
-      "x": -31,
-      "z": 18,
-      "yaw": 0
-    },
-    {
-      "visual": "landing_pad",
-      "x": 16,
-      "z": 18,
-      "yaw": 0
-    },
-    {
-      "visual": "landing_pad",
-      "x": 31,
-      "z": 18,
-      "yaw": 0
-    },
-    {
-      "visual": "landing_pad",
-      "x": -105,
-      "z": -92,
-      "yaw": 0
-    },
-    {
-      "visual": "landing_pad",
-      "x": -105,
-      "z": 90,
-      "yaw": 0
-    },
-    {
-      "visual": "landing_pad",
-      "x": 105,
-      "z": -92,
-      "yaw": 0
-    },
-    {
-      "visual": "landing_pad",
-      "x": 105,
-      "z": 90,
-      "yaw": 0
-    },
-    {
       "visual": "roof",
       "x": 0,
       "z": -15,
@@ -494,30 +416,6 @@
       "visual": "apron",
       "x": 22,
       "z": 18,
-      "yaw": 0
-    },
-    {
-      "visual": "beacon",
-      "x": -111,
-      "z": -92,
-      "yaw": 0
-    },
-    {
-      "visual": "beacon",
-      "x": -111,
-      "z": 90,
-      "yaw": 0
-    },
-    {
-      "visual": "beacon",
-      "x": 111,
-      "z": -92,
-      "yaw": 0
-    },
-    {
-      "visual": "beacon",
-      "x": 111,
-      "z": 90,
       "yaw": 0
     },
     {
