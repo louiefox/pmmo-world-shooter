@@ -1,6 +1,8 @@
 [
   {"anchor":"weapon","shape":"cube","position":[0,-0.012,0.008],"size":[0.056,0.17,0.073],"rotation":[-0.23,0,0],"color":"262e34"},
-  {"anchor":"weapon","shape":"cube","position":[0,-0.099,0.028],"size":[0.064,0.022,0.082],"rotation":[-0.15,0,0],"color":"48525a","ink":false},
+  {"anchor":"magazine","shape":"cube","position":[0,-0.026,0.011],"size":[0.043,0.148,0.056],"rotation":[-0.23,0,0],"color":"657684","ink":false},
+  {"anchor":"magazine","shape":"cube","position":[0,0.048,-0.006],"size":[0.038,0.008,0.05],"rotation":[-0.23,0,0],"color":"d6bb8a","ink":false},
+  {"anchor":"magazine","shape":"cube","position":[0,-0.099,0.028],"size":[0.064,0.022,0.082],"rotation":[-0.15,0,0],"color":"48525a","ink":false},
   {"anchor":"weapon","shape":"cube","position":[0,0.054,-0.064],"size":[0.061,0.044,0.235],"color":"38434b"},
   {"anchor":"weapon","shape":"cube","position":[0,0.005,-0.057],"size":[0.022,0.012,0.085],"color":"38434b","ink":false},
   {"anchor":"weapon","shape":"cube","position":[0,0.025,-0.096],"size":[0.022,0.048,0.012],"rotation":[-0.26,0,0],"color":"38434b","ink":false},

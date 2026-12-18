@@ -1,6 +1,7 @@
 local function reset(tool)
     tool:remove("Camera")
     tool:remove("Reload")
+    tool:remove("Animation")
 end
 ecs.on("Unequipped", {"Firearm"}, reset)
 ecs.on("InputCancelled", {"Firearm"}, reset)
@@ -8,7 +9,10 @@ ecs.on("InputCancelled", {"Firearm"}, reset)
 local function reload(tool)
     local mag = tool:get("Magazine")
     if mag.rounds < mag.capacity and not tool:has("Reload") then
-        tool:set("Reload", {finish = tool:get("ToolInput").tick + mag.reload})
+        local tick = tool:get("ToolInput").tick
+        tool:set("Reload", {finish = tick + mag.reload})
+        tool:set("Animation", {clip = "swap", start = tick, finish = tick + mag.reload})
+        tool:remove("Camera")
     end
 end
 
@@ -25,6 +29,8 @@ ecs.system({"Equipped", "ToolInput", "Firearm", "Magazine"}, function(tool)
         mag.rounds = mag.capacity
         tool:set("Magazine", mag)
         tool:remove("Reload")
+        tool:remove("Animation")
+        if input.secondaryHeld then tool:emit("ResumeAim") end
     end
     local gun = tool:get("Firearm")
     if not triggered or not tool:has("Aim") or input.tick < (gun.ready or 0) then return end

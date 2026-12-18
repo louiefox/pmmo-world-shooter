@@ -3,13 +3,17 @@ ecs.prefab("m4", {
     Model = {id = "rifle"},
     Tool = {shoulder = true, compact = false},
     Automatic = {},
-    Firearm = { damage = 20, interval = 6, spread = 0.012},
+    Firearm = {damage = 20, interval = 6, spread = 0.012},
     Magazine = {rounds = 30, capacity = 30, reload = 105},
     Ballistics = {speed = 120, range = 120},
     Recoil = {kick = 0.65},
-    Rail = {zoom = 2.5},
-    Optic = {zoom = 2.5},
-}, {persist = {"Magazine", "Optic"}, replicate = {"Magazine", "Reload", "Camera", "Rail", "Optic"}})
+    Rail = {scope = "scope", y = 0.204, z = -0.046},
+    Optic = {},
+}, {
+    animations = {swap = shared.magazineChange(-0.128, -0.15, 0.09)},
+    persist = {"Magazine", "Optic"},
+    replicate = {"Magazine", "Reload", "Camera", "Rail", "Optic"},
+})
 
 ecs.system({"Automatic", "ToolInput"}, function(rifle)
     local input = rifle:get("ToolInput")

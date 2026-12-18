@@ -8,7 +8,11 @@ ecs.prefab("p9", {
     Hitscan = {range = 96},
     Recoil = {kick = 1.1},
     Optic = {zoom = 1.2},
-}, {persist = {"Magazine"}, replicate = {"Magazine", "Reload", "Camera"}})
+}, {
+    animations = {swap = shared.magazineChange(-0.105, 0.031, -0.23)},
+    persist = {"Magazine"},
+    replicate = {"Magazine", "Reload", "Camera"},
+})
 
 ecs.on("PrimaryPressed", {"SemiAuto"}, function(pistol)
     pistol:add("Trigger")
