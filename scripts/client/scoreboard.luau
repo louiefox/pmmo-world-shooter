@@ -38,9 +38,9 @@ hook.Add("DrawWorld", "Raid.sign", function(entity)
     if not entity.Sign then return end
     draw.billboard(entity.Sign.height, 4)
     draw.rect(0, 16, 320, 64, "15202afa")
-    if entity.Sign.title == "GUN GAME" then
-        draw.text(62, 61, "GUN", 34, shared.BLUE)
-        draw.text(148, 61, "GAME", 34, shared.ORANGE)
+    if entity.Sign.title == "GUNFIGHT" then
+        draw.text(35, 60, "2v2", 30, shared.BLUE)
+        draw.text(102, 60, "GUNFIGHT", 30, shared.ORANGE)
         return
     end
     draw.text(92, 61, entity.Sign.title, 34, shared.AMBER)
@@ -54,9 +54,9 @@ hook.Add("Draw", "Raid.status", function()
     if view.width < 760 then y = 84 end
     local color = shared.MINT
     local title = "TRADING HUB"
-    local hint = "Tab   Stash     /    Gun Game left    /    Raid ahead"
+    local hint = "Tab   Stash     /    Gunfight left    /    Raid ahead"
     if data.queued then
-        hint = "Gun Game   " .. data.queued .. " queued    /    Join at the left gate"
+        hint = "Gunfight   " .. data.queued .. "/4    /    Join at the left gate"
     end
     if data.lost then
         title = "RAID LOST"
@@ -123,13 +123,12 @@ hook.Add("Draw", "Raid.loadout", function()
         end
     end
     draw.rect(x, y, 164, 106, "111b2bed")
-    if view.data.stage then
+    if view.data.weapon then
         local d = view.data
         local tint = d.team == "Blue" and shared.BLUE or shared.ORANGE
-        draw.text(x + 12, y + 21, "GUN   " .. d.stage .. " / " .. d.stages, 13, tint)
+        draw.text(x + 12, y + 21, "2v2   GUNFIGHT", 13, tint)
         draw.text(x + 12, y + 46, d.weapon, 16, white)
-        draw.rect(x + 12, y + 59, 140, 4, "405068")
-        draw.rect(x + 12, y + 59, 140 * d.stage / d.stages, 4, tint)
+        draw.line(x + 12, y + 59, x + 152, y + 59, "405068")
         draw.text(x + 12, y + 88, "[X]   Leave match", 13, muted)
         return
     end

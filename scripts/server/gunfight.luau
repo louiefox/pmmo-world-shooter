@@ -1,27 +1,37 @@
-local weapons = {"p9", "swift", "m4", "longshot", "hammer"}
-local names = {"P9 Pistol", "Swift SMG", "M4 Carbine", "Longshot DMR", "Hammer .50"}
+local ROUND_SECONDS = 60
+local weapons = {
+    {id = "p9", name = "P9 Pistol"},
+    {id = "swift", name = "Swift SMG"},
+    {id = "m4", name = "M4 Carbine"},
+    {id = "longshot", name = "Longshot DMR"},
+    {id = "hammer", name = "Hammer .50"},
+    {id = "breach", name = "Breach 12"},
+    {id = "viper", name = "Viper Auto"},
+    {id = "atlas", name = "Atlas LMG"},
+}
 local teams = {"Blue", "Orange"}
 local colors = {shared.BLUE, shared.ORANGE}
 local choices = {B = 1, O = 2}
 local members, requests = {}, {}
 local phase, deadline, round = "lobby", 0, 0
-local wins, kills = {0, 0}, {0, 0}
+local wins, alive = {0, 0}, {0, 0}
+local readyAt = 0
 local result = ""
 
 input.bind("B")
 input.bind("O")
 input.bind("X")
-hook.Add("Input", "GunGame.team", function(player, key)
+hook.Add("Input", "Gunfight.team", function(player, key)
     if choices[key] or key == "X" then requests[player.id] = key end
 end)
 
-hook.Add("Start", "GunGame.sign", function()
-    local sign = ecs.find("gungame") or ecs.spawn("gungame")
+hook.Add("Start", "Gunfight.sign", function()
+    local sign = ecs.find("gunfight") or ecs.spawn("gunfight")
     sign:set("Position", {x = -5, z = 116})
-    sign:set("Sign", {title = "GUN GAME", height = 3.94})
+    sign:set("Sign", {title = "GUNFIGHT", height = 3.94})
 end)
 
-function shared.inGunGame(id)
+function shared.inGunfight(id)
     return round > 0 and members[id] ~= nil
 end
 
@@ -37,7 +47,7 @@ end
 
 local function endRound(tick, winner)
     if winner > 0 then wins[winner] += 1 end
-    if round == shared.ROUNDS then
+    if round == shared.ROUNDS or math.max(wins[1], wins[2]) > shared.ROUNDS / 2 then
         finishMatch(tick, leader(wins))
     else
         phase, deadline = "break", tick + 5 * HZ
@@ -45,36 +55,28 @@ local function endRound(tick, winner)
     end
 end
 
--- Ignore bullets still in flight from a previous weapon or after the winning shot.
-hook.Add("WeaponHit", "GunGame.valid", function(_, owner, victim, _, _, weapon)
-    if not shared.inGunGame(victim.id) then return end
+-- Only shots from opponents using this round's weapon can count.
+hook.Add("WeaponHit", "Gunfight.valid", function(_, owner, victim, _, _, weapon)
+    if not shared.inGunfight(victim.id) then return end
     local shooter = members[owner]
     if phase ~= "live" or not shooter or shooter.team == members[victim.id].team
-        or weapon ~= weapons[shooter.stage] then return 0 end
-end)
-
-hook.Add("LethalHit", "GunGame.score", function(tick, owner, victim)
-    local shooter, target = members[owner], members[victim]
-    if phase == "live" and shooter and target and shooter.team ~= target.team then
-        kills[shooter.team] += 1
-        if shooter.stage == #weapons then
-            endRound(tick, shooter.team)
-        else
-            shooter.stage += 1
-        end
-    end
-    -- Other fights on the airfield continue in this tick.
-    return false
+        or weapon ~= weapons[round].id then return 0 end
 end)
 
 local function beginRound(tick)
-    phase, deadline, round = "live", tick + 120 * HZ, round + 1
-    kills = {0, 0}
-    local slots = {0, 0}
+    if round == 0 then
+        -- Deal one shared weapon per round without replacement.
+        for i = 1, shared.ROUNDS do
+            local j = math.random(i, #weapons)
+            weapons[i], weapons[j] = weapons[j], weapons[i]
+        end
+    end
+    readyAt = tick + 1.5 * HZ
+    phase, deadline, round = "live", readyAt + ROUND_SECONDS * HZ, round + 1
+    alive = {0, 0}
     for _, m in pairs(members) do
-        slots[m.team] += 1
-        m.slot = slots[m.team]
-        m.stage = 1
+        alive[m.team] += 1
+        m.slot = alive[m.team]
         m.spawn = true
     end
 end
@@ -93,6 +95,8 @@ end
 
 local function roster(players)
     local present, counts = {}, {0, 0}
+    local health = {0, 0}
+    alive = {0, 0}
     for _, p in ipairs(players) do
         present[p.id] = true
         local m = members[p.id]
@@ -102,6 +106,10 @@ local function roster(players)
             members[p.id] = nil
         elseif m then
             counts[m.team] += 1
+            if p.hp > 0 then
+                alive[m.team] += 1
+                health[m.team] += p.hp
+            end
         end
     end
     for id in pairs(members) do
@@ -113,7 +121,7 @@ local function roster(players)
             if team and atGate(p) and not p.inventory_open then
                 local old = members[p.id]
                 if old and old.team == team then continue end
-                if counts[team] >= 8 then
+                if counts[team] >= 2 then
                     p.notice = teams[team] .. " is full"
                 else
                     if old then counts[old.team] -= 1 end
@@ -124,11 +132,11 @@ local function roster(players)
         end
     end
     requests = {}
-    return counts
+    return counts, health
 end
 
-local function advance(tick, counts, players)
-    local ready = counts[1] > 0 and counts[2] > 0
+local function advance(tick, counts, health, players)
+    local ready = counts[1] == 2 and counts[2] == 2
     if round == 0 then
         if not ready then
             phase = "lobby"
@@ -147,48 +155,50 @@ local function advance(tick, counts, players)
     elseif not ready then
         finishMatch(tick, leader(counts))
         result = result .. " by forfeit"
-    elseif tick >= deadline then
-        if phase == "live" then
-            endRound(tick, leader(kills))
-        else
-            beginRound(tick)
+    elseif phase == "live" then
+        if alive[1] == 0 or alive[2] == 0 or tick >= deadline then
+            local winner = leader(alive)
+            endRound(tick, winner == 0 and leader(health) or winner)
         end
+    elseif tick >= deadline then
+        beginRound(tick)
     end
 end
 
 local function arena(p, m, tick, seconds)
     local blue = m.team == 1
-    if m.spawn or (phase == "live" and p.can_respawn) then
+    if m.spawn then
         p.reset = (blue and "blue" or "orange") .. m.slot
         p.yaw = blue and -math.pi / 2 or math.pi / 2
         m.spawn = false
-        m.ready = tick + 1.5 * HZ
     end
-    local live = phase == "live" and p.hp > 0 and tick >= m.ready
+    local live = phase == "live" and p.hp > 0 and tick >= readyAt
     p.can_fire, p.invulnerable = live, not live
     p.hold_respawn, p.fire_zone = true, "gun_arena"
-    p.loan_tool = weapons[m.stage]
+    p.loan_tool = weapons[round].id
     local status = result
     if phase == "live" then
         if p.hp <= 0 and not p.reset then
-            status = "Respawning..."
+            status = "Eliminated"
         elseif not live then
-            status = "Get ready   " .. math.ceil((m.ready - tick) / HZ)
+            status = "Get ready   " .. math.ceil((readyAt - tick) / HZ)
         else
-            status = m.stage == #weapons and "Final weapon" or "Next   " .. names[m.stage + 1]
+            status = weapons[round].name
         end
     end
     p.view = {
         game = phase, team = teams[m.team], round = round, seconds = seconds,
-        blue = wins[1], orange = wins[2], blueKills = kills[1], orangeKills = kills[2],
-        stage = m.stage, weapon = names[m.stage], status = status, stages = #weapons,
+        blue = wins[1], orange = wins[2], blueAlive = alive[1], orangeAlive = alive[2],
+        weapon = weapons[round].name, status = status,
+        nextWeapon = phase == "break" and weapons[round + 1].name or nil,
     }
 end
 
-function shared.gunStep(tick, players)
-    local counts = roster(players)
-    advance(tick, counts, players)
+function shared.gunfightStep(tick, players)
+    local counts, health = roster(players)
+    advance(tick, counts, health, players)
     local seconds = math.max(0, math.ceil((deadline - tick) / HZ))
+    if phase == "live" and tick < readyAt then seconds = ROUND_SECONDS end
     for _, p in ipairs(players) do
         local m = members[p.id]
         if m then

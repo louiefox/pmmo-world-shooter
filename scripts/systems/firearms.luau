@@ -49,6 +49,20 @@ ecs.on("Fired", {"Hitscan"}, function(tool, gun)
     tool:cast({damage = gun.damage, range = tool:get("Hitscan").range, interval_ticks = gun.interval})
 end)
 
+ecs.on("Fired", {"Buckshot"}, function(tool, gun)
+    local shot = tool:get("Buckshot")
+    local spread = tool:has("Camera") and shot.spread * 0.7 or shot.spread
+    -- One central pellet and a ring of six share the same shell and recoil.
+    tool:cast({damage = gun.damage, range = shot.range, interval_ticks = gun.interval})
+    for i = 1, 6 do
+        local angle = i * math.pi / 3
+        tool:cast({
+            damage = gun.damage, range = shot.range, interval_ticks = gun.interval,
+            yaw = math.cos(angle) * spread, pitch = math.sin(angle) * spread,
+        })
+    end
+end)
+
 ecs.on("Fired", {"Ballistics"}, function(tool, gun)
     local flight = tool:get("Ballistics")
     local spread = tool:has("Camera") and gun.spread / 6 or gun.spread

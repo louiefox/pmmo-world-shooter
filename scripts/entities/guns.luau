@@ -43,3 +43,48 @@ ecs.prefab("hammer", {
     animations = {swap = shared.magazineChange(-0.105, 0.031, -0.23)},
     replicate = {"Magazine", "Reload", "Camera"},
 })
+
+ecs.prefab("breach", {
+    Item = {name = "Breach 12", width = 3, height = 1, slot = "main", tint = "ffb23b"},
+    Model = {id = "breach"},
+    Tool = {shoulder = true, compact = false},
+    SemiAuto = {},
+    Firearm = {damage = 19, interval = 42},
+    Magazine = {rounds = 6, capacity = 6, reload = 110},
+    Buckshot = {range = 44, spread = 0.032},
+    Recoil = {kick = 3.4},
+    Optic = {zoom = 1.2},
+}, {
+    animations = {swap = shared.magazineChange(-0.102, -0.134, 0.05)},
+    replicate = {"Magazine", "Reload", "Camera"},
+})
+
+ecs.prefab("viper", {
+    Item = {name = "Viper Auto", width = 2, height = 1, slot = "sidearm", tint = "b9ed60"},
+    Model = {id = "viper"},
+    Tool = {shoulder = true, compact = true},
+    Automatic = {},
+    Firearm = {damage = 13, interval = 3, spread = 0.048},
+    Magazine = {rounds = 18, capacity = 18, reload = 64},
+    Ballistics = {speed = 92, range = 46},
+    Recoil = {kick = 0.58},
+    Optic = {zoom = 1.1},
+}, {
+    animations = {swap = shared.magazineChange(-0.145, 0.039, -0.23)},
+    replicate = {"Magazine", "Reload", "Camera"},
+})
+
+ecs.prefab("atlas", {
+    Item = {name = "Atlas LMG", width = 4, height = 1, slot = "main", tint = "d5a6ff"},
+    Model = {id = "atlas"},
+    Tool = {shoulder = true, compact = false},
+    Automatic = {},
+    Firearm = {damage = 28, interval = 8, spread = 0.026},
+    Magazine = {rounds = 60, capacity = 60, reload = 180},
+    Ballistics = {speed = 135, range = 120},
+    Recoil = {kick = 1.05},
+    Optic = {zoom = 1.5},
+}, {
+    animations = {swap = shared.magazineChange(-0.093, -0.135, 0)},
+    replicate = {"Magazine", "Reload", "Camera"},
+})

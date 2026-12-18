@@ -21,7 +21,7 @@ local holding = {}
 local cursor = 0
 
 hook.Add("Death", "Raid.loss", function(p)
-    if shared.inGunGame(p.id) then return end
+    if shared.inGunfight(p.id) then return end
     p:save("entry", 0)
     p:notice("Your equipment is on your body.")
 end)
@@ -43,7 +43,7 @@ end
 
 hook.Add("Step", "Raid.loop", function(tick, players)
     local nextHolding = {}
-    local active, queued = shared.gunStep(tick, players)
+    local active, queued = shared.gunfightStep(tick, players)
     for _, p in ipairs(players) do
         if p.view then continue end
         local entry = p.saved.entry or 0

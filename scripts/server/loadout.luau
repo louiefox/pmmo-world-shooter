@@ -3,7 +3,7 @@ input.bind("2")
 input.bind("Q")
 
 local function issueSidearm(player)
-    if shared.inGunGame(player.id) then return end
+    if shared.inGunfight(player.id) then return end
     if player:count("p9") == 0 and player:count("m4") == 0 and player:giveItem("p9", true) then
         player:setActiveTool("sidearm")
     end
