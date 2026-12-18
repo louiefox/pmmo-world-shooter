@@ -1,7 +1,7 @@
 ecs.prefab("swift", {
     Item = {name = "Swift SMG", width = 2, height = 1, slot = "main", tint = "54bbff"},
     Model = {id = "swift"},
-    Tool = {shoulder = true, compact = false},
+    Tool = {shoulder = true, action_key = "R"},
     Automatic = {},
     Firearm = {damage = 16, interval = 4, spread = 0.031},
     Magazine = {rounds = 24, capacity = 24, reload = 72},
@@ -9,6 +9,7 @@ ecs.prefab("swift", {
     Recoil = {kick = 0.48},
     Optic = {zoom = 1.3},
 }, {
+    presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.128, -0.15, 0.09)},
     replicate = {"Magazine", "Reload", "Camera"},
 })
@@ -16,7 +17,7 @@ ecs.prefab("swift", {
 ecs.prefab("longshot", {
     Item = {name = "Longshot DMR", width = 4, height = 1, slot = "main", tint = "54efd1"},
     Model = {id = "longshot"},
-    Tool = {shoulder = true, compact = false},
+    Tool = {shoulder = true, action_key = "R"},
     SemiAuto = {},
     Firearm = {damage = 55, interval = 25},
     Magazine = {rounds = 8, capacity = 8, reload = 112},
@@ -25,6 +26,7 @@ ecs.prefab("longshot", {
     Rail = {scope = "scope", y = 0.204, z = -0.046},
     Optic = {},
 }, {
+    presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.128, -0.15, 0.09)},
     replicate = {"Magazine", "Reload", "Camera", "Rail", "Optic"},
 })
@@ -32,7 +34,7 @@ ecs.prefab("longshot", {
 ecs.prefab("hammer", {
     Item = {name = "Hammer .50", width = 2, height = 1, slot = "sidearm", tint = "ff8354"},
     Model = {id = "hammer"},
-    Tool = {shoulder = true, compact = true},
+    Tool = {shoulder = true, action_key = "R"},
     SemiAuto = {},
     Firearm = {damage = 70, interval = 34},
     Magazine = {rounds = 5, capacity = 5, reload = 90},
@@ -40,6 +42,7 @@ ecs.prefab("hammer", {
     Recoil = {kick = 3.8},
     Optic = {zoom = 1.15},
 }, {
+    presentation = shared.handgun,
     animations = {swap = shared.magazineChange(-0.105, 0.031, -0.23)},
     replicate = {"Magazine", "Reload", "Camera"},
 })
@@ -47,7 +50,7 @@ ecs.prefab("hammer", {
 ecs.prefab("breach", {
     Item = {name = "Breach 12", width = 3, height = 1, slot = "main", tint = "ffb23b"},
     Model = {id = "breach"},
-    Tool = {shoulder = true, compact = false},
+    Tool = {shoulder = true, action_key = "R"},
     SemiAuto = {},
     Firearm = {damage = 19, interval = 42},
     Magazine = {rounds = 6, capacity = 6, reload = 110},
@@ -55,6 +58,7 @@ ecs.prefab("breach", {
     Recoil = {kick = 3.4},
     Optic = {zoom = 1.2},
 }, {
+    presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.102, -0.134, 0.05)},
     replicate = {"Magazine", "Reload", "Camera"},
 })
@@ -62,7 +66,7 @@ ecs.prefab("breach", {
 ecs.prefab("viper", {
     Item = {name = "Viper Auto", width = 2, height = 1, slot = "sidearm", tint = "b9ed60"},
     Model = {id = "viper"},
-    Tool = {shoulder = true, compact = true},
+    Tool = {shoulder = true, action_key = "R"},
     Automatic = {},
     Firearm = {damage = 13, interval = 3, spread = 0.048},
     Magazine = {rounds = 18, capacity = 18, reload = 64},
@@ -70,6 +74,7 @@ ecs.prefab("viper", {
     Recoil = {kick = 0.58},
     Optic = {zoom = 1.1},
 }, {
+    presentation = shared.handgun,
     animations = {swap = shared.magazineChange(-0.145, 0.039, -0.23)},
     replicate = {"Magazine", "Reload", "Camera"},
 })
@@ -77,7 +82,7 @@ ecs.prefab("viper", {
 ecs.prefab("atlas", {
     Item = {name = "Atlas LMG", width = 4, height = 1, slot = "main", tint = "d5a6ff"},
     Model = {id = "atlas"},
-    Tool = {shoulder = true, compact = false},
+    Tool = {shoulder = true, action_key = "R"},
     Automatic = {},
     Firearm = {damage = 28, interval = 8, spread = 0.026},
     Magazine = {rounds = 60, capacity = 60, reload = 180},
@@ -85,6 +90,7 @@ ecs.prefab("atlas", {
     Recoil = {kick = 1.05},
     Optic = {zoom = 1.5},
 }, {
+    presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.093, -0.135, 0)},
     replicate = {"Magazine", "Reload", "Camera"},
 })

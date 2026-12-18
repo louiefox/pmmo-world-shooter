@@ -177,7 +177,12 @@ local function arena(p, m, tick, seconds)
     local live = phase == "live" and p.hp > 0 and tick >= readyAt
     p.can_fire, p.invulnerable = live, not live
     p.hold_respawn, p.fire_zone = true, "gun_arena"
-    p.loan_tool = weapons[round].id
+    p.loadout = {
+        tool = weapons[round].id,
+        hide_equipment = true,
+        lock_inventory = true,
+        keep_on_death = true,
+    }
     local status = result
     if phase == "live" then
         if p.hp <= 0 and not p.reset then
@@ -207,6 +212,7 @@ function shared.gunfightStep(tick, players)
     for _, p in ipairs(players) do
         local m = members[p.id]
         if m then
+            p.band_color = colors[m.team]
             p.color, p.prefix = colors[m.team], teams[m.team] .. "  "
         end
         if m and round > 0 then

@@ -1,7 +1,7 @@
 ecs.prefab("m4", {
     Item = {name = "M4 Carbine", width = 3, height = 1, slot = "main", tint = "55ebbd"},
     Model = {id = "rifle"},
-    Tool = {shoulder = true, compact = false},
+    Tool = {shoulder = true, action_key = "R"},
     Automatic = {},
     Firearm = {damage = 20, interval = 6, spread = 0.012},
     Magazine = {rounds = 30, capacity = 30, reload = 105},
@@ -10,6 +10,7 @@ ecs.prefab("m4", {
     Rail = {scope = "scope", y = 0.204, z = -0.046},
     Optic = {},
 }, {
+    presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.128, -0.15, 0.09)},
     persist = {"Magazine", "Optic"},
     replicate = {"Magazine", "Reload", "Camera", "Rail", "Optic"},

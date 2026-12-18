@@ -16,7 +16,7 @@ local function reload(tool)
     end
 end
 
-ecs.on("ReloadPressed", {"Magazine"}, reload)
+ecs.on("ActionPressed", {"Magazine"}, reload)
 
 ecs.system({"Equipped", "ToolInput", "Firearm", "Magazine"}, function(tool)
     local input = tool:get("ToolInput")

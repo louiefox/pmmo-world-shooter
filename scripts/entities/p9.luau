@@ -1,7 +1,7 @@
 ecs.prefab("p9", {
     Item = {name = "P9 Pistol", width = 2, height = 1, slot = "sidearm", tint = "ffdc76"},
     Model = {id = "pistol"},
-    Tool = {shoulder = true, compact = true},
+    Tool = {shoulder = true, action_key = "R"},
     SemiAuto = {},
     Firearm = {damage = 25, interval = 10},
     Magazine = {rounds = 12, capacity = 12, reload = 76},
@@ -9,6 +9,7 @@ ecs.prefab("p9", {
     Recoil = {kick = 1.1},
     Optic = {zoom = 1.2},
 }, {
+    presentation = shared.handgun,
     animations = {swap = shared.magazineChange(-0.105, 0.031, -0.23)},
     persist = {"Magazine"},
     replicate = {"Magazine", "Reload", "Camera"},

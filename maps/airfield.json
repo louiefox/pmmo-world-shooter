@@ -735,5 +735,6 @@
       "outfit": "fatigues"
     }
   ],
-  "uniform": "fatigues"
+  "uniform": "fatigues",
+  "outfit_covers": {"fatigues": ["torso", "legs", "feet"]}
 }
