@@ -21,6 +21,7 @@ local holding = {}
 local cursor = 0
 
 hook.Add("Death", "Raid.loss", function(p)
+    if shared.inGunGame(p.id) then return end
     p:save("entry", 0)
     p:notice("Your equipment is on your body.")
 end)
@@ -42,8 +43,9 @@ end
 
 hook.Add("Step", "Raid.loop", function(tick, players)
     local nextHolding = {}
-    local active = false
+    local active, queued = shared.gunStep(tick, players)
     for _, p in ipairs(players) do
+        if p.view then continue end
         local entry = p.saved.entry or 0
         local data = {deployed = false}
         p.view = data
@@ -94,6 +96,7 @@ hook.Add("Step", "Raid.loop", function(tick, players)
         end
 
         local hub = p.hp > 0 and not data.deployed and (p.zones.hub or p.reset == "return_pad")
+        if hub and queued > 0 then data.queued = queued end
         p.inventory_panel = hub and stash or nil
         p.can_trade = hub
         p.can_travel = hub

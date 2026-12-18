@@ -20,7 +20,7 @@
     ]
   },
   "scenery": [
-    {"visual":"scrub","origin":[0,0,0],"spread":[145,0,145],"count":7800,"seed":28942,"scale":[0.6,1.35],"yaw":[0,6.283],"shade":0.36,"exclude":[[-21,-31,21,1],[-8,0,8,31],[-38,9,38,27],[-16,104,16,136],[-75,-71,-65,-61],[-75,61,-65,71],[65,-71,75,-61],[65,61,75,71]]},
+    {"visual":"scrub","origin":[0,0,0],"spread":[145,0,145],"count":7800,"seed":28942,"scale":[0.6,1.35],"yaw":[0,6.283],"shade":0.36,"exclude":[[69,105,111,137],[-21,-31,21,1],[-8,0,8,31],[-38,9,38,27],[-16,104,16,136],[-75,-71,-65,-61],[-75,61,-65,71],[65,-71,75,-61],[65,61,75,71]]},
     {"visual":"bluff","origin":[0,0,191],"spread":[187,0,5],"count":20,"seed":160,"scale":[1.2,2.35],"yaw":[0,6.283],"shade":0.42,"shadows":true},
     {"visual":"bluff","origin":[191,0,0],"spread":[5,0,187],"count":20,"seed":161,"scale":[1.2,2.35],"yaw":[0,6.283],"shade":0.42,"shadows":true},
     {"visual":"bluff","origin":[0,0,-191],"spread":[187,0,5],"count":20,"seed":162,"scale":[1.2,2.35],"yaw":[0,6.283],"shade":0.42,"shadows":true},
@@ -33,6 +33,9 @@
     {"visual":"mast","origin":[-149,0,-149],"count":5,"step":[74.5,0,0],"shadows":true}
   ],
   "sound_sets": {
+    "swift": ["rifle_2"],
+    "longshot": ["rifle_1"],
+    "hammer": ["rifle_1"],
     "pistol": [
       "rifle_2"
     ],
@@ -397,9 +400,38 @@
       "prefab": "crate",
       "x": 35,
       "z": -5.5
-    }
+    },
+    {"prefab":"side_wall","x":70,"z":121},
+    {"prefab":"side_wall","x":110,"z":121},
+    {"prefab":"rear_wall","x":80,"z":106},
+    {"prefab":"rear_wall","x":80,"z":136},
+    {"prefab":"azure","x":77,"z":128},
+    {"prefab":"azure","x":77,"z":114},
+    {"prefab":"crate","x":78,"z":121},
+    {"prefab":"crate","x":81,"z":131},
+    {"prefab":"crate","x":81,"z":111},
+    {"prefab":"divider","x":83,"z":125},
+    {"prefab":"divider","x":83,"z":117},
+    {"prefab":"azure","x":86,"z":121},
+    {"prefab":"crate","x":88,"z":130},
+    {"prefab":"crate","x":88,"z":112},
+    {"prefab":"rear_wall","x":100,"z":106},
+    {"prefab":"rear_wall","x":100,"z":136},
+    {"prefab":"ember","x":103,"z":114},
+    {"prefab":"ember","x":103,"z":128},
+    {"prefab":"crate","x":102,"z":121},
+    {"prefab":"crate","x":99,"z":111},
+    {"prefab":"crate","x":99,"z":131},
+    {"prefab":"divider","x":97,"z":117},
+    {"prefab":"divider","x":97,"z":125},
+    {"prefab":"ember","x":94,"z":121},
+    {"prefab":"crate","x":92,"z":112},
+    {"prefab":"crate","x":92,"z":130}
   ],
   "decorations": [
+    {"visual":"gun_gate","x":-5,"z":116,"yaw":0},
+    {"visual":"floor","x":90,"z":121,"yaw":0},
+    {"visual":"roof","x":90,"z":121,"yaw":0},
     {
       "visual": "roof",
       "x": 0,
@@ -492,6 +524,8 @@
     }
   ],
   "zones": {
+    "gun_gate": [-7.35, 114.4, -2.65, 117.6],
+    "gun_arena": [70, 106, 110, 136],
     "warehouse": [
       -20,
       -30,
@@ -542,10 +576,27 @@
     ]
   },
   "roofs": {
+    "gun_arena": 8,
     "warehouse": 8,
     "hub": 8
   },
   "locations": {
+    "blue1": [73, 128],
+    "blue2": [73, 114],
+    "blue3": [73, 125],
+    "blue4": [73, 117],
+    "blue5": [73, 131],
+    "blue6": [73, 111],
+    "blue7": [73, 122],
+    "blue8": [73, 120],
+    "orange1": [107, 114],
+    "orange2": [107, 128],
+    "orange3": [107, 117],
+    "orange4": [107, 125],
+    "orange5": [107, 111],
+    "orange6": [107, 131],
+    "orange7": [107, 120],
+    "orange8": [107, 122],
     "return_pad": [
       0,
       119
@@ -660,7 +711,7 @@
       "title": "Dispatcher",
       "x": -8,
       "z": 122,
-      "greeting": "Walk through the amber gate to deploy. Hold a green pad for five seconds to extract. Death costs everything you carry.",
+      "greeting": "Blue and orange gate for Gun Game. Your gear stays safe there. Amber gate for raids. Hold a green pad for five seconds to extract or lose your gear on death.",
       "color": "f1c2a3",
       "style": 3,
       "beard": false,
