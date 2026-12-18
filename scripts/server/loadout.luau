@@ -34,8 +34,11 @@ hook.Add("Input", "Loadout.switch", function(player, key)
     end
 end)
 
-hook.Add("ProjectileHit", "Loadout.kevlar", function(tick, attacker, victim, part, damage)
-    if part ~= "chest" and part ~= "abdomen" then return end
+hook.Add("ProjectileHit", "Loadout.damage", function(tick, attacker, victim, part, damage)
+    if part == "head" then return damage * 2 end
+    if part ~= "chest" and part ~= "abdomen" then
+        return math.round(damage * 0.75)
+    end
     local vest = victim.equipped.armor
     if vest and vest.kind == "kevlar" then
         return math.max(0, damage - vest.armor)

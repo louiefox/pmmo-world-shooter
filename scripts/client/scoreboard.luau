@@ -1,5 +1,39 @@
 local white = "f0f5ff"
 
+local lastHit = -1
+local flash = 0
+local headshot = false
+local lethal = false
+hook.Add("Update", "Raid.hit", function(dt)
+    flash -= dt
+    local hit = view.hit
+    if hit and hit.tick ~= lastHit then
+        lastHit = hit.tick
+        headshot = hit.part == "head"
+        lethal = hit.lethal
+        flash = 0.22
+        if lethal then flash = 0.36 end
+    end
+end)
+
+hook.Add("Draw", "Raid.hit", function()
+    if flash <= 0 then return end
+    local x = view.width / 2
+    local y = view.height / 2
+    local color = white
+    if headshot then color = shared.AMBER end
+    if lethal then color = "ff524e" end
+    local r = 12 + flash * 16
+    draw.line(x - r, y - r, x - 6, y - 6, color)
+    draw.line(x + r, y - r, x + 6, y - 6, color)
+    draw.line(x - r, y + r, x - 6, y + 6, color)
+    draw.line(x + r, y + r, x + 6, y + 6, color)
+    if headshot then
+        draw.line(x - 5, y - 18, x, y - 23, shared.AMBER)
+        draw.line(x + 5, y - 18, x, y - 23, shared.AMBER)
+    end
+end)
+
 hook.Add("DrawWorld", "Raid.sign", function(entity)
     if not entity.Sign then return end
     draw.billboard(entity.Sign.height, 4)
