@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "p9",
+    "slot": "sidearm"
+  },
+  {
+    "kind": "pack",
+    "slot": "backpack"
+  },
+  {
+    "kind": "radio",
+    "slot": "pockets"
+  },
+  {
+    "kind": "radio",
+    "slot": "pack",
+    "x": 1,
+    "y": 1
+  }
+]

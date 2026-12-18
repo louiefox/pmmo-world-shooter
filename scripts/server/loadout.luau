@@ -44,3 +44,10 @@ hook.Add("ProjectileHit", "Loadout.damage", function(tick, attacker, victim, par
         return math.max(0, damage - vest.armor)
     end
 end)
+
+local stance = {left_thigh = 0, left_shin = 0, left_foot = 0, right_thigh = 1, right_shin = 1, right_foot = 1}
+hook.Add("PartHit", "Loadout.wounds", function(hit)
+    if hit.components.Player then
+        return {mark = true, limp = stance[hit.part], flinch = hit.part == "head" and 0.22 or 0.12}
+    end
+end)
