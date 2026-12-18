@@ -11,7 +11,7 @@ hook.Add("Draw", "Gunfight.score", function()
         draw.rect(x, y, 356, 134, "101b26f5")
         draw.rect(x, y, 178, 3, shared.BLUE)
         draw.rect(x + 178, y, 178, 3, shared.ORANGE)
-        draw.text(x + 16, y + 26, "2v2 GUNFIGHT    /    BEST OF " .. shared.ROUNDS, 16, white)
+        draw.text(x + 16, y + 26, "GUNFIGHT    /    BEST OF " .. shared.ROUNDS, 16, white)
         if d.round > 0 then
             draw.text(x + 16, y + 59, "Match in progress    /    Round " .. d.round, 15, shared.AMBER)
             draw.text(x + 16, y + 88, "Teams open again after the match.", 14, muted)
@@ -19,16 +19,16 @@ hook.Add("Draw", "Gunfight.score", function()
         end
         draw.text(x + 16, y + 49, "One life each. New shared gun every round.", 13, muted)
         draw.text(x + 16, y + 71, "Your gear stays safe. Step off to cancel.", 13, muted)
-        draw.text(x + 16, y + 96, "[B]   Blue    " .. d.blue .. "/2", 16, shared.BLUE)
-        draw.text(x + 184, y + 96, "[O]   Orange    " .. d.orange .. "/2", 16, shared.ORANGE)
-        local text = "Choose a team"
+        draw.text(x + 16, y + 96, "[B]   Blue    " .. d.blue, 16, shared.BLUE)
+        draw.text(x + 184, y + 96, "[O]   Orange    " .. d.orange, 16, shared.ORANGE)
+        local text = "Choose a team   /   Min. 1 per side"
         if d.open then
             text = "Close inventory to join"
         elseif d.team then
-            text = d.team .. "   /   Waiting for players"
+            text = d.team .. "   /   Waiting for an opponent"
             if d.seconds then text = d.team .. "   /   Starting in " .. d.seconds .. "s" end
         elseif d.seconds then
-            text = "Teams full   /   Starting in " .. d.seconds .. "s"
+            text = "Choose a team   /   Starting in " .. d.seconds .. "s"
         end
         draw.text(x + 16, y + 121, text, 14, white)
         return

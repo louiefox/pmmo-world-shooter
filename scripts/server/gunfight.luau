@@ -94,17 +94,22 @@ local function atGate(p)
 end
 
 local function roster(players)
-    local present, counts = {}, {0, 0}
+    local rostered, counts = {}, {0, 0}
     local health = {0, 0}
     alive = {0, 0}
     for _, p in ipairs(players) do
-        present[p.id] = true
         local m = members[p.id]
         if requests[p.id] == "X" and m then
             leave(p)
-        elseif round == 0 and (not atGate(p) or p.inventory_open) then
-            members[p.id] = nil
-        elseif m then
+            continue
+        end
+        if round == 0 then
+            if not atGate(p) or p.inventory_open then continue end
+            local team = choices[requests[p.id]]
+            if team then m = {team = team} end
+        end
+        if m then
+            rostered[p.id] = m
             counts[m.team] += 1
             if p.hp > 0 then
                 alive[m.team] += 1
@@ -112,31 +117,12 @@ local function roster(players)
             end
         end
     end
-    for id in pairs(members) do
-        if not present[id] then members[id] = nil end
-    end
-    if round == 0 then
-        for _, p in ipairs(players) do
-            local team = choices[requests[p.id]]
-            if team and atGate(p) and not p.inventory_open then
-                local old = members[p.id]
-                if old and old.team == team then continue end
-                if counts[team] >= 2 then
-                    p.notice = teams[team] .. " is full"
-                else
-                    if old then counts[old.team] -= 1 end
-                    members[p.id] = {team = team}
-                    counts[team] += 1
-                end
-            end
-        end
-    end
-    requests = {}
+    members, requests = rostered, {}
     return counts, health
 end
 
 local function advance(tick, counts, health, players)
-    local ready = counts[1] == 2 and counts[2] == 2
+    local ready = counts[1] > 0 and counts[2] > 0
     if round == 0 then
         if not ready then
             phase = "lobby"

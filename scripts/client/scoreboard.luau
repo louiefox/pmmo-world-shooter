@@ -39,8 +39,8 @@ hook.Add("DrawWorld", "Raid.sign", function(entity)
     draw.billboard(entity.Sign.height, 4)
     draw.rect(0, 16, 320, 64, "15202afa")
     if entity.Sign.title == "GUNFIGHT" then
-        draw.text(35, 60, "2v2", 30, shared.BLUE)
-        draw.text(102, 60, "GUNFIGHT", 30, shared.ORANGE)
+        draw.text(68, 61, "GUN", 34, shared.BLUE)
+        draw.text(146, 61, "FIGHT", 34, shared.ORANGE)
         return
     end
     draw.text(92, 61, entity.Sign.title, 34, shared.AMBER)
@@ -56,7 +56,7 @@ hook.Add("Draw", "Raid.status", function()
     local title = "TRADING HUB"
     local hint = "Tab   Stash     /    Gunfight left    /    Raid ahead"
     if data.queued then
-        hint = "Gunfight   " .. data.queued .. "/4    /    Join at the left gate"
+        hint = "Gunfight   " .. data.queued .. " queued    /    Join at the left gate"
     end
     if data.lost then
         title = "RAID LOST"
@@ -126,7 +126,7 @@ hook.Add("Draw", "Raid.loadout", function()
     if view.data.weapon then
         local d = view.data
         local tint = d.team == "Blue" and shared.BLUE or shared.ORANGE
-        draw.text(x + 12, y + 21, "2v2   GUNFIGHT", 13, tint)
+        draw.text(x + 12, y + 21, "GUNFIGHT", 13, tint)
         draw.text(x + 12, y + 46, d.weapon, 16, white)
         draw.line(x + 12, y + 59, x + 152, y + 59, "405068")
         draw.text(x + 12, y + 88, "[X]   Leave match", 13, muted)
