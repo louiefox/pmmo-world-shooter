@@ -17,7 +17,7 @@ hook.Add("Update", "Raid.hit", function(dt)
 end)
 
 hook.Add("Draw", "Raid.hit", function()
-    if flash <= 0 then return end
+    if flash <= 0 or view.hudHidden then return end
     local x = view.width / 2
     local y = view.height / 2
     local color = white
@@ -98,6 +98,7 @@ hook.Add("Draw", "Raid.status", function()
 end)
 
 hook.Add("Draw", "Raid.loadout", function()
+    if view.hudHidden then return end
     local gear = view.equipped
     if not gear or not (gear.main or gear.sidearm or gear.armor) then return end
     local x = view.width - 180

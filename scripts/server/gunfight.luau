@@ -17,6 +17,7 @@ local phase, deadline, round = "lobby", 0, 0
 local wins, alive = {0, 0}, {0, 0}
 local readyAt = 0
 local result = ""
+local finalKill, lastKill
 
 input.bind("B")
 input.bind("O")
@@ -46,6 +47,11 @@ local function finishMatch(tick, winner)
 end
 
 local function endRound(tick, winner)
+    -- Step runs before damage. Only the previous tick can have ended this round.
+    if lastKill and lastKill.tick == tick - 1 and alive[lastKill.team] == 0
+        and members[lastKill.subject] and members[lastKill.target] then
+        finalKill = lastKill
+    end
     if winner > 0 then wins[winner] += 1 end
     if round == shared.ROUNDS or math.max(wins[1], wins[2]) > shared.ROUNDS / 2 then
         finishMatch(tick, leader(wins))
@@ -63,6 +69,14 @@ hook.Add("WeaponHit", "Gunfight.valid", function(_, owner, victim, _, _, weapon)
         or weapon ~= weapons[round].id then return 0 end
 end)
 
+hook.Add("LethalHit", "Gunfight.replay", function(tick, owner, victim)
+    local shooter, target = members[owner], members[victim]
+    if phase == "live" and shooter and target and shooter.team ~= target.team then
+        lastKill = {tick = tick, subject = owner, target = victim, team = target.team}
+    end
+    return false
+end)
+
 local function beginRound(tick)
     if round == 0 then
         -- Deal one shared weapon per round without replacement.
@@ -74,6 +88,7 @@ local function beginRound(tick)
     readyAt = tick + 1.5 * HZ
     phase, deadline, round = "live", readyAt + ROUND_SECONDS * HZ, round + 1
     alive = {0, 0}
+    finalKill, lastKill = nil, nil
     for _, m in pairs(members) do
         alive[m.team] += 1
         m.slot = alive[m.team]
@@ -139,6 +154,7 @@ local function advance(tick, counts, health, players)
             phase, round, wins = "lobby", 0, {0, 0}
         end
     elseif not ready then
+        finalKill = nil
         finishMatch(tick, leader(counts))
         result = result .. " by forfeit"
     elseif phase == "live" then
@@ -177,6 +193,9 @@ local function arena(p, m, tick, seconds)
         blue = wins[1], orange = wins[2], blueAlive = alive[1], orangeAlive = alive[2],
         weapon = weapons[round].name, status = status,
         nextWeapon = phase == "break" and weapons[round + 1].name or nil,
+        killTick = finalKill and finalKill.tick,
+        killer = finalKill and finalKill.subject,
+        victim = finalKill and finalKill.target,
     }
 end
 
