@@ -1,5 +1,5 @@
 {
-  "name": "Shooter",
+  "name": "Shooter • Extraction",
   "engine_version": 1,
   "entry_map": "airfield",
   "max_players": 16,
@@ -43,6 +43,20 @@
     "scripts/client/scoreboard.luau",
     "vehicle_bases/helicopter.json",
     "vehicles/scout_helicopter.json",
-    "vehicles/utility_helicopter.json"
+    "vehicles/utility_helicopter.json",
+    "models/pack.json",
+    "models/radio.json",
+    "items/pack.json",
+    "items/radio.json",
+    "mobs/guard.json",
+    "mobs/scout.json",
+    "models/gate.json",
+    "models/extract.json",
+    "models/stall.json",
+    "models/hubwall.json",
+    "prefabs/hubwall.json",
+    "models/concourse.json",
+    "models/fatigues.json",
+    "models/field_case.json"
   ]
 }

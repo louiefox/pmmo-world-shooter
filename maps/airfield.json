@@ -31,68 +31,68 @@
   },
   "player_spawns": [
     [
-      -2,
-      18
+      -3,
+      122
     ],
     [
-      2,
-      18
+      -1,
+      122
     ],
     [
-      -5,
-      18
+      1,
+      122
     ],
     [
-      5,
-      18
+      3,
+      122
     ],
     [
-      -2,
-      21
+      -3,
+      124
     ],
     [
-      2,
-      21
+      -1,
+      124
     ],
     [
-      -5,
-      21
+      1,
+      124
     ],
     [
-      5,
-      21
+      3,
+      124
     ],
     [
-      -2,
-      24
+      -3,
+      126
     ],
     [
-      2,
-      24
+      -1,
+      126
     ],
     [
-      -5,
-      24
+      1,
+      126
     ],
     [
-      5,
-      24
+      3,
+      126
     ],
     [
-      -2,
-      27
+      -3,
+      128
     ],
     [
-      2,
-      27
+      -1,
+      128
     ],
     [
-      -5,
-      27
+      1,
+      128
     ],
     [
-      5,
-      27
+      3,
+      128
     ]
   ],
   "vehicles": [
@@ -275,6 +275,146 @@
       "prefab": "crate",
       "x": 0,
       "z": -15
+    },
+    {
+      "prefab": "hubwall",
+      "x": 0,
+      "z": 105
+    },
+    {
+      "prefab": "hubwall",
+      "x": 0,
+      "z": 135
+    },
+    {
+      "prefab": "side_wall",
+      "x": -15,
+      "z": 120
+    },
+    {
+      "prefab": "side_wall",
+      "x": 15,
+      "z": 120
+    },
+    {
+      "prefab": "crate",
+      "x": -61,
+      "z": -50
+    },
+    {
+      "prefab": "crate",
+      "x": -49,
+      "z": -56
+    },
+    {
+      "prefab": "crate",
+      "x": -49,
+      "z": -58.5
+    },
+    {
+      "prefab": "crate",
+      "x": 52,
+      "z": -46
+    },
+    {
+      "prefab": "crate",
+      "x": 64,
+      "z": -52
+    },
+    {
+      "prefab": "crate",
+      "x": 64,
+      "z": -54.5
+    },
+    {
+      "prefab": "crate",
+      "x": -49,
+      "z": 45
+    },
+    {
+      "prefab": "crate",
+      "x": -37,
+      "z": 39
+    },
+    {
+      "prefab": "crate",
+      "x": -37,
+      "z": 36.5
+    },
+    {
+      "prefab": "crate",
+      "x": 38,
+      "z": 45
+    },
+    {
+      "prefab": "crate",
+      "x": 50,
+      "z": 39
+    },
+    {
+      "prefab": "crate",
+      "x": 50,
+      "z": 36.5
+    },
+    {
+      "prefab": "crate",
+      "x": -6,
+      "z": -41
+    },
+    {
+      "prefab": "crate",
+      "x": 6,
+      "z": -47
+    },
+    {
+      "prefab": "crate",
+      "x": 6,
+      "z": -49.5
+    },
+    {
+      "prefab": "crate",
+      "x": -6,
+      "z": 48
+    },
+    {
+      "prefab": "crate",
+      "x": 6,
+      "z": 42
+    },
+    {
+      "prefab": "crate",
+      "x": 6,
+      "z": 39.5
+    },
+    {
+      "prefab": "crate",
+      "x": -34,
+      "z": 3
+    },
+    {
+      "prefab": "crate",
+      "x": -22,
+      "z": -3
+    },
+    {
+      "prefab": "crate",
+      "x": -22,
+      "z": -5.5
+    },
+    {
+      "prefab": "crate",
+      "x": 23,
+      "z": 3
+    },
+    {
+      "prefab": "crate",
+      "x": 35,
+      "z": -3
+    },
+    {
+      "prefab": "crate",
+      "x": 35,
+      "z": -5.5
     }
   ],
   "decorations": [
@@ -379,23 +519,247 @@
       "x": 111,
       "z": 90,
       "yaw": 0
+    },
+    {
+      "visual": "gate",
+      "x": 0,
+      "z": 108,
+      "yaw": 0
+    },
+    {
+      "visual": "concourse",
+      "x": 0,
+      "z": 120,
+      "yaw": 0
+    },
+    {
+      "visual": "stall",
+      "x": -8,
+      "z": 112,
+      "yaw": 0
+    },
+    {
+      "visual": "stall",
+      "x": 8,
+      "z": 112,
+      "yaw": 0
+    },
+    {
+      "visual": "stall",
+      "x": 8,
+      "z": 122,
+      "yaw": 0
+    },
+    {
+      "visual": "stall",
+      "x": -8,
+      "z": 122,
+      "yaw": 0
+    },
+    {
+      "visual": "extract",
+      "x": -70,
+      "z": -66,
+      "yaw": 0
+    },
+    {
+      "visual": "extract",
+      "x": 70,
+      "z": -66,
+      "yaw": 0
+    },
+    {
+      "visual": "extract",
+      "x": -70,
+      "z": 66,
+      "yaw": 0
+    },
+    {
+      "visual": "extract",
+      "x": 70,
+      "z": 66,
+      "yaw": 0
     }
   ],
   "zones": {
-    "warehouse": [-20, -30, 20, 0]
+    "warehouse": [
+      -20,
+      -30,
+      20,
+      0
+    ],
+    "hub": [
+      -15,
+      105,
+      15,
+      135
+    ],
+    "gate": [
+      -2.3,
+      106,
+      2.3,
+      109
+    ],
+    "raid": [
+      -145,
+      -145,
+      145,
+      104
+    ],
+    "ex_west": [
+      -73.5,
+      -69.5,
+      -66.5,
+      -62.5
+    ],
+    "ex_east": [
+      66.5,
+      -69.5,
+      73.5,
+      -62.5
+    ],
+    "ex_southwest": [
+      -73.5,
+      62.5,
+      -66.5,
+      69.5
+    ],
+    "ex_southeast": [
+      66.5,
+      62.5,
+      73.5,
+      69.5
+    ]
   },
   "roofs": {
-    "warehouse": 8
+    "warehouse": 8,
+    "hub": 8
   },
   "locations": {
-    "spawn1": [-16, -22],
-    "spawn2": [16, -22],
-    "spawn3": [-16, -9],
-    "spawn4": [16, -9],
-    "exit1": [-1.2, 5],
-    "exit2": [-0.4, 5],
-    "exit3": [0.4, 5],
-    "exit4": [1.2, 5],
-    "entrance": [0, 5]
-  }
+    "return_pad": [
+      0,
+      119
+    ],
+    "west": [
+      -68,
+      14
+    ],
+    "east": [
+      68,
+      14
+    ],
+    "south": [
+      0,
+      78
+    ],
+    "north": [
+      0,
+      -78
+    ]
+  },
+  "mobs": {
+    "guard": [
+      [
+        -13,
+        -15
+      ],
+      [
+        13,
+        -15
+      ],
+      [
+        -55,
+        -53
+      ],
+      [
+        58,
+        -49
+      ],
+      [
+        0,
+        45
+      ]
+    ],
+    "scout": [
+      [
+        -28,
+        0
+      ],
+      [
+        29,
+        0
+      ],
+      [
+        -43,
+        42
+      ],
+      [
+        44,
+        42
+      ],
+      [
+        0,
+        -44
+      ],
+      [
+        -83,
+        72
+      ],
+      [
+        85,
+        71
+      ]
+    ]
+  },
+  "npcs": [
+    {
+      "id": "armorer",
+      "title": "Arms dealer",
+      "x": -8,
+      "z": 112,
+      "greeting": "Trade rifles here. Every deployment includes a P9 if you have no gun.",
+      "color": "a06b4f",
+      "style": 0,
+      "shop": true,
+      "beard": true,
+      "outfit": "fatigues"
+    },
+    {
+      "id": "outfitter",
+      "title": "Quartermaster",
+      "x": 8,
+      "z": 112,
+      "greeting": "A patrol pack holds sixteen cells. Stash anything you want to keep safe before deploying.",
+      "color": "e4ac83",
+      "style": 1,
+      "shop": true,
+      "beard": false,
+      "outfit": "fatigues"
+    },
+    {
+      "id": "broker",
+      "title": "Radio broker",
+      "x": 8,
+      "z": 122,
+      "greeting": "I pay 85 credits for field radios. Check pockets and backpacks.",
+      "color": "bc8460",
+      "style": 2,
+      "shop": true,
+      "beard": false,
+      "outfit": "fatigues"
+    },
+    {
+      "id": "briefing",
+      "title": "Dispatcher",
+      "x": -8,
+      "z": 122,
+      "greeting": "Walk through the amber gate to deploy. Hold a green pad for five seconds to extract. Death costs everything you carry.",
+      "color": "f1c2a3",
+      "style": 3,
+      "shop": false,
+      "beard": false,
+      "outfit": "fatigues"
+    }
+  ],
+  "uniform": "fatigues"
 }

@@ -2,6 +2,18 @@ input.bind("1")
 input.bind("2")
 input.bind("Q")
 
+local function issueSidearm(player)
+    if player:count("p9") == 0 and player:count("m4") == 0 and player:giveItem("p9", true) then
+        player:setActiveWeapon("sidearm")
+    end
+end
+
+hook.Add("Join", "Loadout.starter", issueSidearm)
+hook.Add("Respawn", "Loadout.recovery", issueSidearm)
+hook.Add("ZoneEnter", "Loadout.supply", function(player, zone)
+    if zone == "raid" then issueSidearm(player) end
+end)
+
 local function readyWeapon(player)
     if player.active_weapon then return end
     if not player:setActiveWeapon("main") then

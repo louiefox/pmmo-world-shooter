@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    30,
+    8,
+    0.5
+  ],
+  "visual": "hubwall",
+  "player_radius": 0.36
+}

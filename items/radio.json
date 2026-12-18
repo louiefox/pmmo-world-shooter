@@ -1,0 +1,9 @@
+{
+  "name": "Field Radio",
+  "model": "radio",
+  "size": [
+    1,
+    1
+  ],
+  "tint": "ffa446"
+}

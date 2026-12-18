@@ -1,0 +1,22 @@
+[
+  {"anchor":"body","shape":"profile","profile":[[0.02,0.393,0.26,0],[0.26,0.385,0.255,0],[0.43,0.45,0.29,0],[0.5,0.37,0.238,0],[0.535,0.19,0.17,0]],"sides":12,"color":"485760","size":[1,1,1]},
+  {"anchor":"body","shape":"plate","position":[0,0.008,0],"size":[0.395,0.202,0.29],"color":"303d47","ink":false},
+  {"anchor":"body","shape":"plate","position":[0,0.081,0],"size":[0.407,0.066,0.289],"color":"1e2931","ink":false},
+  {"anchor":"body","shape":"cube","position":[0,0.08,-0.147],"size":[0.091,0.057,0.01],"color":"b49f72","ink":false},
+  {"anchor":"arms0","shape":"plate","position":[0,-0.105,0],"size":[0.17,0.354,0.196],"color":"485760","ink":false},
+  {"anchor":"arms0","shape":"plate","position":[0,-0.243,0],"size":[0.179,0.076,0.2],"color":"303d47","ink":false},
+  {"anchor":"thighs0","shape":"plate","position":[0,0,0],"size":[0.19,0.41,0.205],"color":"303d47","ink":false},
+  {"anchor":"thighs0","shape":"plate","position":[-0.101,-0.02,0.004],"size":[0.048,0.14,0.16],"color":"42515b","ink":false},
+  {"anchor":"knees0","shape":"round","position":[0,0,0],"size":[0.16,0.15,0.17],"color":"22303b","ink":false},
+  {"anchor":"shins0","shape":"plate","position":[0,0,0],"size":[0.155,0.405,0.183],"color":"36444e","ink":false},
+  {"anchor":"shins0","shape":"pole","position":[0,-0.125,0],"size":[0.157,0.18,0.187],"color":"17222b","ink":false},
+  {"anchor":"feet0","shape":"plate","position":[0,-0.02,-0.046],"size":[0.17,0.105,0.267],"color":"17222b","ink":false},
+  {"anchor":"arms1","shape":"plate","position":[0,-0.105,0],"size":[0.17,0.354,0.196],"color":"485760","ink":false},
+  {"anchor":"arms1","shape":"plate","position":[0,-0.243,0],"size":[0.179,0.076,0.2],"color":"303d47","ink":false},
+  {"anchor":"thighs1","shape":"plate","position":[0,0,0],"size":[0.19,0.41,0.205],"color":"303d47","ink":false},
+  {"anchor":"thighs1","shape":"plate","position":[0.101,-0.02,0.004],"size":[0.048,0.14,0.16],"color":"42515b","ink":false},
+  {"anchor":"knees1","shape":"round","position":[0,0,0],"size":[0.16,0.15,0.17],"color":"22303b","ink":false},
+  {"anchor":"shins1","shape":"plate","position":[0,0,0],"size":[0.155,0.405,0.183],"color":"36444e","ink":false},
+  {"anchor":"shins1","shape":"pole","position":[0,-0.125,0],"size":[0.157,0.18,0.187],"color":"17222b","ink":false},
+  {"anchor":"feet1","shape":"plate","position":[0,-0.02,-0.046],"size":[0.17,0.105,0.267],"color":"17222b","ink":false}
+]

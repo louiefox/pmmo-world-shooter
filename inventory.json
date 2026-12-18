@@ -1,17 +1,18 @@
 {
+  "drop_on_death": true,
+  "credits": 240,
   "layout": {
     "slots": [
       "main",
       "sidearm",
-      "ammo",
-      "grenade",
-      "armor"
+      "armor",
+      "backpack"
     ],
     "labels": {
       "main": "Primary [1]",
       "sidearm": "Sidearm [2]",
       "title": "Loadout",
-      "pockets": "Supplies"
+      "pockets": "Pockets"
     },
     "pockets": [
       4,
@@ -23,19 +24,43 @@
       3
     ]
   },
-  "replenish_starter": true,
   "starter": [
-    {
-      "kind": "m4",
-      "slot": "main"
-    },
     {
       "kind": "p9",
       "slot": "sidearm"
+    }
+  ],
+  "offers": [
+    {
+      "kind": "m4",
+      "buy": 320,
+      "sell": 140,
+      "vendor": "armorer"
+    },
+    {
+      "kind": "p9",
+      "buy": 60,
+      "sell": 0,
+      "vendor": "armorer",
+      "keep_last": true
     },
     {
       "kind": "kevlar",
-      "slot": "armor"
+      "buy": 170,
+      "sell": 75,
+      "vendor": "outfitter"
+    },
+    {
+      "kind": "pack",
+      "buy": 90,
+      "sell": 40,
+      "vendor": "outfitter"
+    },
+    {
+      "kind": "radio",
+      "buy": 130,
+      "sell": 85,
+      "vendor": "broker"
     }
   ]
 }

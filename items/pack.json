@@ -1,0 +1,11 @@
+{
+  "name": "Patrol Pack",
+  "model": "pack",
+  "slot": "backpack",
+  "pack_rows": 4,
+  "size": [
+    2,
+    2
+  ],
+  "tint": "abbc86"
+}

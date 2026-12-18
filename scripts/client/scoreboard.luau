@@ -1,50 +1,61 @@
 local white = "f0f5ff"
 
-hook.Add("Draw", "Arena.scoreboard", function()
-    local game = view.data
-    if game.count == nil then return end
-    local left = view.width / 2 - 174
-    local top = 16
-    if view.width <= 710 then top = 86 end
-    draw.rect(left, top, 348, 70, "111b2bed")
-    draw.text(left + 16, top + 24, "BLUE   " .. game.blue, 16, shared.BLUE)
-    draw.text(left + 155, top + 24, game.count .. "/" .. game.capacity, 14, white)
-    draw.text(left + 232, top + 24, "ORANGE   " .. game.orange, 16, shared.ORANGE)
-    draw.line(left + 16, top + 34, left + 332, top + 34, "405068")
+hook.Add("DrawWorld", "Raid.sign", function(entity)
+    if not entity.Sign then return end
+    draw.billboard(entity.Sign.height, 4)
+    draw.rect(0, 16, 320, 64, "15202afa")
+    draw.text(92, 61, entity.Sign.title, 34, shared.AMBER)
+end)
 
-    local message = "Enter the warehouse to join"
-    local color = white
-    if game.winner then
-        message = game.winner .. " wins!"
-        color = game.winner == "Blue" and shared.BLUE or shared.ORANGE
-    elseif game.team then
-        color = game.team == 1 and shared.BLUE or shared.ORANGE
-        message = "First to " .. shared.GOAL
-        if game.countdown > 0 then
-            message = "Starts in " .. game.countdown .. "s"
-        elseif not game.active then
-            message = "Waiting for opponent"
-        elseif game.shield then
-            message = "Spawn protection"
+hook.Add("Draw", "Raid.status", function()
+    local data = view.data
+    if data.deployed == nil then return end
+    local x = view.width / 2 - 178
+    local y = 16
+    if view.width < 760 then y = 84 end
+    local color = shared.MINT
+    local title = "TRADING HUB"
+    local hint = "Tab   Stash and trade     /     Amber gate to deploy"
+    if data.lost then
+        title = "RAID LOST"
+        hint = "Returning to the trading hub"
+        color = "ff8369"
+    elseif data.waiting then
+        title = "DEPLOYMENT"
+        hint = "Close inventory to deploy"
+        color = shared.AMBER
+    elseif data.deployed then
+        title = "AIRFIELD    /    PvPvE"
+        color = shared.AMBER
+        local east = data.dx >= 0 and " E" or " W"
+        local north = data.dz >= 0 and " S" or " N"
+        hint = "Extract   " .. data.distance .. " m    /   " .. math.abs(data.dx) .. east .. "   " .. math.abs(data.dz) .. north
+        if data.remaining == nil then
+            local r = 17 / math.max(1, data.distance)
+            local right = data.dx * math.cos(view.yaw) - data.dz * math.sin(view.yaw)
+            local behind = data.dx * math.sin(view.yaw) + data.dz * math.cos(view.yaw)
+            draw.circle(x + 322, y + 34, 24, "344557")
+            draw.circle(x + 322, y + 34, 22, "152331")
+            draw.circle(x + 322, y + 34, 3, white)
+            draw.line(x + 322, y + 30, x + 322, y + 22, white)
+            draw.circle(x + 322 + right * r, y + 34 + behind * r, 4, shared.MINT)
         end
-        message = (game.team == 1 and "BLUE" or "ORANGE") .. "   /   " .. message
-    elseif game.active then
-        message = "Match in progress"
-    elseif game.count >= game.capacity then
-        message = "Arena full"
-    elseif game.countdown > 0 then
-        message ..= "   /   " .. game.countdown .. "s"
+        if data.remaining ~= nil then
+            title = "EXTRACTING     " .. data.remaining .. "s"
+            color = shared.MINT
+            hint = "Stay on the pad with inventory closed"
+        end
     end
-    draw.text(left + 16, top + 57, message, 15, color)
+    draw.rect(x, y, 356, 68, "101b26ee")
+    draw.rect(x, y, 4, 68, color)
+    draw.text(x + 16, y + 25, title, 16, color)
+    draw.text(x + 16, y + 50, hint, 13, white)
+    if data.progress then
+        draw.rect(x, y + 64, 356 * data.progress, 4, color)
+    end
 end)
 
-hook.Add("Draw", "Arena.streak", function()
-    if (view.data.streak or 0) <= 1 then return end
-    draw.rect(16, 86, 164, 34, "111b2bed")
-    draw.text(30, 108, "Kill streak   " .. view.data.streak, 15, "ffdc76")
-end)
-
-hook.Add("Draw", "Arena.loadout", function()
+hook.Add("Draw", "Raid.loadout", function()
     local gear = view.equipped
     if not gear or not (gear.main or gear.sidearm or gear.armor) then return end
     local x = view.width - 180

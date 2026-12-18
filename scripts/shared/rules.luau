@@ -1,3 +1,3 @@
-shared.BLUE = "5ac6ff"
-shared.ORANGE = "ff9360"
-shared.GOAL = 10
+shared.HOLD = 5
+shared.MINT = "54efd1"
+shared.AMBER = "ffb23b"

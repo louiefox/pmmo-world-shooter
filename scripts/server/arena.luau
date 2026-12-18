@@ -1,157 +1,116 @@
-local rules = {
-    zone = "warehouse",
-    teams = {
-        {name = "Blue", label = "BLUE", color = shared.BLUE},
-        {name = "Orange", label = "ORANGE", color = shared.ORANGE},
-    },
-    slots = {
-        {team = 1, spawn = "spawn1", exit = "exit1", yaw = -math.pi / 2},
-        {team = 2, spawn = "spawn2", exit = "exit2", yaw = math.pi / 2},
-        {team = 1, spawn = "spawn3", exit = "exit3", yaw = -math.pi / 2},
-        {team = 2, spawn = "spawn4", exit = "exit4", yaw = math.pi / 2},
-    },
-    entrance = "entrance",
-    min_players = 2,
-    countdown_seconds = 10,
-    start_protection = 2,
-    respawn_protection = 1,
-    finish_seconds = 5,
-}
+local stash = inventory.defineGrid("stash", {
+    title = "Personal stash",
+    hint = "Stored gear stays here when you die",
+    width = 5,
+    height = 8,
+    persistent = true,
+})
 
-local capacity = #rules.slots
-local members = {}
-local score = {0, 0}
-local startsAt, endsAt, winner
-local active = false
-
-hook.Add("Join", "Arena.welcome", function(player)
-    player:notice("Warehouse arena for up to " .. capacity .. " players")
+local entries = {"west", "east", "north", "south"}
+local resupply = 0
+hook.Add("Update", "Raid.supplies", function(dt)
+    resupply -= dt
+    if resupply > 0 then return end
+    resupply = 180
+    loot.spawn("Signal case", "field_case", -46, 43, {"radio", "radio", "p9"}, 179)
+    loot.spawn("Signal case", "field_case", 46, 43, {"radio", "radio", "p9"}, 179)
+    loot.spawn("Weapons case", "field_case", 0, -26, {"m4", "radio"}, 179)
 end)
 
-hook.Add("LethalHit", "Arena.score", function(tick, owner, victim)
-    for _, member in ipairs(members) do
-        if member.id == victim then
-            member.streak = 0
-        elseif member.id == owner then
-            member.streak += 1
-            local team = member.team
-            score[team] += 1
-            if score[team] >= shared.GOAL then
-                winner = rules.teams[team]
-                endsAt = tick + rules.finish_seconds * HZ
-            end
-        end
-    end
-    if winner then return true end
+local holding = {}
+local cursor = 0
+
+hook.Add("Death", "Raid.loss", function(p)
+    p:save("entry", 0)
+    p:notice("Your equipment is on your body.")
 end)
 
-local function enter(player)
-    if active or #members == capacity then
-        player.reset = rules.entrance
-        player.notice = active and "Match in progress" or "Arena full"
-        return
-    end
-    local slot = rules.slots[#members + 1]
-    members[#members + 1] = {id = player.id, team = slot.team, streak = 0, shield = 0}
+hook.Add("Start", "Raid.signs", function()
+    local gate = ecs.find("deployment") or ecs.spawn("deployment")
+    gate:set("Position", {x = 0, z = 108})
+    gate:set("Sign", {title = "DEPLOY", height = 3.94})
+end)
+
+local function closest(p, data)
+    local x = p.x < 0 and -70 or 70
+    local z = p.z < 0 and -66 or 66
+    local dx, dz = x - p.x, z - p.z
+    data.distance = math.ceil(math.sqrt(dx * dx + dz * dz))
+    data.dx = math.floor(dx)
+    data.dz = math.floor(dz)
 end
 
-local function update(tick, players)
-    local byId = {}
-    for _, player in ipairs(players) do
-        byId[player.id] = player
-    end
-    if endsAt and tick >= endsAt then
-        for _, member in ipairs(members) do
-            local player = byId[member.id]
-            if player then
-                player.reset = member.slot.exit
+hook.Add("Step", "Raid.loop", function(tick, players)
+    local nextHolding = {}
+    local active = false
+    for _, p in ipairs(players) do
+        local entry = p.saved.entry or 0
+        local data = {deployed = false}
+        p.view = data
+        p.occlude = true
+        if p.hp <= 0 then
+            data.lost = true
+            p.saved.entry = 0
+        elseif entry == 0 and p.zones.hub then
+            if p.zones.gate and not p.seated then
+                if p.inventory_open then
+                    data.waiting = true
+                else
+                    cursor = cursor % #entries + 1
+                    entry = cursor
+                    p.saved.entry = entry
+                end
+            end
+        elseif entry == 0 and not p.seated then
+            p.reset = "return_pad"
+        end
+
+        if p.hp > 0 and entry > 0 then
+            -- A saved field loadout returns through its insertion point on reconnect.
+            if p.zones.hub and not p.seated then
+                p.reset = entries[entry]
+                p.yaw = p.reset == "north" and math.pi or 0
+            end
+            data.deployed = true
+            closest(p, data)
+            local z = p.zones
+            if not p.seated and not p.inventory_open and (z.ex_west or z.ex_east or z.ex_southwest or z.ex_southeast) then
+                local finish = holding[p.id] or tick + shared.HOLD * HZ
+                nextHolding[p.id] = finish
+                data.remaining = math.ceil((finish - tick) / HZ)
+                data.progress = 1 - (finish - tick) / (shared.HOLD * HZ)
+                if tick >= finish then
+                    p.reset = "return_pad"
+                    p.yaw = 0
+                    p.saved.entry = 0
+                    p.notice = "Extracted. Loadout secured."
+                    data.deployed = false
+                    data.progress = nil
+                    nextHolding[p.id] = nil
+                end
+            elseif holding[p.id] then
+                p.notice = "Extraction interrupted"
             end
         end
-        members, score = {}, {0, 0}
-        active, winner, endsAt = false, nil, nil
-        return
-    end
 
-    local present, remaining = {}, {}
-    for _, member in ipairs(members) do
-        local player = byId[member.id]
-        if player and player.zones[rules.zone] and not player.seated then
-            remaining[#remaining + 1] = member
-            present[member.id] = true
-        end
+        local hub = p.hp > 0 and not p.seated and not data.deployed and (p.zones.hub or p.reset == "return_pad")
+        p.inventory_panel = hub and stash or nil
+        p.can_trade = hub
+        p.can_travel = hub
+        p.can_fire = data.deployed
+        p.invulnerable = not data.deployed
+        active = active or data.deployed
     end
-    if #remaining < #members and not winner then
-        active, score = false, {0, 0}
-        for i, member in ipairs(remaining) do
-            member.team = rules.slots[i].team
-            member.shield, member.streak = 0, 0
-        end
-    end
-    members = remaining
-    for _, player in ipairs(players) do
-        if not present[player.id] and player.hp > 0 and not player.seated and player.zones[rules.zone] then
-            enter(player)
-        end
-    end
-
-    local starting = false
-    if not active then
-        if #members < rules.min_players then
-            startsAt = nil
-        else
-            startsAt = startsAt or tick + rules.countdown_seconds * HZ
-            if tick >= startsAt then
-                active, starting, startsAt = true, true, nil
-            end
-        end
-    end
-    for i, member in ipairs(members) do
-        local player = byId[member.id]
-        player.hold_respawn = true
-        if starting or player.can_respawn then
-            member.slot = rules.slots[i]
-            player.reset = member.slot.spawn
-            if starting then
-                player.yaw = member.slot.yaw
-            end
-            local protection = starting and rules.start_protection or rules.respawn_protection
-            member.shield = tick + math.ceil(protection * HZ)
-            member.streak = 0
-        end
-    end
-end
-
-hook.Add("Step", "Arena.round", function(tick, players)
-    update(tick, players)
-    local roster = {}
-    for _, member in ipairs(members) do
-        roster[member.id] = member
-    end
-    local seconds = startsAt and math.ceil((startsAt - tick) / HZ) or 0
-    for _, player in ipairs(players) do
-        local member = roster[player.id]
-        local protected = member and tick < member.shield
-        player.occlude = true
-        player.view = {
-            blue = score[1], orange = score[2], count = #members, capacity = capacity,
-            active = active, countdown = seconds, winner = winner and winner.name,
-            team = member and member.team, shield = protected, streak = member and member.streak,
-        }
-        if member then
-            local team = rules.teams[member.team]
-            player.color = team.color
-            player.prefix = team.label .. "  "
-            player.suffix = protected and "  +" or ""
-            if active and not winner and not protected then
-                player.fire_zone = rules.zone
-                player.targets = {}
-                for _, other in ipairs(members) do
-                    if other.team ~= member.team and tick >= other.shield then
-                        player.targets[#player.targets + 1] = other.id
-                    end
+    for _, p in ipairs(players) do
+        if p.view.deployed then
+            p.targets = {}
+            for _, other in ipairs(players) do
+                if other.id ~= p.id and other.view.deployed and not other.seated then
+                    p.targets[#p.targets + 1] = other.id
                 end
             end
         end
     end
-    if active then return true end
+    holding = nextHolding
+    return active
 end)

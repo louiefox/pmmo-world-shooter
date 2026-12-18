@@ -1,0 +1,17 @@
+[
+  {"shape":"cube","position":[0,0.045,0],"size":[7,0.08,7],"color":"24313c","ink":false},
+  {"shape":"cube","position":[-3.4,0.105,0],"size":[0.18,0.07,7],"color":"54efd1","ink":false,"glow":true},
+  {"shape":"cube","position":[0,0.105,-3.4],"size":[7,0.07,0.18],"color":"54efd1","ink":false,"glow":true},
+  {"shape":"cube","position":[0,0.12,0],"size":[4,0.08,0.48],"color":"54efd1","ink":false,"glow":true,"rotation":[0,-0.785,0]},
+  {"shape":"cube","position":[-3.6,1.5,-3.6],"size":[0.22,3,0.22],"color":"435363","ink":false},
+  {"shape":"cube","position":[-3.6,3.8,-3.6],"size":[0.19,1.8,0.19],"color":"54efd1","ink":false,"glow":true},
+  {"shape":"cube","position":[-3.6,1.5,3.6],"size":[0.22,3,0.22],"color":"435363","ink":false},
+  {"shape":"cube","position":[-3.6,3.8,3.6],"size":[0.19,1.8,0.19],"color":"54efd1","ink":false,"glow":true},
+  {"shape":"cube","position":[3.4,0.105,0],"size":[0.18,0.07,7],"color":"54efd1","ink":false,"glow":true},
+  {"shape":"cube","position":[0,0.105,3.4],"size":[7,0.07,0.18],"color":"54efd1","ink":false,"glow":true},
+  {"shape":"cube","position":[0,0.12,0],"size":[4,0.08,0.48],"color":"54efd1","ink":false,"glow":true,"rotation":[0,0.785,0]},
+  {"shape":"cube","position":[3.6,1.5,-3.6],"size":[0.22,3,0.22],"color":"435363","ink":false},
+  {"shape":"cube","position":[3.6,3.8,-3.6],"size":[0.19,1.8,0.19],"color":"54efd1","ink":false,"glow":true},
+  {"shape":"cube","position":[3.6,1.5,3.6],"size":[0.22,3,0.22],"color":"435363","ink":false},
+  {"shape":"cube","position":[3.6,3.8,3.6],"size":[0.19,1.8,0.19],"color":"54efd1","ink":false,"glow":true}
+]

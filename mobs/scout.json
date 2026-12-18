@@ -1,0 +1,50 @@
+{
+  "name": "Scavenger",
+  "health": 75,
+  "xp": 0,
+  "respawn_seconds": 90,
+  "leash": 24,
+  "temperament": "aggressive",
+  "behavior": {
+    "type": "humanoid",
+    "loadout": [
+      {
+        "kind": "p9",
+        "slot": "sidearm"
+      },
+      {
+        "kind": "pack",
+        "slot": "backpack"
+      },
+      {
+        "kind": "radio",
+        "slot": "pockets"
+      },
+      {
+        "kind": "radio",
+        "slot": "pack",
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "weapon": "sidearm",
+    "aggro_radius": 24,
+    "preferred_range": 10,
+    "speed": 3.4,
+    "reaction_seconds": 1.15,
+    "spread": 0.085,
+    "burst": 2,
+    "pause_seconds": 1.7,
+    "corpse_seconds": 180,
+    "patrol": [
+      [
+        -3,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  }
+}
