@@ -2,24 +2,36 @@
   "field_limit": 145,
   "sky_color": "416c93",
   "horizon_color": "ffe5c2",
-  "generator": "meadow",
-  "grass_density": 68,
-  "scatter_count": 84,
-  "meadow_seed": 28942,
-  "landscape": {
-    "grass": [
-      "496752",
-      "aeb477"
-    ],
-    "trees": [
-      "29473d",
-      "557659"
-    ],
-    "hills": [
-      "4b606b",
-      "878681"
+  "ground_color": "676f52",
+  "environment": {
+    "margin": 90,
+    "variation": "b3a576",
+    "noise_scale": 58,
+    "fog_color": "a3b1b3",
+    "fog_density": 0.005,
+    "ambient_color": "c3d5e1",
+    "sun_color": "ffe8c2",
+    "sun_rotation": [-0.94,0.4],
+    "clouds": 0.55,
+    "patches": [
+      {"center":[0,15],"size":[78,19],"color":"8d8472","feather":2},
+      {"center":[0,65],"size":[10,74],"color":"ad9975","feather":2.5},
+      {"center":[0,120],"size":[35,35],"color":"988b71","feather":1.6}
     ]
   },
+  "scenery": [
+    {"visual":"scrub","origin":[0,0,0],"spread":[145,0,145],"count":7800,"seed":28942,"scale":[0.6,1.35],"yaw":[0,6.283],"shade":0.36,"exclude":[[-21,-31,21,1],[-8,0,8,31],[-38,9,38,27],[-16,104,16,136],[-75,-71,-65,-61],[-75,61,-65,71],[65,-71,75,-61],[65,61,75,71]]},
+    {"visual":"bluff","origin":[0,0,191],"spread":[187,0,5],"count":20,"seed":160,"scale":[1.2,2.35],"yaw":[0,6.283],"shade":0.42,"shadows":true},
+    {"visual":"bluff","origin":[191,0,0],"spread":[5,0,187],"count":20,"seed":161,"scale":[1.2,2.35],"yaw":[0,6.283],"shade":0.42,"shadows":true},
+    {"visual":"bluff","origin":[0,0,-191],"spread":[187,0,5],"count":20,"seed":162,"scale":[1.2,2.35],"yaw":[0,6.283],"shade":0.42,"shadows":true},
+    {"visual":"bluff","origin":[-191,0,0],"spread":[5,0,187],"count":20,"seed":163,"scale":[1.2,2.35],"yaw":[0,6.283],"shade":0.42,"shadows":true},
+    {"visual":"hangar","origin":[-116,0,163],"step":[58,0,0],"count":5,"yaw":[3.14159,3.14159],"shadows":true},
+    {"visual":"hangar","origin":[163,0,116],"step":[0,0,-58],"count":5,"yaw":[4.71239,4.71239],"shadows":true},
+    {"visual":"hangar","origin":[116,0,-163],"step":[-58,0,0],"count":5,"shadows":true},
+    {"visual":"hangar","origin":[-163,0,-116],"step":[0,0,58],"count":5,"yaw":[1.5708,1.5708],"shadows":true},
+    {"visual":"mast","origin":[-149,0,149],"count":5,"step":[74.5,0,0],"shadows":true},
+    {"visual":"mast","origin":[-149,0,-149],"count":5,"step":[74.5,0,0],"shadows":true}
+  ],
   "sound_sets": {
     "pistol": [
       "rifle_2"
