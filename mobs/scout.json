@@ -1,7 +1,6 @@
 {
   "name": "Scavenger",
   "health": 75,
-  "xp": 0,
   "respawn_seconds": 90,
   "leash": 24,
   "temperament": "aggressive",

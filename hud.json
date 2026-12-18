@@ -1,7 +1,4 @@
 {
-  "quests": {
-    "hidden": true
-  },
   "flight": {
     "label": "Altitude",
     "color": "55ebbd"

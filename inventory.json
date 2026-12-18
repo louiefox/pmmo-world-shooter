@@ -1,6 +1,5 @@
 {
   "drop_on_death": true,
-  "credits": 240,
   "layout": {
     "slots": [
       "main",
@@ -30,37 +29,5 @@
       "slot": "sidearm"
     }
   ],
-  "offers": [
-    {
-      "kind": "m4",
-      "buy": 320,
-      "sell": 140,
-      "vendor": "armorer"
-    },
-    {
-      "kind": "p9",
-      "buy": 60,
-      "sell": 0,
-      "vendor": "armorer",
-      "keep_last": true
-    },
-    {
-      "kind": "kevlar",
-      "buy": 170,
-      "sell": 75,
-      "vendor": "outfitter"
-    },
-    {
-      "kind": "pack",
-      "buy": 90,
-      "sell": 40,
-      "vendor": "outfitter"
-    },
-    {
-      "kind": "radio",
-      "buy": 130,
-      "sell": 85,
-      "vendor": "broker"
-    }
-  ]
+  "keep_last": ["p9"]
 }

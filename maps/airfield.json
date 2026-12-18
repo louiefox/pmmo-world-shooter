@@ -612,13 +612,12 @@
   "npcs": [
     {
       "id": "armorer",
-      "title": "Arms dealer",
+      "title": "Weapons instructor",
       "x": -8,
       "z": 112,
-      "greeting": "Trade rifles here. Every deployment includes a P9 if you have no gun.",
+      "greeting": "Look for rifles in weapons cases. Every deployment includes a P9 if you have no gun.",
       "color": "a06b4f",
       "style": 0,
-      "shop": true,
       "beard": true,
       "outfit": "fatigues"
     },
@@ -630,19 +629,17 @@
       "greeting": "A patrol pack holds sixteen cells. Stash anything you want to keep safe before deploying.",
       "color": "e4ac83",
       "style": 1,
-      "shop": true,
       "beard": false,
       "outfit": "fatigues"
     },
     {
       "id": "broker",
-      "title": "Radio broker",
+      "title": "Signals officer",
       "x": 8,
       "z": 122,
-      "greeting": "I pay 85 credits for field radios. Check pockets and backpacks.",
+      "greeting": "Check pockets and backpacks for field radios. Trade with other players back at the hub.",
       "color": "bc8460",
       "style": 2,
-      "shop": true,
       "beard": false,
       "outfit": "fatigues"
     },
@@ -654,7 +651,6 @@
       "greeting": "Walk through the amber gate to deploy. Hold a green pad for five seconds to extract. Death costs everything you carry.",
       "color": "f1c2a3",
       "style": 3,
-      "shop": false,
       "beard": false,
       "outfit": "fatigues"
     }
