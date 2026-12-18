@@ -4,6 +4,10 @@
   "entry_map": "airfield",
   "max_players": 16,
   "files": [
+    "models/scrub.json",
+    "models/hangar.json",
+    "models/mast.json",
+    "models/bluff.json",
     "audio/rifle_1.wav",
     "audio/rifle_2.wav",
     "inventory.json",
