@@ -1,0 +1,17 @@
+ecs.prefab("m4", {
+    Item = {name = "M4 Carbine", width = 3, height = 1, slot = "main", tint = "55ebbd"},
+    Model = {id = "rifle"},
+    Tool = {shoulder = true, compact = false},
+    Automatic = {},
+    Firearm = { damage = 20, interval = 6, spread = 0.012},
+    Magazine = {rounds = 30, capacity = 30, reload = 105},
+    Ballistics = {speed = 120, range = 120},
+    Recoil = {kick = 0.65},
+    Rail = {zoom = 2.5},
+    Optic = {zoom = 2.5},
+}, {persist = {"Magazine", "Optic"}, replicate = {"Magazine", "Reload", "Camera", "Rail", "Optic"}})
+
+ecs.system({"Automatic", "ToolInput"}, function(rifle)
+    local input = rifle:get("ToolInput")
+    if input.primaryHeld or input.primaryPressed then rifle:add("Trigger") end
+end)

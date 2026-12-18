@@ -1,0 +1,15 @@
+ecs.prefab("p9", {
+    Item = {name = "P9 Pistol", width = 2, height = 1, slot = "sidearm", tint = "ffdc76"},
+    Model = {id = "pistol"},
+    Tool = {shoulder = true, compact = true},
+    SemiAuto = {},
+    Firearm = {damage = 25, interval = 10},
+    Magazine = {rounds = 12, capacity = 12, reload = 76},
+    Hitscan = {range = 96},
+    Recoil = {kick = 1.1},
+    Optic = {zoom = 1.2},
+}, {persist = {"Magazine"}, replicate = {"Magazine", "Reload", "Camera"}})
+
+ecs.on("PrimaryPressed", {"SemiAuto"}, function(pistol)
+    pistol:add("Trigger")
+end)

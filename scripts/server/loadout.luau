@@ -4,7 +4,7 @@ input.bind("Q")
 
 local function issueSidearm(player)
     if player:count("p9") == 0 and player:count("m4") == 0 and player:giveItem("p9", true) then
-        player:setActiveWeapon("sidearm")
+        player:setActiveTool("sidearm")
     end
 end
 
@@ -16,8 +16,8 @@ end)
 
 local function readyWeapon(player)
     if player.active_weapon then return end
-    if not player:setActiveWeapon("main") then
-        player:setActiveWeapon("sidearm")
+    if not player:setActiveTool("main") then
+        player:setActiveTool("sidearm")
     end
 end
 
@@ -26,11 +26,11 @@ hook.Add("EquipmentChanged", "Loadout.ready", readyWeapon)
 
 hook.Add("Input", "Loadout.switch", function(player, key)
     if key == "1" then
-        player:setActiveWeapon("main")
+        player:setActiveTool("main")
     elseif key == "2" then
-        player:setActiveWeapon("sidearm")
+        player:setActiveTool("sidearm")
     elseif key == "Q" then
-        player:setActiveWeapon(player.active_weapon == "main" and "sidearm" or "main")
+        player:setActiveTool(player.active_weapon == "main" and "sidearm" or "main")
     end
 end)
 

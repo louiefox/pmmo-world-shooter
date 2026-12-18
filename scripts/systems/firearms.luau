@@ -1,0 +1,60 @@
+local function reset(tool)
+    tool:remove("Camera")
+    tool:remove("Reload")
+end
+ecs.on("Unequipped", {"Firearm"}, reset)
+ecs.on("InputCancelled", {"Firearm"}, reset)
+
+local function reload(tool)
+    local mag = tool:get("Magazine")
+    if mag.rounds < mag.capacity and not tool:has("Reload") then
+        tool:set("Reload", {finish = tool:get("ToolInput").tick + mag.reload})
+    end
+end
+
+ecs.on("ReloadPressed", {"Magazine"}, reload)
+
+ecs.system({"Equipped", "ToolInput", "Firearm", "Magazine"}, function(tool)
+    local input = tool:get("ToolInput")
+    local mag = tool:get("Magazine")
+    local triggered = tool:has("Trigger")
+    if triggered then tool:remove("Trigger") end
+    local loading = tool:get("Reload")
+    if loading then
+        if input.tick < loading.finish then return end
+        mag.rounds = mag.capacity
+        tool:set("Magazine", mag)
+        tool:remove("Reload")
+    end
+    local gun = tool:get("Firearm")
+    if not triggered or not tool:has("Aim") or input.tick < (gun.ready or 0) then return end
+    if mag.rounds == 0 then
+        reload(tool)
+        return
+    end
+    gun.ready = input.tick + gun.interval
+    mag.rounds -= 1
+    tool:set("Firearm", gun)
+    tool:set("Magazine", mag)
+    tool:emit("Fired", gun)
+end)
+
+ecs.on("Fired", {"Hitscan"}, function(tool, gun)
+    tool:cast({damage = gun.damage, range = tool:get("Hitscan").range, interval_ticks = gun.interval})
+end)
+
+ecs.on("Fired", {"Ballistics"}, function(tool, gun)
+    local flight = tool:get("Ballistics")
+    local spread = tool:has("Camera") and gun.spread / 6 or gun.spread
+    if tool:owner().id < 0 then spread = 0 end
+    tool:cast({
+        damage = gun.damage, speed = flight.speed, range = flight.range, interval_ticks = gun.interval,
+        yaw = (math.random() * 2 - 1) * spread,
+        pitch = (math.random() * 2 - 1) * spread,
+    })
+end)
+
+ecs.on("Fired", {"Recoil"}, function(tool)
+    local kick = tool:get("Recoil").kick
+    tool:effect({recoil = tool:has("Camera") and kick * 0.7 or kick})
+end)

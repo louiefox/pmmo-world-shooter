@@ -63,6 +63,23 @@ hook.Add("Draw", "Raid.loadout", function()
     if view.width < 660 then y -= 96 end
     local mint = "55ebbd"
     local muted = "95a8bf"
+    for _, tool in ipairs(ecs.query({"Equipped", "Magazine"})) do
+        local ammo = tool.Magazine
+        local label = tool.Reload and "Reloading..." or ammo.rounds .. " / " .. ammo.capacity .. "    [R]"
+        draw.rect(x, y - 32, 164, 28, "111b2bed")
+        draw.text(x + 12, y - 12, label, 15, mint)
+        if tool.Rail then
+            draw.rect(x, y - 58, 164, 26, "111b2bed")
+            draw.text(x + 12, y - 40, tool.Optic and "[H]  Stow scope" or "[H]  Fit scope", 13, white)
+            if tool.Camera then
+                local cx = view.width / 2
+                local cy = view.height / 2
+                draw.line(cx - 28, cy, cx - 10, cy, mint)
+                draw.line(cx + 10, cy, cx + 28, cy, mint)
+                draw.line(cx, cy + 10, cx, cy + 28, mint)
+            end
+        end
+    end
     draw.rect(x, y, 164, 106, "111b2bed")
     if view.weapon_slot == "main" then
         draw.rect(x, y + 5, 3, 22, mint)
