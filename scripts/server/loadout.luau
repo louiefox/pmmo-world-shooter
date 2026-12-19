@@ -1,6 +1,5 @@
 input.bind("1")
 input.bind("2")
-input.bind("Q")
 
 local function issueSidearm(player)
     if shared.inGunfight(player.id) then return end
@@ -35,8 +34,6 @@ hook.Add("Input", "Loadout.switch", function(player, key)
         player:setActiveTool("main")
     elseif key == "2" then
         player:setActiveTool("sidearm")
-    elseif key == "Q" then
-        player:setActiveTool(player.active_weapon == "main" and "sidearm" or "main")
     end
 end)
 

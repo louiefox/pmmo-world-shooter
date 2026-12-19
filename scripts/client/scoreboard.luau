@@ -102,7 +102,8 @@ hook.Add("Draw", "Raid.loadout", function()
     local gear = view.equipped
     if not gear or not (gear.main or gear.sidearm or gear.armor) then return end
     local x = view.width - 180
-    local y = view.height - 122
+    local height = view.data.weapon and 106 or 86
+    local y = view.height - height - 16
     if view.width < 660 then y -= 96 end
     local mint = "55ebbd"
     local muted = "95a8bf"
@@ -123,7 +124,7 @@ hook.Add("Draw", "Raid.loadout", function()
             end
         end
     end
-    draw.rect(x, y, 164, 106, "111b2bed")
+    draw.rect(x, y, 164, height, "111b2bed")
     if view.data.weapon then
         local d = view.data
         local tint = d.team == "Blue" and shared.BLUE or shared.ORANGE
@@ -142,7 +143,6 @@ hook.Add("Draw", "Raid.loadout", function()
     local sidearm = view.weapon_slot == "sidearm" and mint or muted
     draw.text(x + 12, y + 21, "[1]   " .. (gear.main and "M4 Carbine" or "Empty"), 14, main)
     draw.text(x + 12, y + 45, "[2]   " .. (gear.sidearm and "P9 Pistol" or "Empty"), 14, sidearm)
-    draw.text(x + 12, y + 67, "[Q]   Cycle weapons", 13, muted)
-    draw.line(x + 12, y + 77, x + 152, y + 77, "405068")
-    draw.text(x + 12, y + 96, gear.armor and "Kevlar equipped" or "No armor", 13, gear.armor and white or muted)
+    draw.line(x + 12, y + 57, x + 152, y + 57, "405068")
+    draw.text(x + 12, y + 76, gear.armor and "Kevlar equipped" or "No armor", 13, gear.armor and white or muted)
 end)
