@@ -7,15 +7,13 @@ local stash = inventory.defineGrid("stash", {
 })
 
 local entries = {"west", "east", "north", "south"}
-local resupply = 0
-hook.Add("Update", "Raid.supplies", function(dt)
-    resupply -= dt
-    if resupply > 0 then return end
-    resupply = 180
+local function supply()
     loot.spawn("Signal case", "field_case", -46, 43, {"radio", "radio", "p9"}, 179)
     loot.spawn("Signal case", "field_case", 46, 43, {"radio", "radio", "p9"}, 179)
     loot.spawn("Weapons case", "field_case", 0, -26, {"m4", "radio"}, 179)
-end)
+end
+hook.Add("Start","Raid.supplies",supply)
+world.every("supplies",180,supply)
 
 local holding = {}
 local cursor = 0
@@ -27,18 +25,23 @@ hook.Add("Death", "Raid.loss", function(p)
 end)
 
 hook.Add("Start", "Raid.signs", function()
+    for _, id in ipairs({"ex_west", "ex_east", "ex_southwest", "ex_southeast"}) do
+        ecs.find(id):add("Extraction")
+    end
     local gate = ecs.find("deployment") or ecs.spawn("deployment")
     gate:set("Position", {x = 0, z = 108})
     gate:set("Sign", {title = "DEPLOY", height = 3.94})
 end)
 
 local function closest(p, data)
-    local x = p.x < 0 and -70 or 70
-    local z = p.z < 0 and -66 or 66
-    local dx, dz = x - p.x, z - p.z
+    local exit = ecs.nearest(p, 450, {"Extraction", "Trigger"})
+    if not exit then return end
+    local point = exit:get("Position")
+    local dx, dz = point.x - p.x, point.z - p.z
     data.distance = math.ceil(math.sqrt(dx * dx + dz * dz))
     data.dx = math.floor(dx)
     data.dz = math.floor(dz)
+    return exit:contains(p)
 end
 
 hook.Add("Step", "Raid.loop", function(tick, players)
@@ -53,8 +56,8 @@ hook.Add("Step", "Raid.loop", function(tick, players)
         if p.hp <= 0 then
             data.lost = true
             p.saved.entry = 0
-        elseif entry == 0 and p.zones.hub then
-            if p.zones.gate then
+        elseif entry == 0 and p:inside("hub") then
+            if p:inside("gate") then
                 if p.inventory_open then
                     data.waiting = true
                 else
@@ -69,14 +72,13 @@ hook.Add("Step", "Raid.loop", function(tick, players)
 
         if p.hp > 0 and entry > 0 then
             -- A saved field loadout returns through its insertion point on reconnect.
-            if p.zones.hub then
+            if p:inside("hub") then
                 p.reset = entries[entry]
                 p.yaw = p.reset == "north" and math.pi or 0
             end
             data.deployed = true
-            closest(p, data)
-            local z = p.zones
-            if not p.inventory_open and (z.ex_west or z.ex_east or z.ex_southwest or z.ex_southeast) then
+            local extracting = closest(p, data)
+            if not p.inventory_open and extracting then
                 local finish = holding[p.id] or tick + shared.HOLD * HZ
                 nextHolding[p.id] = finish
                 data.remaining = math.ceil((finish - tick) / HZ)
@@ -95,7 +97,7 @@ hook.Add("Step", "Raid.loop", function(tick, players)
             end
         end
 
-        local hub = p.hp > 0 and not data.deployed and (p.zones.hub or p.reset == "return_pad")
+        local hub = p.hp > 0 and not data.deployed and (p:inside("hub") or p.reset == "return_pad")
         if hub and queued > 0 then data.queued = queued end
         p.inventory_panel = hub and stash or nil
         p.can_trade = hub
@@ -106,14 +108,27 @@ hook.Add("Step", "Raid.loop", function(tick, players)
     end
     for _, p in ipairs(players) do
         if p.view.deployed then
-            p.targets = {}
-            for _, other in ipairs(players) do
-                if other.id ~= p.id and other.view.deployed then
-                    p.targets[#p.targets + 1] = other.id
-                end
-            end
+            p:selectTargets(players, function(other) return other.view.deployed end)
         end
     end
     holding = nextHolding
     return active
+end)
+
+hook.Add("Death", "Return.start", function(player)
+    if shared.inGunfight(player.id) then return end
+    if not player:timer("return", 1.5) then player:respawn() end
+end)
+
+hook.Add("Timer", "Return.finish", function(player, id)
+    if id == "return" then player:respawn() end
+end)
+
+ecs.on("Died", {"ReturnDelay"}, function(actor)
+    local id = actor.id
+    local scheduled = world.after(id, actor:get("ReturnDelay").seconds, function()
+        local dead = ecs.find(id)
+        if dead and dead:has("Dead") then dead:respawn() end
+    end)
+    if not scheduled then actor:respawn() end
 end)

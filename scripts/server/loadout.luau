@@ -10,9 +10,13 @@ local function issueSidearm(player)
 end
 
 hook.Add("Join", "Loadout.starter", issueSidearm)
+hook.Add("ProfileReady", "Loadout.starter", issueSidearm)
 hook.Add("Respawn", "Loadout.recovery", issueSidearm)
-hook.Add("ZoneEnter", "Loadout.supply", function(player, zone)
-    if zone == "raid" then issueSidearm(player) end
+hook.Add("TriggerEnter", "Loadout.supply", function(id, other)
+    if id == "raid" and other.kind == "player" then
+        local player = other:player()
+        if player then issueSidearm(player) end
+    end
 end)
 
 local function readyWeapon(player)
@@ -23,6 +27,7 @@ local function readyWeapon(player)
 end
 
 hook.Add("Join", "Loadout.ready", readyWeapon)
+hook.Add("ProfileReady", "Loadout.ready", readyWeapon)
 hook.Add("EquipmentChanged", "Loadout.ready", readyWeapon)
 
 hook.Add("Input", "Loadout.switch", function(player, key)

@@ -9,13 +9,12 @@ local function guard(kind, title, hp, weapon, range, attack, route)
         Movement = {speed = 3.4, leash = 24},
         Patrol = route.patrol,
         Wander = route.wander,
-        Faction = {id = "guards", hostile = "players"},
         Vision = {range = range},
         Targeting = {mode = "hostile"},
         Inventory = {loadout = kind, weapon = weapon},
         RangedAttack = attack,
         Lootable = {seconds = 180},
-        Respawn = {seconds = 90},
+        ReturnDelay = {seconds = 90},
     })
 end
 

@@ -14,6 +14,8 @@ local function fit(tool)
     if mounted(tool) then return end
     local rail = tool:get("Rail")
     local scope = ecs.spawn(rail.scope)
+    if not scope then return end
+    rail.cascade = true
     scope:attach(tool, "Rail", rail)
     tool:set("Mounted", {entity = scope.id})
 end
@@ -27,12 +29,6 @@ end
 -- Only the fit choice travels with the item. The scope follows the held instance.
 ecs.on("Equipped", {"Rail", "Optic"}, fit)
 ecs.on("Unequipped", {"Rail"}, stow)
-ecs.system({"Scope", "Parent"}, function(scope)
-    local parent = scope:parent()
-    local link = parent and parent:get("Mounted")
-    if not link or link.entity ~= scope.id then scope:despawn() end
-end)
-
 local function aim(tool)
     if tool:has("Reload") then return end
     local scope = mounted(tool)

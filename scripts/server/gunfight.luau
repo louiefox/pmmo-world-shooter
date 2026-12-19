@@ -105,11 +105,15 @@ local function leave(p)
 end
 
 local function atGate(p)
-    return p.zones.gun_gate and p.hp > 0 and (p.saved.entry or 0) == 0
+    return p:inside("gun_gate") and p.hp > 0 and (p.saved.entry or 0) == 0
 end
 
+hook.Add("Leave", "Gunfight.cleanup", function(id)
+    members[id], requests[id] = nil, nil
+end)
+
 local function roster(players)
-    local rostered, counts = {}, {0, 0}
+    local counts = {0, 0}
     local health = {0, 0}
     alive = {0, 0}
     for _, p in ipairs(players) do
@@ -119,12 +123,12 @@ local function roster(players)
             continue
         end
         if round == 0 then
-            if not atGate(p) or p.inventory_open then continue end
+            if not atGate(p) or p.inventory_open then members[p.id] = nil continue end
             local team = choices[requests[p.id]]
             if team then m = {team = team} end
         end
         if m then
-            rostered[p.id] = m
+            members[p.id] = m
             counts[m.team] += 1
             if p.hp > 0 then
                 alive[m.team] += 1
@@ -132,7 +136,7 @@ local function roster(players)
             end
         end
     end
-    members, requests = rostered, {}
+    requests = {}
     return counts, health
 end
 
@@ -176,7 +180,7 @@ local function arena(p, m, tick, seconds)
     end
     local live = phase == "live" and p.hp > 0 and tick >= readyAt
     p.can_fire, p.invulnerable = live, not live
-    p.hold_respawn, p.fire_zone = true, "gun_arena"
+    p.hold_respawn, p.fire_trigger = true, "gun_arena"
     p.loadout = {
         tool = weapons[round].id,
         hide_equipment = true,
@@ -232,13 +236,10 @@ function shared.gunfightStep(tick, players)
         for _, p in ipairs(players) do
             local m = members[p.id]
             if m and p.can_fire then
-                p.targets = {}
-                for _, other in ipairs(players) do
+                p:selectTargets(players, function(other)
                     local enemy = members[other.id]
-                    if enemy and enemy.team ~= m.team and other.can_fire then
-                        p.targets[#p.targets + 1] = other.id
-                    end
-                end
+                    return enemy and enemy.team ~= m.team and other.can_fire
+                end)
             end
         end
     end
