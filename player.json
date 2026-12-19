@@ -1,5 +1,6 @@
 {
   "speed": 6,
+  "allow_lean": true,
   "jump_speed": 7.9,
   "gravity": 24,
   "max_hp": 100,

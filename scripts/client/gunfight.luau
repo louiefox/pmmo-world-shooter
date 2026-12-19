@@ -80,8 +80,9 @@ hook.Add("Render", "Gunfight.killCam", function(dt)
     end
     scene.shots(b, cursor)
     local focus = math.smoothstep(killTick - slow, killTick, cursor)
-    camera.set(math.lerp(p.x, q.x, t), math.lerp(p.y, q.y, t) + 0.76, math.lerp(p.z, q.z, t),
-        math.lerpAngle(p.yaw, q.yaw, t), math.lerp(p.pitch, q.pitch, t), math.lerp(2.3, 1.65, focus), 0.74)
+    camera.set(math.lerp(p.x, q.x, t), math.lerp(p.y + p.cameraHeight, q.y + q.cameraHeight, t), math.lerp(p.z, q.z, t),
+        math.lerpAngle(p.yaw, q.yaw, t), math.lerp(p.pitch, q.pitch, t), math.lerp(2.3, 1.65, focus),
+        math.lerp(p.cameraSide, q.cameraSide, t))
     camera.lookAt(math.lerp(hit.x, nextHit.x, t), math.lerp(hit.y, nextHit.y, t) + 0.4,
         math.lerp(hit.z, nextHit.z, t), focus)
 end)
