@@ -9,6 +9,7 @@ ecs.prefab("p9", {
     Recoil = {kick = 1.1},
     Optic = {zoom = 1.2},
 }, {
+    stats = {damage = "Firearm.damage", range = "Hitscan.range", magazine = "Magazine.capacity"},
     presentation = shared.handgun,
     animations = {swap = shared.magazineChange(-0.105, 0.031, -0.23)},
     persist = {"Magazine"},
