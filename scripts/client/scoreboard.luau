@@ -42,11 +42,14 @@ end)
 hook.Add("DrawWorld", "Raid.sign", function(entity)
     if not entity.Sign then return end
     draw.billboard(entity.Sign.height, 4)
-    draw.panel(2, 14, 316, 68, "0b101efa", edge)
-    local tint = entity.Sign.title == "GUNFIGHT" and red or cyan
-    draw.icon(38, 48, "squad", 44, tint)
-    draw.label(66, 61, 234, entity.Sign.title, 39, white, "center")
-    draw.rect(72, 77, 178, 4, tint)
+    local duel = entity.Sign.title == "GUNFIGHT"
+    draw.rect(2, 15, 316, 66, "2c3027")
+    draw.rect(6, 19, 154, 5, duel and shared.BLUE or shared.AMBER)
+    draw.rect(160, 19, 154, 5, duel and shared.ORANGE or shared.AMBER)
+    draw.label(12, 63, 296, entity.Sign.title, 39, "f4e7bf", "center")
+    for _, x in ipairs({14, 306}) do
+        draw.circle(x, 52, 3, "b29c6f")
+    end
 end)
 
 hook.Add("Draw", "Raid.status", function()
@@ -56,32 +59,35 @@ hook.Add("Draw", "Raid.status", function()
     local x = (view.width - w) / 2
     local y = 16
     local color = cyan
-    local title = "TRADING HUB"
-    local hint = "Tab  Loadout     /     Gunfight left     /     Raid ahead"
+    local title = "BASE CAMP"
+    local hint = "Tab  Gear & stash    /    Gunfight left    /    Raid ahead"
     if data.queued then
         hint = "Gunfight   " .. data.queued .. " queued    /    Join at the left gate"
     end
     if data.lost then
         title = "RAID LOST"
-        hint = "Returning to the trading hub"
+        hint = "Returning to base camp"
         color = red
     elseif data.waiting then
         title = "DEPLOYMENT"
         hint = "Close inventory to deploy"
         color = shared.AMBER
     elseif data.deployed then
-        title = "AIRFIELD    /    PvPvE"
+        title = "PINE RIDGE    /    PvPvE"
         color = white
         hint = "Searching for extraction"
         if data.distance then
             local east = data.dx >= 0 and " E" or " W"
             local north = data.dz >= 0 and " S" or " N"
             hint = "Extract   " .. data.distance .. " m    /   " .. math.abs(data.dx) .. east .. "   " .. math.abs(data.dz) .. north
+            if data.distance <= 20 then
+                hint = "Green X   " .. data.distance .. " m    /    Hold for " .. shared.HOLD .. "s"
+            end
         end
         if data.remaining ~= nil then
             title = "EXTRACTING     " .. data.remaining .. "s"
             color = cyan
-            hint = "Stay on the pad with inventory closed"
+            hint = "Stay inside the green lines with inventory closed"
         end
     end
     draw.panel(x, y, w, 72, ink, edge)
@@ -99,7 +105,7 @@ hook.Add("Draw", "Raid.status", function()
         draw.circle(cx, y + 35, 23, "0b101e")
         draw.circle(cx, y + 35, 2, white)
         draw.line(cx, y + 30, cx, y + 19, white)
-        draw.circle(cx + right * r, y + 35 + behind * r, 4, cyan)
+        draw.circle(cx + right * r, y + 35 + behind * r, 4, shared.MINT)
     elseif w > 350 then
         draw.icon(x + w - 34, y + 23, "hazard", 16, red)
     end

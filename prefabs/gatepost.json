@@ -1,0 +1,16 @@
+{
+  "model": "wall",
+  "size": [
+    0.47,
+    4,
+    0.47
+  ],
+  "visual": "gatepost",
+  "player_radius": 0.36,
+  "light": {
+    "color": "ffbd6a",
+    "height": 1.24,
+    "range": 3.4,
+    "energy": 1.25
+  }
+}

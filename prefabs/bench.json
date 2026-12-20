@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    2.54,
+    0.51,
+    0.54
+  ],
+  "visual": "bench",
+  "player_radius": 0.36
+}

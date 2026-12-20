@@ -1,0 +1,6 @@
+[
+  {"shape":"plate","position":[0.32,0.011,0],"size":[0.12,0.079,0.094],"color":"796f5f","material":"rock","rotation":[0.16,0,0.09],"ink":false},
+  {"shape":"plate","position":[-0.2179,0.011,0.2343],"size":[0.2,0.105,0.149],"color":"9a876c","material":"rock","rotation":[0.16,2,0.09],"ink":false},
+  {"shape":"plate","position":[-0.0231,0.011,-0.3192],"size":[0.28,0.131,0.204],"color":"796f5f","material":"rock","rotation":[0.16,4,0.09],"ink":false},
+  {"shape":"plate","position":[0.2495,0.011,0.2004],"size":[0.36,0.157,0.259],"color":"9a876c","material":"rock","rotation":[0.16,6,0.09],"ink":false}
+]

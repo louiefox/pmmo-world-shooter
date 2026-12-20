@@ -1,10 +1,13 @@
 [
-  {"shape":"cube","ink":false,"position":[0,0.23,0],"size":[1.15,0.44,0.68],"color":"30444a","glow":false},
-  {"shape":"cube","ink":false,"position":[0,0.46,0],"size":[1.19,0.1,0.72],"color":"617875","glow":false},
-  {"shape":"cube","ink":false,"position":[-0.42,0.265,0],"size":[0.09,0.52,0.744],"color":"1b2830","glow":false},
-  {"shape":"cube","ink":false,"position":[-0.42,0.39,0.38],"size":[0.105,0.1,0.03],"color":"ffac45","glow":false},
-  {"shape":"cube","ink":false,"position":[0.42,0.265,0],"size":[0.09,0.52,0.744],"color":"1b2830","glow":false},
-  {"shape":"cube","ink":false,"position":[0.42,0.39,0.38],"size":[0.105,0.1,0.03],"color":"ffac45","glow":false},
-  {"shape":"cube","ink":false,"position":[0,0.35,0.36],"size":[0.26,0.05,0.02],"color":"ffb23b","glow":true},
-  {"shape":"cube","ink":false,"position":[0,0.52,0],"size":[0.5,0.02,0.14],"color":"ffb23b","glow":true}
+  {"shape":"profile","position":[0,0.215,0],"size":[1.14,0.43,0.68],"color":"454f39","material":"paint","ink":false,"sides":4,"profile":[[-0.5,0.9,0.9,0],[-0.45,1,1,0],[0.45,1,1,0],[0.5,0.9,0.9,0]]},
+  {"shape":"profile","position":[0,0.47,0],"size":[1.18,0.12,0.71],"color":"686d49","material":"paint","ink":false,"sides":4,"profile":[[-0.5,0.9,0.9,0],[-0.45,1,1,0],[0.45,1,1,0],[0.5,0.9,0.9,0]]},
+  {"shape":"cube","position":[-0.41,0.26,0],"size":[0.08,0.55,0.74],"color":"262d2e","material":"canvas","ink":false},
+  {"shape":"cube","position":[-0.41,0.4,0.38],"size":[0.105,0.13,0.04],"color":"c59246","material":"metal","ink":false},
+  {"shape":"cube","position":[-0.15,0.3,0.36],"size":[0.05,0.11,0.05],"color":"414847","material":"metal","ink":false},
+  {"shape":"cube","position":[0.41,0.26,0],"size":[0.08,0.55,0.74],"color":"262d2e","material":"canvas","ink":false},
+  {"shape":"cube","position":[0.41,0.4,0.38],"size":[0.105,0.13,0.04],"color":"c59246","material":"metal","ink":false},
+  {"shape":"cube","position":[0.15,0.3,0.36],"size":[0.05,0.11,0.05],"color":"414847","material":"metal","ink":false},
+  {"shape":"cube","position":[0,0.25,0.39],"size":[0.33,0.045,0.05],"color":"262d2e","material":"metal","ink":false},
+  {"shape":"cube","position":[0,0.539,0],"size":[0.35,0.014,0.092],"color":"e9a131","material":"paint","rotation":[0,-0.7854,0],"ink":false},
+  {"shape":"cube","position":[0,0.539,0],"size":[0.35,0.014,0.092],"color":"e9a131","material":"paint","rotation":[0,0.7854,0],"ink":false}
 ]

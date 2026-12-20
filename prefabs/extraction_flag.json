@@ -1,0 +1,10 @@
+{
+  "model": "blocks",
+  "size": [
+    0.17,
+    5.4,
+    0.17
+  ],
+  "visual": "extraction_flag",
+  "player_radius": 0.46
+}

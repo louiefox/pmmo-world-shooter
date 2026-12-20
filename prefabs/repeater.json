@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    1.94,
+    1.46,
+    1.92
+  ],
+  "visual": "repeater",
+  "player_radius": 0.36
+}

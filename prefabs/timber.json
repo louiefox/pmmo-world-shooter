@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    4.83,
+    1.73,
+    1.96
+  ],
+  "visual": "timber",
+  "player_radius": 0.36
+}

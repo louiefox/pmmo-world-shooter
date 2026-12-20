@@ -157,7 +157,7 @@ hook.Add("Draw", "Gunfight.score", function()
     if d.game == "break" then
         hint = "Next   " .. d.nextWeapon
     elseif d.game == "result" then
-        hint = "To hub"
+        hint = "To camp"
     end
     draw.label(x + 16, y + 96, half - 16, d.status, 17, white, "left")
     draw.label(x + half, y + 96, half - 16, hint, 13, muted, "right")

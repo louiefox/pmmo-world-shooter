@@ -1,0 +1,16 @@
+[
+  {"shape":"pole","position":[0,2.55,0],"size":[0.132,5.1,0.132],"color":"805739","material":"wood","ink":false},
+  {"shape":"pole","position":[0,0.48,0],"size":[0.24,0.96,0.24],"color":"414847","material":"metal","ink":false},
+  {"shape":"pole","position":[0,0.72,0],"size":[0.172,0.13,0.172],"color":"4aca91","material":"paint","ink":false},
+  {"shape":"pole","position":[0,1.12,0],"size":[0.172,0.13,0.172],"color":"4aca91","material":"paint","ink":false},
+  {"shape":"pole","position":[0,1.43,0],"size":[0.172,0.13,0.172],"color":"4aca91","material":"paint","ink":false},
+  {"shape":"pole","position":[0,3.59,0],"size":[0.172,0.13,0.172],"color":"4aca91","material":"paint","ink":false},
+  {"shape":"pole","position":[0,4.94,0],"size":[0.172,0.13,0.172],"color":"4aca91","material":"paint","ink":false},
+  {"shape":"pole","position":[0,5.21,0],"size":[0.24,0.3,0.24],"color":"65ef9b","ink":false,"glow":true},
+  {"shape":"pole","position":[0,5.38,0],"size":[0.27,0.071,0.27],"color":"262d2e","material":"metal","ink":false},
+  {"shape":"triangles","position":[0,0,0],"size":[1,1,1],"color":"279e6d","material":"canvas","ink":false,"vertices":[[0,3.76,0],[0,4.86,0],[0.65,3.64,0.15],[0.65,4.74,0.15],[1.42,3.6,-0.04],[1.42,4.7,-0.04],[2.06,3.43,0.11],[2.06,4.53,0.11]],"indices":[0,1,2,2,1,3,2,3,4,4,3,5,4,5,6,6,5,7]},
+  {"shape":"triangles","position":[0,0,0],"size":[1,1,1],"color":"f4e7bf","material":"canvas","ink":false,"vertices":[[0,3.82,0.013],[0,3.94,0.013],[0.65,3.7,0.163],[0.65,3.82,0.163],[1.42,3.66,-0.027],[1.42,3.78,-0.027],[2.06,3.49,0.123],[2.06,3.61,0.123]],"indices":[0,1,2,2,1,3,2,3,4,4,3,5,4,5,6,6,5,7]},
+  {"shape":"triangles","position":[0,0,0],"size":[1,1,1],"color":"f4e7bf","material":"canvas","ink":false,"vertices":[[0,3.82,-0.013],[0,3.94,-0.013],[0.65,3.7,0.137],[0.65,3.82,0.137],[1.42,3.66,-0.053],[1.42,3.78,-0.053],[2.06,3.49,0.097],[2.06,3.61,0.097]],"indices":[0,2,1,2,3,1,2,4,3,4,5,3,4,6,5,6,7,5]},
+  {"shape":"triangles","position":[0,0,0],"size":[1,1,1],"color":"f4e7bf","material":"canvas","ink":false,"vertices":[[0,4.68,0.013],[0,4.8,0.013],[0.65,4.56,0.163],[0.65,4.68,0.163],[1.42,4.52,-0.027],[1.42,4.64,-0.027],[2.06,4.35,0.123],[2.06,4.47,0.123]],"indices":[0,1,2,2,1,3,2,3,4,4,3,5,4,5,6,6,5,7]},
+  {"shape":"triangles","position":[0,0,0],"size":[1,1,1],"color":"f4e7bf","material":"canvas","ink":false,"vertices":[[0,4.68,-0.013],[0,4.8,-0.013],[0.65,4.56,0.137],[0.65,4.68,0.137],[1.42,4.52,-0.053],[1.42,4.64,-0.053],[2.06,4.35,0.097],[2.06,4.47,0.097]],"indices":[0,2,1,2,3,1,2,4,3,4,5,3,4,6,5,6,7,5]}
+]

@@ -1,0 +1,6 @@
+[
+  {"shape":"pole","position":[0,2,0],"size":[0.55,4.8,0.55],"color":"4c362a","material":"wood","ink":false},
+  {"shape":"cone","position":[0,3.57,0],"size":[5.74,5.02,5.4],"color":"3b594e","material":"needles","rotation":[0,0,0],"ink":false},
+  {"shape":"cone","position":[0,5.7,0],"size":[4.62,5.02,4.4],"color":"3b594e","material":"needles","rotation":[0,0.91,0],"ink":false},
+  {"shape":"cone","position":[0,7.83,0],"size":[3.5,5.02,3.4],"color":"3b594e","material":"needles","rotation":[0,1.82,0],"ink":false}
+]

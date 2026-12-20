@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    0.17,
+    2.48,
+    0.17
+  ],
+  "visual": "awning_post",
+  "player_radius": 0.36
+}

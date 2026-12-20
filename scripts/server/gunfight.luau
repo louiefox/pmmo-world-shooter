@@ -28,8 +28,8 @@ end)
 
 hook.Add("Start", "Gunfight.sign", function()
     local sign = ecs.find("gunfight") or ecs.spawn("gunfight")
-    sign:set("Position", {x = -5, z = 116})
-    sign:set("Sign", {title = "GUNFIGHT", height = 3.94})
+    sign:set("Position", {x = -5, z = 116.5})
+    sign:set("Sign", {title = "GUNFIGHT", height = 3.62})
 end)
 
 function shared.inGunfight(id)

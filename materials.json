@@ -1,0 +1,10 @@
+{
+  "wood": {"metallic":0,"roughness":0.84,"pattern":"wood"},
+  "canvas": {"metallic":0,"roughness":0.94,"pattern":"canvas"},
+  "metal": {"metallic":0.63,"roughness":0.48},
+  "paint": {"metallic":0.19,"roughness":0.68},
+  "rock": {"metallic":0,"roughness":0.9,"pattern":"stone"},
+  "needles": {"metallic":0,"roughness":0.93,"pattern":"foliage"},
+  "grass": {"metallic":0,"roughness":0.9,"pattern":"grass"},
+  "fire": {"metallic":0,"roughness":1,"pattern":"flame"}
+}

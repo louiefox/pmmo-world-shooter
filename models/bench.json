@@ -1,0 +1,10 @@
+[
+  {"shape":"cube","position":[-0.88,0.21,0],"size":[0.24,0.42,0.5],"color":"4c362a","material":"wood","ink":false},
+  {"shape":"cube","position":[0,0.45,-0.14],"size":[2.54,0.12,0.26],"color":"ae8153","material":"wood","ink":false},
+  {"shape":"pole","position":[-0.88,0.514,-0.14],"size":[0.045,0.012,0.045],"color":"414847","material":"metal","ink":false},
+  {"shape":"pole","position":[-0.88,0.514,0.14],"size":[0.045,0.012,0.045],"color":"414847","material":"metal","ink":false},
+  {"shape":"cube","position":[0.88,0.21,0],"size":[0.24,0.42,0.5],"color":"4c362a","material":"wood","ink":false},
+  {"shape":"cube","position":[0,0.45,0.14],"size":[2.54,0.12,0.26],"color":"805739","material":"wood","ink":false},
+  {"shape":"pole","position":[0.88,0.514,-0.14],"size":[0.045,0.012,0.045],"color":"414847","material":"metal","ink":false},
+  {"shape":"pole","position":[0.88,0.514,0.14],"size":[0.045,0.012,0.045],"color":"414847","material":"metal","ink":false}
+]

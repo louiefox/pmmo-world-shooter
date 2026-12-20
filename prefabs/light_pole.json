@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    0.18,
+    5.5,
+    0.18
+  ],
+  "visual": "light_pole",
+  "player_radius": 0.36
+}

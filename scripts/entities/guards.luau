@@ -18,7 +18,7 @@ local function guard(kind, title, preset, hp, weapon, range, attack, route)
     })
 end
 
-guard("guard", "Airfield Guard", "Rowan", 100, "main", 32, {
+guard("guard", "Ridge Guard", "Rowan", 100, "main", 32, {
     preferredRange = 16, reaction = 0.85, spread = 0.055, burst = 3, pause = 1.4,
 }, {patrol = {radius = 3}})
 guard("scout", "Scavenger", "Wren", 75, "sidearm", 24, {

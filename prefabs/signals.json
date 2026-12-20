@@ -1,0 +1,16 @@
+{
+  "model": "wall",
+  "size": [
+    3.6,
+    2.5,
+    1.2
+  ],
+  "visual": "signals",
+  "player_radius": 0.36,
+  "light": {
+    "color": "ffc679",
+    "height": 1.42,
+    "range": 3.6,
+    "energy": 0.85
+  }
+}
