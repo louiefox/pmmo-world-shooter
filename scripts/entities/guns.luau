@@ -4,7 +4,7 @@ ecs.prefab("swift", {
     Automatic = {},
     Firearm = {damage = 16, interval = 4, spread = 0.031},
     Magazine = {rounds = 24, capacity = 24, reload = 72},
-    Ballistics = {speed = 98, range = 48},
+    Ballistics = {speed = 400, range = 48},
     Recoil = shared.recoil(0.48),
     Optic = {zoom = 1.3},
 }, {
@@ -69,7 +69,7 @@ ecs.prefab("viper", {
     Automatic = {},
     Firearm = {damage = 13, interval = 3, spread = 0.048},
     Magazine = {rounds = 18, capacity = 18, reload = 64},
-    Ballistics = {speed = 92, range = 46},
+    Ballistics = {speed = 350, range = 46},
     Recoil = shared.recoil(0.58),
     Optic = {zoom = 1.1},
 }, {
@@ -85,7 +85,7 @@ ecs.prefab("atlas", {
     Automatic = {},
     Firearm = {damage = 28, interval = 8, spread = 0.026},
     Magazine = {rounds = 60, capacity = 60, reload = 180},
-    Ballistics = {speed = 135, range = 120},
+    Ballistics = {speed = 915, range = 120},
     Recoil = shared.recoil(1.05),
     Optic = {zoom = 1.5},
 }, {

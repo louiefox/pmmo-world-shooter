@@ -4,7 +4,7 @@ ecs.prefab("m4", {
     Automatic = {},
     Firearm = {damage = 20, interval = 6, spread = 0.012},
     Magazine = {rounds = 30, capacity = 30, reload = 105},
-    Ballistics = {speed = 120, range = 120},
+    Ballistics = {speed = 905, range = 120},
     Recoil = shared.recoil(0.65),
     Rail = {scope = "scope", y = 0.200, z = -0.046},
     Optic = {},
