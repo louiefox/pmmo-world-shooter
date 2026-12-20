@@ -27,9 +27,11 @@ hook.Add("Input", "Gunfight.team", function(player, key)
 end)
 
 hook.Add("Start", "Gunfight.sign", function()
+    local old = ecs.find("gungame")
+    if old and old:has("Sign") then old:despawn() end
     local sign = ecs.find("gunfight") or ecs.spawn("gunfight")
-    sign:set("Position", {x = -5, z = 116.5})
-    sign:set("Sign", {title = "GUNFIGHT", height = 3.62})
+    sign:set("Position", {x = -5, z = 116.22, yaw = 0})
+    sign:set("Sign", {title = "GUNFIGHT", height = 3.67})
 end)
 
 function shared.inGunfight(id)

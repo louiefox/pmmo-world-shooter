@@ -75,6 +75,6 @@ ecs.on("Fired", {"Ballistics"}, function(tool, gun)
 end)
 
 ecs.on("Fired", {"Recoil"}, function(tool)
-    local kick = tool:get("Recoil").kick
-    tool:effect({recoil = tool:has("Camera") and kick * 0.7 or kick})
+    local recoil = tool:get("Recoil")
+    tool:effect({recoil = tool:has("Camera") and recoil.aimed or recoil.kick})
 end)

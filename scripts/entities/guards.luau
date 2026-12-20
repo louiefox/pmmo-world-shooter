@@ -2,9 +2,8 @@ local function guard(kind, title, preset, hp, weapon, range, attack, route)
     ecs.prefab(kind, {
         Rig = {id = "human"},
         Appearance = {outfit = "fatigues", preset = preset, color = "bd8868", hair = "382620"},
-        RigStyle = {labelHeight = 2.09},
         Guard = {},
-        Nameplate = {text = title},
+        Nameplate = {text = title, hidden = true},
         Health = {max = hp},
         Movement = {speed = 3.4, leash = 24},
         Patrol = route.patrol,

@@ -29,8 +29,8 @@ hook.Add("Start", "Raid.signs", function()
         ecs.find(id):add("Extraction")
     end
     local gate = ecs.find("deployment") or ecs.spawn("deployment")
-    gate:set("Position", {x = 0, z = 108})
-    gate:set("Sign", {title = "DEPLOY", height = 3.62})
+    gate:set("Position", {x = 0, z = 107.72, yaw = 0})
+    gate:set("Sign", {title = "DEPLOY", height = 3.67})
 end)
 
 local function closest(p, data)

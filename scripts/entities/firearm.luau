@@ -1,9 +1,15 @@
+function shared.recoil(kick)
+    return {kick = kick, aimed = kick * 0.7}
+end
+
 shared.longGun = {
+    scale = 0.78,
     grip = {0, 0.095, 0.27}, support = {-0.018, 0.066, -0.234}, muzzle = {0, 0.095, -0.625},
     kick = 0.035, flash = true, tracer = "ffe994",
 }
 shared.handgun = {
-    grip = {0, 0.095, 0.42}, support = {-0.068, 0.005, -0.025}, muzzle = {0, 0.095, -0.21},
+    scale = 0.75,
+    grip = {0, 0.095, 0.56}, support = {-0.075, 0.005, -0.025}, muzzle = {0, 0.095, -0.21},
     kick = 0.035, flash = true, tracer = "ffe994", pitch = 1.3,
 }
 

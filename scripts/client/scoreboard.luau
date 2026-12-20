@@ -41,7 +41,7 @@ end)
 
 hook.Add("DrawWorld", "Raid.sign", function(entity)
     if not entity.Sign then return end
-    draw.billboard(entity.Sign.height, 4)
+    draw.plane(entity.Sign.height, 4)
     local duel = entity.Sign.title == "GUNFIGHT"
     draw.rect(2, 15, 316, 66, "2c3027")
     draw.rect(6, 19, 154, 5, duel and shared.BLUE or shared.AMBER)

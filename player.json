@@ -5,6 +5,10 @@
   "gravity": 24,
   "max_hp": 100,
   "hide_enemy_health": true,
+  "loot_focus": {
+    "container": [0, 0.275, 0, 1.18, 0.55, 0.79],
+    "body": [0, 0.27, -0.86, 0.68, 0.54, 1.88]
+  },
   "body_part_damage": true,
   "regen_delay": 4,
   "regen_per_second": 5
