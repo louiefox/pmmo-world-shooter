@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    2.02,
+    1.04,
+    1.56
+  ],
+  "visual": "stores",
+  "player_radius": 0.36
+}

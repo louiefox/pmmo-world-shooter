@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    3.72,
+    3.6,
+    3.72
+  ],
+  "visual": "lookout",
+  "player_radius": 0.36
+}

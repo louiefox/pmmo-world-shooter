@@ -52,26 +52,6 @@ hook.Add("Draw", "Raid.field", function()
     end
 end)
 
-hook.Add("Dialogue", "Raid.brief", function()
-    ui.open("briefing")
-end)
-
-hook.Add("DrawMenu", "Raid.briefing", function(menu)
-    if menu ~= "briefing" then return end
-    local npc = view.dialogue
-    local w = math.min(520, view.width - 28)
-    local x = (view.width - w) / 2
-    local y = math.max(8, view.height - 292)
-    draw.rect(0, 0, view.width, view.height, "07091470")
-    draw.panel(x, y, w, 258, ink, edge)
-    draw.rect(x, y + 19, 4, 46, red)
-    draw.icon(x + w - 43, y + 42, "squad", 48, cyan)
-    draw.text(x + 22, y + 27, "FIELD INTEL", 13, cyan)
-    draw.label(x + 22, y + 58, w - 98, string.upper(npc.title), 27, white, "left")
-    draw.paragraph(x + 22, y + 90, w - 44, npc.greeting, 15, white, 6)
-    draw.button("done", x + w - 148, y + 204, 126, 36, "Understood", red, ink, true)
-end)
-
 hook.Add("DrawCursor", "Raid.pointer", function()
     local x = view.mouseX
     local y = view.mouseY
@@ -80,10 +60,6 @@ hook.Add("DrawCursor", "Raid.pointer", function()
     draw.line(x + 10, y, x + 5, y, white)
     draw.line(x, y + 5, x, y + 10, white)
     draw.line(x, y - 5, x, y - 10, white)
-end)
-
-hook.Add("Click", "Raid.dismiss", function(menu, id)
-    if menu == "briefing" and id == "done" then ui.close() end
 end)
 
 hook.Add("DrawTransition", "Raid.transfer", function(trip)

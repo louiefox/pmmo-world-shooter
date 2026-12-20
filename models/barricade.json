@@ -1,0 +1,18 @@
+[
+  {"shape":"cube","position":[0,0.2,0],"size":[6,0.38,0.27],"color":"845f45","material":"wood","ink":false},
+  {"shape":"cube","position":[0,0.59,0],"size":[6,0.38,0.27],"color":"71503b","material":"wood","ink":false},
+  {"shape":"cube","position":[0,0.98,0],"size":[6,0.38,0.27],"color":"845f45","material":"wood","ink":false},
+  {"shape":"cube","position":[0,1.37,0],"size":[6,0.38,0.27],"color":"845f45","material":"wood","ink":false},
+  {"shape":"cube","position":[0,1.76,0],"size":[6,0.38,0.27],"color":"71503b","material":"wood","ink":false},
+  {"shape":"cube","position":[0,2.15,0],"size":[6,0.38,0.27],"color":"845f45","material":"wood","ink":false},
+  {"shape":"cube","position":[0,2.54,0],"size":[6,0.38,0.27],"color":"845f45","material":"wood","ink":false},
+  {"shape":"cube","position":[0,2.93,0],"size":[6,0.38,0.27],"color":"71503b","material":"wood","ink":false},
+  {"shape":"cube","position":[-2.84,1.6,0],"size":[0.245,3.2,0.41],"color":"4c362a","material":"wood","ink":false},
+  {"shape":"cube","position":[0,1.6,0],"size":[0.245,3.2,0.41],"color":"4c362a","material":"wood","ink":false},
+  {"shape":"cube","position":[2.84,1.6,0],"size":[0.245,3.2,0.41],"color":"4c362a","material":"wood","ink":false},
+  {"shape":"cube","position":[-1.43,1.54,0],"size":[3.47,0.22,0.347],"color":"ae8153","material":"wood","rotation":[0,0,-0.77],"ink":false},
+  {"shape":"cube","position":[1.43,1.54,0],"size":[3.47,0.22,0.347],"color":"ae8153","material":"wood","rotation":[0,0,0.77],"ink":false},
+  {"shape":"cube","position":[0,0.32,0],"size":[6,0.23,0.378],"color":"4c362a","material":"wood","ink":false},
+  {"shape":"cube","position":[0,2.86,0],"size":[6,0.23,0.378],"color":"4c362a","material":"wood","ink":false},
+  {"shape":"cube","position":[0,3.17,0],"size":[6,0.13,0.42],"color":"686d49","material":"paint","ink":false}
+]

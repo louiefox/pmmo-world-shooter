@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    5,
+    1.2,
+    0.82
+  ],
+  "visual": "sandbags",
+  "player_radius": 0.36
+}

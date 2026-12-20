@@ -1,0 +1,16 @@
+{
+  "model": "blocks",
+  "size": [
+    1.95,
+    0.54,
+    1.95
+  ],
+  "visual": "cookfire",
+  "player_radius": 1.33,
+  "light": {
+    "color": "ff913e",
+    "height": 0.87,
+    "range": 6.2,
+    "energy": 2.7
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    0.42,
+    3.18,
+    7
+  ],
+  "visual": "orange_screen",
+  "player_radius": 0.36
+}

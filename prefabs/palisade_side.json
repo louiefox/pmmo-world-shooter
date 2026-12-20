@@ -1,0 +1,10 @@
+{
+  "model": "wall",
+  "size": [
+    0.46,
+    3.18,
+    30
+  ],
+  "visual": "palisade_side",
+  "player_radius": 0.36
+}
