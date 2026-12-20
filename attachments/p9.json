@@ -1,0 +1,11 @@
+{
+  "name": "P9 Pistol",
+  "slot": "sidearm",
+  "tint": "ffdc76",
+  "model": "pistol",
+  "prefab": "p9",
+  "size": [
+    2,
+    1
+  ]
+}

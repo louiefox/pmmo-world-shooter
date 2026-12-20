@@ -85,7 +85,7 @@ hook.Add("DrawMenu", "Raid.recover", function(menu)
     local loot = view.loot
     local rows = math.clamp(math.floor((view.height - 160) / 38), 1, 10)
     local w = math.min(418, view.width - 24)
-    local count = #loot.items
+    local count = #loot.entries
     local height = math.clamp(count, 1, rows) * 38 + 136
     local x = view.width - w - 12
     local y = (view.height - rows * 38 - 136) / 2
@@ -100,11 +100,11 @@ hook.Add("DrawMenu", "Raid.recover", function(menu)
     if count <= rows then start = 1
     elseif start > count then start = math.max(1, start - rows) end
     for i = start, math.min(count, start + rows - 1) do
-        local item = loot.items[i]
+        local item = loot.entries[i]
         local top = y + 48 + (i - start) * 38
         draw.rect(x + 12, top, w - 104, 32, "192437ac")
-        local info = view.itemCatalog and view.itemCatalog[item.kind]
-        draw.label(x + 22, top + 22, w - 122, item.name, 17, info and info.rarityColor or white, "left")
+        local info = view.attachments and view.attachments[item.kind]
+        draw.label(x + 22, top + 22, w - 122, info.name, 17, info and info.tint or white, "left")
         draw.button(item.id, x + w - 84, top, 66, 32, "Take", tile, cyan, true)
     end
     if count == 0 then draw.text(x + 18, y + 76, "EMPTY", 18, cyan) end
@@ -124,5 +124,6 @@ hook.Add("Click", "Raid.recover", function(menu, id)
     if id == "exit" then ui.close()
     elseif id == "prev" then start = math.max(1, start - rows)
     elseif id == "next" then start += rows
-    else ui.takeLoot(id) end
+    elseif id == "all" then ui.edit("take_all", {all = true})
+    else ui.edit("take", {id = id}) end
 end)

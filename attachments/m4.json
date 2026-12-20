@@ -1,0 +1,12 @@
+{
+  "name": "M4 Carbine",
+  "slot": "main",
+  "tint": "55ebbd",
+  "rarity": "uncommon",
+  "model": "rifle",
+  "prefab": "m4",
+  "size": [
+    3,
+    1
+  ]
+}

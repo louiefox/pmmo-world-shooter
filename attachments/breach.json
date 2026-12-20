@@ -1,0 +1,12 @@
+{
+  "name": "Breach 12",
+  "slot": "main",
+  "tint": "ffb23b",
+  "rarity": "rare",
+  "model": "breach",
+  "prefab": "breach",
+  "size": [
+    3,
+    1
+  ]
+}

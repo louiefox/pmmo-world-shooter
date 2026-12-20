@@ -102,7 +102,7 @@ local function leave(p)
     members[p.id] = nil
     p.reset, p.yaw = "return_pad", 0
     p.can_fire, p.invulnerable = false, true
-    p.can_trade, p.can_travel = false, false
+    p.can_travel = false
     p.view = {deployed = false}
 end
 
@@ -125,7 +125,7 @@ local function roster(players)
             continue
         end
         if round == 0 then
-            if not atGate(p) or p.inventory_open then members[p.id] = nil continue end
+            if not atGate(p) or p.storage_open then members[p.id] = nil continue end
             local team = choices[requests[p.id]]
             if team then m = {team = team} end
         end
@@ -186,7 +186,7 @@ local function arena(p, m, tick, seconds)
     p.loadout = {
         tool = weapons[round].id,
         hide_equipment = true,
-        lock_inventory = true,
+        lock_storage = true,
         keep_on_death = true,
     }
     local status = result
@@ -226,12 +226,12 @@ function shared.gunfightStep(tick, players)
         elseif not p.reset and atGate(p) then
             p.view = {
                 game = "gate", team = m and teams[m.team], blue = counts[1], orange = counts[2],
-                round = round, seconds = phase == "starting" and seconds or nil, open = p.inventory_open,
+                round = round, seconds = phase == "starting" and seconds or nil, open = p.storage_open,
             }
         else
             continue
         end
-        p.can_trade, p.can_travel, p.occlude = false, false, true
+        p.can_travel, p.occlude = false, true
         if round == 0 or not m then p.can_fire, p.invulnerable = false, true end
     end
     if phase == "live" then

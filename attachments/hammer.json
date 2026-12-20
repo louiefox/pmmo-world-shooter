@@ -1,0 +1,12 @@
+{
+  "name": "Hammer .50",
+  "slot": "sidearm",
+  "tint": "ff8354",
+  "rarity": "rare",
+  "model": "hammer",
+  "prefab": "hammer",
+  "size": [
+    2,
+    1
+  ]
+}

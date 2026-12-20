@@ -1,0 +1,12 @@
+{
+  "name": "Viper Auto",
+  "slot": "sidearm",
+  "tint": "b9ed60",
+  "rarity": "uncommon",
+  "model": "viper",
+  "prefab": "viper",
+  "size": [
+    2,
+    1
+  ]
+}

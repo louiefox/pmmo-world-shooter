@@ -1,0 +1,12 @@
+{
+  "name": "Longshot DMR",
+  "slot": "main",
+  "tint": "54efd1",
+  "rarity": "rare",
+  "model": "longshot",
+  "prefab": "longshot",
+  "size": [
+    4,
+    1
+  ]
+}

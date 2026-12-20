@@ -123,13 +123,13 @@ hook.Add("Draw", "Raid.loadout", function()
     local y = view.height - 110
     if view.width < 420 then y -= 80 end
     local main = view.weapon_slot == "main"
-    local catalog = view.itemCatalog
+    local catalog = view.attachments
     draw.panel(x, y, 196, 92, ink, edge)
     if d.weapon then
         local tint = d.team == "Blue" and shared.BLUE or shared.ORANGE
-        local weapon = catalog and view.tool.Item and catalog[view.tool.Item.kind]
+        local weapon = catalog and view.tool.Mount and catalog[view.tool.Mount.kind]
         draw.text(x + 15, y + 21, "GUNFIGHT", 13, tint)
-        draw.label(x + 15, y + 49, 168, string.upper(d.weapon), 23, weapon and weapon.rarityColor or white, "left")
+        draw.label(x + 15, y + 49, 168, string.upper(d.weapon), 23, weapon and weapon.tint or white, "left")
         draw.text(x + 15, y + 76, "[X]   Leave match", 13, muted)
     else
         if main or view.weapon_slot == "sidearm" then
@@ -140,13 +140,13 @@ hook.Add("Draw", "Raid.loadout", function()
         local first = primary and primary.name or (gear.main and "M4 Carbine" or "Empty")
         local second = sidearm and sidearm.name or (gear.sidearm and "P9 Pistol" or "Empty")
         draw.label(x + 16, y + 26, 168, "1    " .. string.upper(first), 19,
-            primary and primary.rarityColor or (main and white or muted), "left")
+            primary and primary.tint or (main and white or muted), "left")
         draw.label(x + 16, y + 51, 168, "2    " .. string.upper(second), 19,
-            sidearm and sidearm.rarityColor or (view.weapon_slot == "sidearm" and white or muted), "left")
+            sidearm and sidearm.tint or (view.weapon_slot == "sidearm" and white or muted), "left")
         local function armorColor(kind)
             if not kind then return muted end
             local item = catalog and catalog[kind]
-            return item and item.rarityColor or cyan
+            return item and item.tint or cyan
         end
         draw.text(x + 16, y + 78, "HEAD", 12, armorColor(gear.helmet))
         draw.text(x + 58, y + 78, "VEST", 12, armorColor(gear.armor))

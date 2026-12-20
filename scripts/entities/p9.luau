@@ -1,5 +1,4 @@
 ecs.prefab("p9", {
-    Item = {name = "P9 Pistol", width = 2, height = 1, slot = "sidearm", tint = "ffdc76"},
     Model = {id = "pistol"},
     Tool = {shoulder = true, action_key = "R"},
     SemiAuto = {},
