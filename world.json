@@ -37,7 +37,6 @@
     "player.json",
     "player_hitboxes.json",
     "rigs/human.json",
-    "hud.json",
     "attachments/kevlar.json",
     "attachments/ballistic_helmet.json",
     "attachments/kevlar_shoulders.json",
@@ -144,6 +143,17 @@
     "prefabs/screen.json",
     "prefabs/signals.json",
     "prefabs/stores.json",
-    "prefabs/timber.json"
+    "prefabs/timber.json",
+    "ui/manifest.json",
+    "ui/index.html",
+    "ui/style.css",
+    "ui/main.js",
+    "ui/screen.js",
+    "ui/assets/display.ttf",
+    "ui/inventory.js",
+    "ui/inventory.css",
+    "ui/sign.html",
+    "ui/sign.js",
+    "ui/sign.css"
   ]
 }

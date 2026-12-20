@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="inventory.css"/>
+</head>
+<body>
+  <div id="anchors"></div>
+  <main id="hud">
+    <div id="aim"></div>
+    <div id="prompt"></div>
+    <output id="message" aria-live="polite"></output>
+    <section id="score"><b id="heading"></b><div id="teams"><span id="blue"></span><span id="clock"></span><span id="orange"></span></div><div id="hint"></div><progress id="extract" aria-label="Extraction"></progress><div id="compass"><i id="bearing"></i></div></section>
+    <section id="vitals">HP <b id="hp"></b><progress id="health" aria-label="Health"></progress></section>
+    <section id="guns"><div id="ammo"></div><progress id="rounds" aria-label="Rounds"></progress><small id="optic"></small><div id="primary"></div><div id="sidearm"></div><small id="armor"></small></section>
+    <div id="scope"></div><div id="hit" hidden="hidden"></div>
+    <section id="replay" hidden="hidden"><b>KILL CAM</b><progress id="time" aria-label="Replay"></progress><div id="versus"></div></section>
+  </main>
+  <section id="menu" role="dialog" aria-modal="true" aria-label="World menu" hidden="hidden"></section><div id="ghost" hidden="hidden"></div>
+  <section id="travel" hidden="hidden">
+    <strong id="destination"></strong>
+    <progress id="journey" aria-label="Travel"></progress>
+  </section>
+  <script src="screen.js"></script>
+  <script src="inventory.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

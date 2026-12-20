@@ -31,7 +31,8 @@ hook.Add("Start", "Gunfight.sign", function()
     if old and old:has("Sign") then old:despawn() end
     local sign = ecs.find("gunfight") or ecs.spawn("gunfight")
     sign:set("Position", {x = -5, z = 116.22, yaw = 0})
-    sign:set("Sign", {title = "GUNFIGHT", height = 3.67})
+    sign:set("Sign", {title = "GUNFIGHT"})
+    sign:set("Display", {template = "noticeboard", offset = 3.67, width = 4})
 end)
 
 function shared.inGunfight(id)

@@ -1,0 +1,41 @@
+@font-face {
+  font-family: Display;
+  src: url("assets/display.ttf");
+}
+#board {
+  position: absolute;
+  left: 6px;
+  top: 45px;
+  width: 948px;
+  height: 198px;
+  background: #2c3027;
+}
+i {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 462px;
+  height: 15px;
+  background: #ffc451;
+}
+i + i {
+  left: 474px;
+}
+.duel i {
+  background: #54bbff;
+}
+.duel i + i {
+  background: #ff8354;
+}
+strong {
+  position: absolute;
+  left: 25px;
+  top: 25px;
+  width: 898px;
+  height: 165px;
+  text-align: center;
+  font:
+    116px/165px Display,
+    sans-serif;
+  color: #f4e7bf;
+}

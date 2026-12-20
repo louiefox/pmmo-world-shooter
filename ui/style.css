@@ -1,0 +1,281 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  overflow: hidden;
+  user-select: none;
+  margin: 0;
+}
+#world {
+  position: fixed;
+  inset: 0;
+}
+#hud,
+#anchors,
+#travel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#travel {
+  background: var(--ink);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  z-index: 5;
+}
+#destination {
+  font: bold clamp(24px, 5vw, 48px) var(--title);
+}
+#journey {
+  width: min(75vw, 500px);
+}
+progress {
+  accent-color: var(--accent);
+  width: 100%;
+  height: 9px;
+  display: block;
+}
+.anchor {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  text-shadow:
+    1px 1px 3px #000,
+    0 0 5px #000;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 700;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.anchor progress {
+  width: 72px;
+  height: 5px;
+  margin: 4px auto;
+  accent-color: #f27369;
+}
+.anchor.player progress {
+  accent-color: var(--accent);
+}
+#aim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #000a;
+}
+#message,
+#prompt {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 9px 18px;
+  max-width: 90vw;
+  background: var(--ink);
+  color: var(--accent);
+  font-weight: 600;
+}
+#message:empty,
+#prompt:empty {
+  display: none;
+}
+.still *,
+.still *::before,
+.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root {
+  --title: Display, sans-serif;
+  --ink: #0b101ef5;
+  --edge: #405372;
+  --tile: #192437;
+  --accent: #7eddfc;
+  --paper: #f4f8ff;
+  color: var(--paper);
+  font: 500 14px system-ui;
+}
+#score,
+#vitals,
+#guns,
+#replay {
+  position: absolute;
+  padding: 14px 18px;
+  background: var(--ink);
+  border: 1px solid var(--edge);
+  border-left: 3px solid #ff5269;
+}
+#score,
+#replay {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 16px;
+  width: min(440px, 94vw);
+}
+#score b,
+#hp,
+#versus,
+#guns {
+  font: 22px var(--title);
+}
+#hint,
+#armor,
+#optic {
+  color: #b9c8de;
+  font: 13px system-ui;
+  white-space: pre-line;
+}
+#teams {
+  display: flex;
+  justify-content: space-between;
+  font: 22px var(--title);
+}
+#blue {
+  color: #54bbff;
+}
+#orange {
+  color: #ff8354;
+}
+#score.tracking {
+  padding-right: 76px;
+}
+#compass {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--edge);
+  background: linear-gradient(white, white) center 4px / 2px 10px no-repeat;
+}
+#bearing {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  width: 8px;
+  height: 8px;
+  background: #62f8bd;
+  border-radius: 50%;
+}
+#vitals {
+  left: 16px;
+  bottom: 16px;
+  width: min(220px, 40vw);
+}
+#guns {
+  bottom: 16px;
+  right: 16px;
+  width: min(230px, 48vw);
+  border-left-color: var(--accent);
+}
+#ammo {
+  font-size: 28px;
+}
+#guns .active {
+  color: var(--accent);
+}
+#prompt {
+  bottom: 105px;
+}
+#message {
+  bottom: 154px;
+}
+#replay {
+  top: auto;
+  bottom: 16px;
+}
+#scope,
+#hit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(
+        90deg,
+        var(--accent) 30%,
+        transparent 30% 70%,
+        var(--accent) 70%
+      )
+      center/100% 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom/2px 30% no-repeat;
+}
+#hit {
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  --accent: white;
+  background-size:
+    100% 3px,
+    3px 100%;
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--accent) 30%,
+      transparent 30% 70%,
+      var(--accent) 70%
+    ),
+    linear-gradient(var(--accent) 30%, transparent 30% 70%, var(--accent) 70%);
+}
+#hit.head {
+  --accent: #ffcd58;
+}
+#hit.lethal {
+  --accent: #ff5269;
+}
+#hit.head::after {
+  content: "⌃";
+  position: absolute;
+  transform: translate(-10px, -12px) rotate(-45deg);
+  color: #ffcd58;
+}
+#menu {
+  --cell: clamp(31px, 4.25vw, 49px);
+}
+.equipment {
+  display: grid;
+  gap: 4px;
+  min-width: 190px;
+}
+.equipment .slot {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  grid-template-rows: 49px;
+  align-items: stretch;
+}
+.slot > small {
+  align-self: center;
+  text-align: left;
+}
+.loot {
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  #guns {
+    font-size: 16px;
+  }
+  #prompt,
+  #message {
+    bottom: 42%;
+  }
+  #message {
+    bottom: 54%;
+  }
+  #vitals {
+    padding: 8px;
+  }
+}
