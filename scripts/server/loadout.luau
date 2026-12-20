@@ -37,15 +37,21 @@ hook.Add("Input", "Loadout.switch", function(player, key)
     end
 end)
 
-hook.Add("ProjectileHit", "Loadout.damage", function(tick, attacker, victim, part, damage)
-    if part == "head" then return damage * 2 end
-    if part ~= "chest" and part ~= "abdomen" then
-        return math.round(damage * 0.75)
+local protection = {
+    head = "helmet", chest = "armor", abdomen = "armor",
+    left_arm = "shoulders", right_arm = "shoulders",
+    left_thigh = "thighs", right_thigh = "thighs",
+}
+
+hook.Add("ProjectileHit", "Loadout.damage", function(_, _, victim, part, damage)
+    local slot = protection[part]
+    local piece = slot and victim.equipped[slot]
+    if slot == "helmet" then
+        if not piece then return damage * 2 end
+    elseif slot ~= "armor" then
+        damage = math.round(damage * 0.75)
     end
-    local vest = victim.equipped.armor
-    if vest and vest.kind == "kevlar" then
-        return math.max(0, damage - vest.armor)
-    end
+    return math.max(0, damage - (piece and piece.armor or 0))
 end)
 
 local stance = {left_thigh = 0, left_shin = 0, left_foot = 0, right_thigh = 1, right_shin = 1, right_foot = 1}

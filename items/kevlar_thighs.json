@@ -1,0 +1,9 @@
+{
+  "name": "Kevlar Thigh Armour",
+  "size": [2, 2],
+  "slot": "thighs",
+  "model": "kevlar_thighs",
+  "arm_clearance": 0.34,
+  "tint": "a8be81",
+  "armor": 4
+}

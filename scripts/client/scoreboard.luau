@@ -112,7 +112,7 @@ hook.Add("Draw", "Raid.loadout", function()
     if view.hudHidden then return end
     local gear = view.equipped
     local d = view.data
-    if not d.weapon and not (gear.main or gear.sidearm or gear.armor) then return end
+    if not (d.weapon or gear.main or gear.sidearm or gear.armor or gear.helmet or gear.shoulders or gear.thighs) then return end
     local x = view.width - 214
     local y = view.height - 110
     if view.width < 420 then y -= 80 end
@@ -131,15 +131,21 @@ hook.Add("Draw", "Raid.loadout", function()
         end
         local primary = catalog and gear.main and catalog[gear.main]
         local sidearm = catalog and gear.sidearm and catalog[gear.sidearm]
-        local armor = catalog and gear.armor and catalog[gear.armor]
         local first = primary and primary.name or (gear.main and "M4 Carbine" or "Empty")
         local second = sidearm and sidearm.name or (gear.sidearm and "P9 Pistol" or "Empty")
         draw.label(x + 16, y + 26, 168, "1    " .. string.upper(first), 19,
             primary and primary.rarityColor or (main and white or muted), "left")
         draw.label(x + 16, y + 51, 168, "2    " .. string.upper(second), 19,
             sidearm and sidearm.rarityColor or (view.weapon_slot == "sidearm" and white or muted), "left")
-        draw.text(x + 16, y + 78, gear.armor and "Kevlar equipped" or "No armor", 13,
-            armor and armor.rarityColor or (gear.armor and cyan or muted))
+        local function armorColor(kind)
+            if not kind then return muted end
+            local item = catalog and catalog[kind]
+            return item and item.rarityColor or cyan
+        end
+        draw.text(x + 16, y + 78, "HEAD", 12, armorColor(gear.helmet))
+        draw.text(x + 58, y + 78, "VEST", 12, armorColor(gear.armor))
+        draw.text(x + 96, y + 78, "ARMS", 12, armorColor(gear.shoulders))
+        draw.text(x + 139, y + 78, "THIGHS", 12, armorColor(gear.thighs))
     end
     draw.rect(x + 16, y + 59, 164, 1, edge)
     for _, tool in ipairs(ecs.query({"Equipped", "Magazine"})) do

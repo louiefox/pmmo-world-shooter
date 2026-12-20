@@ -1,0 +1,8 @@
+{
+  "name": "Ballistic Helmet",
+  "size": [2, 2],
+  "slot": "helmet",
+  "model": "ballistic_helmet",
+  "tint": "a8be81",
+  "armor": 4
+}

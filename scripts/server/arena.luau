@@ -8,9 +8,9 @@ local stash = inventory.defineGrid("stash", {
 
 local entries = {"west", "east", "north", "south"}
 local function supply()
-    loot.spawn("Signal case", "field_case", -46, 43, {"radio", "radio", "p9"}, 179)
-    loot.spawn("Signal case", "field_case", 46, 43, {"radio", "radio", "p9"}, 179)
-    loot.spawn("Weapons case", "field_case", 0, -26, {"m4", "radio"}, 179)
+    loot.spawn("Signal case", "field_case", -46, 43, {"kevlar_shoulders", "radio", "radio", "p9"}, 179)
+    loot.spawn("Signal case", "field_case", 46, 43, {"kevlar_thighs", "radio", "radio", "p9"}, 179)
+    loot.spawn("Weapons case", "field_case", 0, -26, {"m4", "radio", "ballistic_helmet"}, 179)
 end
 hook.Add("Start","Raid.supplies",supply)
 world.every("supplies",180,supply)
