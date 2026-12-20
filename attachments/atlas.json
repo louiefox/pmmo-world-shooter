@@ -1,0 +1,12 @@
+{
+  "name": "Atlas LMG",
+  "slot": "main",
+  "tint": "d5a6ff",
+  "rarity": "epic",
+  "model": "atlas",
+  "prefab": "atlas",
+  "size": [
+    4,
+    1
+  ]
+}

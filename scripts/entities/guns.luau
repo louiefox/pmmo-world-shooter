@@ -1,5 +1,4 @@
 ecs.prefab("swift", {
-    Item = {name = "Swift SMG", width = 2, height = 1, slot = "main", tint = "54bbff", rarity = "uncommon"},
     Model = {id = "swift"},
     Tool = {shoulder = true, action_key = "R"},
     Automatic = {},
@@ -16,7 +15,6 @@ ecs.prefab("swift", {
 })
 
 ecs.prefab("longshot", {
-    Item = {name = "Longshot DMR", width = 4, height = 1, slot = "main", tint = "54efd1", rarity = "rare"},
     Model = {id = "longshot"},
     Tool = {shoulder = true, action_key = "R"},
     SemiAuto = {},
@@ -34,7 +32,6 @@ ecs.prefab("longshot", {
 })
 
 ecs.prefab("hammer", {
-    Item = {name = "Hammer .50", width = 2, height = 1, slot = "sidearm", tint = "ff8354", rarity = "rare"},
     Model = {id = "hammer"},
     Tool = {shoulder = true, action_key = "R"},
     SemiAuto = {},
@@ -51,7 +48,6 @@ ecs.prefab("hammer", {
 })
 
 ecs.prefab("breach", {
-    Item = {name = "Breach 12", width = 3, height = 1, slot = "main", tint = "ffb23b", rarity = "rare"},
     Model = {id = "breach"},
     Tool = {shoulder = true, action_key = "R"},
     SemiAuto = {},
@@ -68,7 +64,6 @@ ecs.prefab("breach", {
 })
 
 ecs.prefab("viper", {
-    Item = {name = "Viper Auto", width = 2, height = 1, slot = "sidearm", tint = "b9ed60", rarity = "uncommon"},
     Model = {id = "viper"},
     Tool = {shoulder = true, action_key = "R"},
     Automatic = {},
@@ -85,7 +80,6 @@ ecs.prefab("viper", {
 })
 
 ecs.prefab("atlas", {
-    Item = {name = "Atlas LMG", width = 4, height = 1, slot = "main", tint = "d5a6ff", rarity = "epic"},
     Model = {id = "atlas"},
     Tool = {shoulder = true, action_key = "R"},
     Automatic = {},

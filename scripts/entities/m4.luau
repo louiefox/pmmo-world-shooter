@@ -1,5 +1,4 @@
 ecs.prefab("m4", {
-    Item = {name = "M4 Carbine", width = 3, height = 1, slot = "main", tint = "55ebbd", rarity = "uncommon"},
     Model = {id = "rifle"},
     Tool = {shoulder = true, action_key = "R"},
     Automatic = {},

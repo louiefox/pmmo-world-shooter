@@ -1,6 +1,11 @@
 {
-  "drop_on_death": true,
-  "layout": {
+  "initial": [
+    {
+      "kind": "p9",
+      "slot": "sidearm"
+    }
+  ],
+  "view": {
     "pack_slot": "backpack",
     "active_slot": "main",
     "slots": [
@@ -32,11 +37,14 @@
       3
     ]
   },
-  "starter": [
-    {
-      "kind": "p9",
-      "slot": "sidearm"
+  "panels": {
+    "stash": {
+      "id": "stash",
+      "width": 5,
+      "height": 8,
+      "title": "Personal stash",
+      "hint": "Stored gear stays here when you die"
     }
-  ],
-  "keep_last": ["p9"]
+  },
+  "options": {}
 }

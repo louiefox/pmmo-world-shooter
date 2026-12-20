@@ -1,10 +1,10 @@
-local stash = inventory.defineGrid("stash", {
-    title = "Personal stash",
-    hint = "Stored gear stays here when you die",
-    width = 5,
-    height = 8,
-    persistent = true,
-})
+local stash = "stash"
+
+hook.Add("Storage", "Raid.access", function(id, view, action)
+    if not action then return true end
+    if view > 0 then return action == "take" or action == "take_all" end
+    return action == "move"
+end)
 
 local entries = {"west", "east", "north", "south"}
 local function supply()
@@ -55,15 +55,15 @@ hook.Add("Step", "Raid.loop", function(tick, players)
         p.occlude = true
         if p.hp <= 0 then
             data.lost = true
-            p.saved.entry = 0
+            if entry ~= 0 then p:save("entry", 0) end
         elseif entry == 0 and p:inside("hub") then
             if p:inside("gate") then
-                if p.inventory_open then
+                if p.storage_open then
                     data.waiting = true
                 else
                     cursor = cursor % #entries + 1
                     entry = cursor
-                    p.saved.entry = entry
+                    p:save("entry", entry)
                 end
             end
         elseif entry == 0 then
@@ -78,7 +78,7 @@ hook.Add("Step", "Raid.loop", function(tick, players)
             end
             data.deployed = true
             local extracting = closest(p, data)
-            if not p.inventory_open and extracting then
+            if not p.storage_open and extracting then
                 local finish = holding[p.id] or tick + shared.HOLD * HZ
                 nextHolding[p.id] = finish
                 data.remaining = math.ceil((finish - tick) / HZ)
@@ -86,8 +86,9 @@ hook.Add("Step", "Raid.loop", function(tick, players)
                 if tick >= finish then
                     p.reset = "return_pad"
                     p.yaw = 0
-                    p.saved.entry = 0
-                    p.notice = "Extracted. Loadout secured."
+                    p:save("entry", 0)
+                    p:save("usd", math.min(2147483647, (p.saved.usd or 0) + 100))
+                    p.notice = "Extracted. Loadout secured.  +$100"
                     data.deployed = false
                     data.progress = nil
                     nextHolding[p.id] = nil
@@ -99,8 +100,7 @@ hook.Add("Step", "Raid.loop", function(tick, players)
 
         local hub = p.hp > 0 and not data.deployed and (p:inside("hub") or p.reset == "return_pad")
         if hub and queued > 0 then data.queued = queued end
-        p.inventory_panel = hub and stash or nil
-        p.can_trade = hub
+        p.storage_panel = hub and stash or nil
         p.can_travel = hub
         p.can_fire = data.deployed
         p.invulnerable = not data.deployed

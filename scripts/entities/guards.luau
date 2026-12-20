@@ -10,7 +10,7 @@ local function guard(kind, title, preset, hp, weapon, range, attack, route)
         Wander = route.wander,
         Vision = {range = range},
         Targeting = {mode = "hostile"},
-        Inventory = {loadout = kind, weapon = weapon},
+        Equipment = {loadout = kind, weapon = weapon},
         RangedAttack = attack,
         Lootable = {seconds = 180},
         ReturnDelay = {seconds = 90},

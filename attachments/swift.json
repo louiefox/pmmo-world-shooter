@@ -1,0 +1,12 @@
+{
+  "name": "Swift SMG",
+  "slot": "main",
+  "tint": "54bbff",
+  "rarity": "uncommon",
+  "model": "swift",
+  "prefab": "swift",
+  "size": [
+    2,
+    1
+  ]
+}

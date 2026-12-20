@@ -3,7 +3,7 @@ input.bind("2")
 
 local function issueSidearm(player)
     if shared.inGunfight(player.id) then return end
-    if player:count("p9") == 0 and player:count("m4") == 0 and player:giveItem("p9", true) then
+    if shared.count(player, "p9") == 0 and shared.count(player, "m4") == 0 and shared.grant(player, "p9", true) then
         player:setActiveTool("sidearm")
     end
 end
@@ -51,7 +51,7 @@ hook.Add("ProjectileHit", "Loadout.damage", function(_, _, victim, part, damage)
     elseif slot ~= "armor" then
         damage = math.round(damage * 0.75)
     end
-    return math.max(0, damage - (piece and piece.armor or 0))
+    return math.max(0, damage - (piece and piece.properties.armor or 0))
 end)
 
 local stance = {left_thigh = 0, left_shin = 0, left_foot = 0, right_thigh = 1, right_shin = 1, right_foot = 1}
