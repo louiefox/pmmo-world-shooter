@@ -1,14 +1,14 @@
-local function station(id)
+local function station(id, preset)
     ecs.prefab(id, {
         Rig = {id = "human"},
-        Appearance = {outfit = "fatigues"},
+        Appearance = {outfit = "fatigues", preset = preset},
         Interactable = {range = 3},
         Dialogue = {id = id},
         LookAtInteractor = {},
     })
 end
 
-station("armorer")
-station("outfitter")
-station("broker")
-station("briefing")
+station("armorer", "Rowan")
+station("outfitter", "Ember")
+station("broker", "Vale")
+station("briefing", "Wren")
