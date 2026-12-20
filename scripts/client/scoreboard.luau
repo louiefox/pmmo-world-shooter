@@ -112,7 +112,7 @@ hook.Add("Draw", "Raid.loadout", function()
     if view.hudHidden then return end
     local gear = view.equipped
     local d = view.data
-    if not d.weapon and not (gear.main or gear.sidearm or gear.armor) then return end
+    if not (d.weapon or gear.main or gear.sidearm or gear.armor or gear.helmet or gear.shoulders or gear.thighs) then return end
     local x = view.width - 214
     local y = view.height - 110
     if view.width < 420 then y -= 80 end
@@ -129,7 +129,10 @@ hook.Add("Draw", "Raid.loadout", function()
         end
         draw.text(x + 16, y + 26, "1    " .. (gear.main and "M4 CARBINE" or "EMPTY"), 19, main and white or muted)
         draw.text(x + 16, y + 51, "2    " .. (gear.sidearm and "P9 PISTOL" or "EMPTY"), 19, view.weapon_slot == "sidearm" and white or muted)
-        draw.text(x + 16, y + 78, gear.armor and "Kevlar equipped" or "No armor", 13, gear.armor and cyan or muted)
+        draw.text(x + 16, y + 78, "HEAD", 12, gear.helmet and cyan or muted)
+        draw.text(x + 58, y + 78, "VEST", 12, gear.armor and cyan or muted)
+        draw.text(x + 96, y + 78, "ARMS", 12, gear.shoulders and cyan or muted)
+        draw.text(x + 139, y + 78, "THIGHS", 12, gear.thighs and cyan or muted)
     end
     draw.rect(x + 16, y + 59, 164, 1, edge)
     for _, tool in ipairs(ecs.query({"Equipped", "Magazine"})) do

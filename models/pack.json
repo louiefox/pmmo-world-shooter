@@ -1,8 +1,3 @@
 [
-  {"shape":"cube","position":[0,0.27,0.26],"size":[0.4,0.47,0.21],"color":"4e5b4a","ink":false,"anchor":"body"},
-  {"shape":"cube","position":[0,0.1,0.39],"size":[0.35,0.16,0.1],"color":"374539","ink":false,"anchor":"body"},
-  {"shape":"cube","position":[0,0.35,0.39],"size":[0.36,0.19,0.11],"color":"667457","ink":false,"anchor":"body"},
-  {"shape":"cube","position":[0,0.44,0.45],"size":[0.37,0.04,0.02],"color":"c5985e","ink":false,"anchor":"body"},
-  {"shape":"cube","position":[-0.14,0.28,0.447],"size":[0.038,0.46,0.023],"color":"232e2c","ink":false,"anchor":"body"},
-  {"shape":"cube","position":[0.14,0.28,0.447],"size":[0.038,0.46,0.023],"color":"232e2c","ink":false,"anchor":"body"}
+  {"shape":"wearable","wearable":"PatrolPack","color":"ffffff"}
 ]

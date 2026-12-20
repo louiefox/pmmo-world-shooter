@@ -6,12 +6,19 @@
     "slots": [
       "main",
       "sidearm",
+      "backpack",
+      "helmet",
       "armor",
-      "backpack"
+      "shoulders",
+      "thighs"
     ],
     "labels": {
       "main": "Primary [1]",
       "sidearm": "Sidearm [2]",
+      "helmet": "Helmet",
+      "armor": "Vest",
+      "shoulders": "Shoulders",
+      "thighs": "Thighs",
       "title": "Loadout",
       "pockets": "Pockets"
     },
