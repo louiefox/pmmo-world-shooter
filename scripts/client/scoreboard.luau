@@ -54,7 +54,7 @@ hook.Add("Draw", "Raid.status", function()
     if view.width < 760 then y = 84 end
     local color = shared.MINT
     local title = "TRADING HUB"
-    local hint = "Tab   Stash     /    Gunfight left    /    Raid ahead"
+    local hint = "Tab   Inventory    /   Gunfight left    /   Raid ahead"
     if data.queued then
         hint = "Gunfight   " .. data.queued .. " queued    /    Join at the left gate"
     end
