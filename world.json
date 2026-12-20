@@ -57,6 +57,7 @@
     "scripts/server/gunfight.luau",
     "scripts/server/loadout.luau",
     "scripts/shared/rules.luau",
+    "scripts/client/hud.luau",
     "scripts/client/scoreboard.luau",
     "scripts/client/gunfight.luau",
     "models/pack.json",

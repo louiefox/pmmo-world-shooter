@@ -1,9 +1,3 @@
 {
-  "flight": {
-    "label": "Altitude",
-    "color": "55ebbd"
-  },
-  "pack": {
-    "label": "Loadout   [Tab]"
-  }
+  "defaults": false
 }
