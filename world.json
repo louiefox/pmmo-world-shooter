@@ -4,6 +4,10 @@
   "entry_map": "airfield",
   "max_players": 16,
   "files": [
+    "icons/squad.svg",
+    "icons/rounds.svg",
+    "icons/medic.svg",
+    "icons/hazard.svg",
     "models/scrub.json",
     "models/gun_gate.json",
     "models/swift.json",

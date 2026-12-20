@@ -1,5 +1,8 @@
-local white = "f0f5ff"
-local muted = "b6c7db"
+local white = "f4f8ff"
+local muted = "aabed6"
+local red = "ff5269"
+local edge = "465773"
+local ink = "0b101eef"
 
 local frames = {}
 local lastTick = 0
@@ -90,37 +93,41 @@ end)
 hook.Add("Draw", "Gunfight.score", function()
     local d = view.data
     if not d.game then return end
-    local x = view.width / 2 - 178
+    local w = math.min(422, view.width - 24)
+    local x = (view.width - w) / 2
+    local half = w / 2
     local y = 16
     if shooter then
-        draw.rect(0, 0, view.width, 46, "101b26ed")
-        draw.circle(x + 18, 23, 5, "ff524e")
-        draw.text(x + 32, 29, "FINAL KILL", 17, white)
-        draw.text(x + 166, 28, "ROUND " .. d.round .. "   /   " .. d.weapon, 14, shared.AMBER)
-        local bottom = view.height - 76
-        draw.rect(0, bottom, view.width, 76, "101b26ed")
-        draw.rect(0, bottom, view.width * progress, 3, shared.AMBER)
-        draw.text(x + 12, bottom + 26, "SHOOTER", 12, muted)
-        draw.text(x + 12, bottom + 53, shooter.name, 16, white)
-        draw.text(x + 192, bottom + 26, "ELIMINATED", 12, muted)
-        draw.text(x + 192, bottom + 53, victim.name, 16, white)
+        draw.rect(0, 0, view.width, 54, ink)
+        draw.circle(x + 12, 27, 5, red)
+        draw.text(x + 26, 35, "FINAL KILL", 24, white)
+        draw.label(x + 144, 33, w - 152, "ROUND " .. d.round .. "   /   " .. string.upper(d.weapon), 17, muted, "right")
+        local bottom = view.height - 80
+        draw.rect(0, bottom, view.width, 80, ink)
+        draw.progress(0, bottom, view.width, 3, progress, edge, red)
+        draw.text(x + 12, bottom + 28, "SHOOTER", 12, muted)
+        draw.label(x + 12, bottom + 58, half - 24, shooter.name, 22, white, "left")
+        draw.icon(x + half, bottom + 42, "squad", 28, red)
+        draw.label(x + half + 16, bottom + 28, half - 28, "ELIMINATED", 12, muted, "right")
+        draw.label(x + half + 16, bottom + 58, half - 28, victim.name, 22, white, "right")
         return
     end
-    if view.width < 760 then y = 84 end
     if d.game == "gate" then
-        draw.rect(x, y, 356, 134, "101b26f5")
-        draw.rect(x, y, 178, 3, shared.BLUE)
-        draw.rect(x + 178, y, 178, 3, shared.ORANGE)
-        draw.text(x + 16, y + 26, "GUNFIGHT    /    BEST OF " .. shared.ROUNDS, 16, white)
+        draw.panel(x, y, w, d.round > 0 and 104 or 164, ink, edge)
+        draw.icon(x + 34, y + 27, "squad", 34, red)
+        draw.text(x + 62, y + 35, "GUNFIGHT", 25, white)
+        draw.label(x + half, y + 32, half - 18, "BEST OF " .. shared.ROUNDS, 17, muted, "right")
         if d.round > 0 then
-            draw.text(x + 16, y + 59, "Match in progress    /    Round " .. d.round, 15, shared.AMBER)
-            draw.text(x + 16, y + 88, "Teams open again after the match.", 14, muted)
+            draw.text(x + 18, y + 62, "Match in progress    /    Round " .. d.round, 15, shared.AMBER)
+            draw.text(x + 18, y + 85, "Teams reopen after the match.", 14, muted)
             return
         end
-        draw.text(x + 16, y + 49, "One life each. New shared gun every round.", 13, muted)
-        draw.text(x + 16, y + 71, "Your gear stays safe. Step off to cancel.", 13, muted)
-        draw.text(x + 16, y + 96, "[B]   Blue    " .. d.blue, 16, shared.BLUE)
-        draw.text(x + 184, y + 96, "[O]   Orange    " .. d.orange, 16, shared.ORANGE)
+        draw.label(x + 18, y + 59, w - 36, "One life each. New shared gun every round.", 13, muted, "left")
+        draw.label(x + 18, y + 79, w - 36, "Your gear stays safe. Step off to cancel.", 13, muted, "left")
+        draw.rect(x + 18, y + 94, half - 22, 31, "163551")
+        draw.rect(x + half + 4, y + 94, half - 22, 31, "462836")
+        draw.label(x + 18, y + 116, half - 22, "[B]   BLUE    " .. d.blue, 19, shared.BLUE, "center")
+        draw.label(x + half + 4, y + 116, half - 22, "[O]   ORANGE    " .. d.orange, 19, shared.ORANGE, "center")
         local text = "Choose a team   /   Min. 1 per side"
         if d.open then
             text = "Close inventory to join"
@@ -130,26 +137,28 @@ hook.Add("Draw", "Gunfight.score", function()
         elseif d.seconds then
             text = "Choose a team   /   Starting in " .. d.seconds .. "s"
         end
-        draw.text(x + 16, y + 121, text, 14, white)
+        draw.label(x + 14, y + 148, w - 28, text, 14, white, "center")
         return
     end
 
     local tint = d.team == "Blue" and shared.BLUE or shared.ORANGE
-    draw.rect(x, y, 356, 96, "101b26f2")
-    draw.rect(x, y, 4, 96, tint)
-    draw.text(x + 16, y + 22, "ROUND   " .. d.round .. " / " .. shared.ROUNDS, 14, white)
-    draw.text(x + 144, y + 22, "Team " .. d.team, 14, tint)
-    draw.text(x + 295, y + 22, d.seconds .. "s", 14, white)
-    draw.text(x + 16, y + 48, "BLUE   " .. d.blue, 17, shared.BLUE)
-    draw.text(x + 136, y + 48, d.blueAlive .. "  ALIVE  " .. d.orangeAlive, 13, muted)
-    draw.text(x + 241, y + 48, d.orange .. "   ORANGE", 17, shared.ORANGE)
-    draw.line(x + 16, y + 60, x + 340, y + 60, "405068")
-    draw.text(x + 16, y + 82, d.status, 15, white)
+    draw.panel(x, y, w, 110, ink, edge)
+    draw.rect(x + 14, y, half - 18, 3, shared.BLUE)
+    draw.rect(x + half + 4, y, half - 18, 3, shared.ORANGE)
+    draw.text(x + 16, y + 25, "ROUND   " .. d.round .. " / " .. shared.ROUNDS, 13, muted)
+    draw.label(x + half, y + 25, half - 16, "TEAM " .. string.upper(d.team), 13, tint, "right")
+    draw.text(x + 16, y + 61, d.blue, 33, shared.BLUE)
+    draw.text(x + 48, y + 56, d.blueAlive .. " ALIVE", 16, shared.BLUE)
+    draw.label(x + half - 40, y + 57, 80, d.seconds .. "s", 26, white, "center")
+    draw.label(x + w - 128, y + 56, 80, d.orangeAlive .. " ALIVE", 16, shared.ORANGE, "right")
+    draw.label(x + w - 46, y + 61, 30, d.orange, 33, shared.ORANGE, "right")
+    draw.rect(x + 16, y + 72, w - 32, 1, edge)
+    local hint = "Time limit: lives, then HP"
     if d.game == "break" then
-        draw.text(x + 184, y + 82, "Next   " .. d.nextWeapon, 13, muted)
+        hint = "Next   " .. d.nextWeapon
     elseif d.game == "result" then
-        draw.text(x + 286, y + 82, "To hub", 13, muted)
-    else
-        draw.text(x + 150, y + 82, "At time limit, lives then HP", 13, muted)
+        hint = "To hub"
     end
+    draw.label(x + 16, y + 96, half - 16, d.status, 17, white, "left")
+    draw.label(x + half, y + 96, half - 16, hint, 13, muted, "right")
 end)
