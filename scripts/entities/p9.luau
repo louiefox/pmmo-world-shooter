@@ -13,7 +13,7 @@ ecs.prefab("p9", {
     presentation = shared.handgun,
     animations = {swap = shared.magazineChange(-0.105, 0.031, -0.23)},
     persist = {"Magazine"},
-    replicate = {"Magazine", "Reload", "Camera"},
+    replicate = {"Firearm", "Magazine", "Reload", "Camera"},
 })
 
 ecs.on("PrimaryPressed", {"SemiAuto"}, function(pistol)
