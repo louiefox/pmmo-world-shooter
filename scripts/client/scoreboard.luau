@@ -1,4 +1,9 @@
-local white = "f0f5ff"
+local white = "f4f8ff"
+local red = "ff5269"
+local cyan = "7eddfc"
+local muted = "aabed6"
+local ink = "0b101ee8"
+local edge = "465773"
 
 local lastHit = -1
 local flash = 0
@@ -22,7 +27,7 @@ hook.Add("Draw", "Raid.hit", function()
     local y = view.height / 2
     local color = white
     if headshot then color = shared.AMBER end
-    if lethal then color = "ff524e" end
+    if lethal then color = red end
     local r = 12 + flash * 16
     draw.line(x - r, y - r, x - 6, y - 6, color)
     draw.line(x + r, y - r, x + 6, y - 6, color)
@@ -37,112 +42,120 @@ end)
 hook.Add("DrawWorld", "Raid.sign", function(entity)
     if not entity.Sign then return end
     draw.billboard(entity.Sign.height, 4)
-    draw.rect(0, 16, 320, 64, "15202afa")
-    if entity.Sign.title == "GUNFIGHT" then
-        draw.text(68, 61, "GUN", 34, shared.BLUE)
-        draw.text(146, 61, "FIGHT", 34, shared.ORANGE)
-        return
-    end
-    draw.text(92, 61, entity.Sign.title, 34, shared.AMBER)
+    draw.panel(2, 14, 316, 68, "0b101efa", edge)
+    local tint = entity.Sign.title == "GUNFIGHT" and red or cyan
+    draw.icon(38, 48, "squad", 44, tint)
+    draw.label(66, 61, 234, entity.Sign.title, 39, white, "center")
+    draw.rect(72, 77, 178, 4, tint)
 end)
 
 hook.Add("Draw", "Raid.status", function()
     local data = view.data
-    if data.deployed == nil then return end
-    local x = view.width / 2 - 178
+    if view.hudHidden or data.deployed == nil then return end
+    local w = math.min(396, view.width - 32)
+    local x = (view.width - w) / 2
     local y = 16
-    if view.width < 760 then y = 84 end
-    local color = shared.MINT
+    local color = cyan
     local title = "TRADING HUB"
-    local hint = "Tab   Inventory    /   Gunfight left    /   Raid ahead"
+    local hint = "Tab  Loadout     /     Gunfight left     /     Raid ahead"
     if data.queued then
         hint = "Gunfight   " .. data.queued .. " queued    /    Join at the left gate"
     end
     if data.lost then
         title = "RAID LOST"
         hint = "Returning to the trading hub"
-        color = "ff8369"
+        color = red
     elseif data.waiting then
         title = "DEPLOYMENT"
         hint = "Close inventory to deploy"
         color = shared.AMBER
     elseif data.deployed then
         title = "AIRFIELD    /    PvPvE"
-        color = shared.AMBER
-        local east = data.dx >= 0 and " E" or " W"
-        local north = data.dz >= 0 and " S" or " N"
-        hint = "Extract   " .. data.distance .. " m    /   " .. math.abs(data.dx) .. east .. "   " .. math.abs(data.dz) .. north
-        if data.remaining == nil then
-            local r = 17 / math.max(1, data.distance)
-            local right = data.dx * math.cos(view.yaw) - data.dz * math.sin(view.yaw)
-            local behind = data.dx * math.sin(view.yaw) + data.dz * math.cos(view.yaw)
-            draw.circle(x + 322, y + 34, 24, "344557")
-            draw.circle(x + 322, y + 34, 22, "152331")
-            draw.circle(x + 322, y + 34, 3, white)
-            draw.line(x + 322, y + 30, x + 322, y + 22, white)
-            draw.circle(x + 322 + right * r, y + 34 + behind * r, 4, shared.MINT)
+        color = white
+        hint = "Searching for extraction"
+        if data.distance then
+            local east = data.dx >= 0 and " E" or " W"
+            local north = data.dz >= 0 and " S" or " N"
+            hint = "Extract   " .. data.distance .. " m    /   " .. math.abs(data.dx) .. east .. "   " .. math.abs(data.dz) .. north
         end
         if data.remaining ~= nil then
             title = "EXTRACTING     " .. data.remaining .. "s"
-            color = shared.MINT
+            color = cyan
             hint = "Stay on the pad with inventory closed"
         end
     end
-    draw.rect(x, y, 356, 68, "101b26ee")
-    draw.rect(x, y, 4, 68, color)
-    draw.text(x + 16, y + 25, title, 16, color)
-    draw.text(x + 16, y + 50, hint, 13, white)
+    draw.panel(x, y, w, 72, ink, edge)
+    draw.rect(x, y + 15, 3, 42, red)
+    local compass = data.distance and data.remaining == nil
+    local span = compass and w - 88 or w - 34
+    draw.label(x + 18, y + 31, span, title, 23, color, "left")
+    draw.label(x + 18, y + 55, span, hint, 13, muted, "left")
+    if compass then
+        local r = 17 / math.max(1, data.distance)
+        local right = data.dx * math.cos(view.yaw) - data.dz * math.sin(view.yaw)
+        local behind = data.dx * math.sin(view.yaw) + data.dz * math.cos(view.yaw)
+        local cx = x + w - 41
+        draw.circle(cx, y + 35, 24, edge)
+        draw.circle(cx, y + 35, 23, "0b101e")
+        draw.circle(cx, y + 35, 2, white)
+        draw.line(cx, y + 30, cx, y + 19, white)
+        draw.circle(cx + right * r, y + 35 + behind * r, 4, cyan)
+    elseif w > 350 then
+        draw.icon(x + w - 34, y + 23, "hazard", 16, red)
+    end
     if data.progress then
-        draw.rect(x, y + 64, 356 * data.progress, 4, color)
+        draw.progress(x + 12, y + 66, w - 24, 3, data.progress, edge, color)
     end
 end)
 
 hook.Add("Draw", "Raid.loadout", function()
     if view.hudHidden then return end
     local gear = view.equipped
-    if not gear or not (gear.main or gear.sidearm or gear.armor) then return end
-    local x = view.width - 180
-    local height = view.data.weapon and 106 or 86
-    local y = view.height - height - 16
-    if view.width < 660 then y -= 96 end
-    local mint = "55ebbd"
-    local muted = "95a8bf"
+    local d = view.data
+    if not d.weapon and not (gear.main or gear.sidearm or gear.armor) then return end
+    local x = view.width - 214
+    local y = view.height - 110
+    if view.width < 420 then y -= 80 end
+    local main = view.weapon_slot == "main"
+    draw.panel(x, y, 196, 92, ink, edge)
+    if d.weapon then
+        local tint = d.team == "Blue" and shared.BLUE or shared.ORANGE
+        draw.text(x + 15, y + 21, "GUNFIGHT", 13, tint)
+        draw.label(x + 15, y + 49, 168, string.upper(d.weapon), 23, white, "left")
+        draw.text(x + 15, y + 76, "[X]   Leave match", 13, muted)
+    else
+        if main or view.weapon_slot == "sidearm" then
+            draw.rect(x, y + (main and 10 or 35), 4, 20, red)
+        end
+        draw.text(x + 16, y + 26, "1    " .. (gear.main and "M4 CARBINE" or "EMPTY"), 19, main and white or muted)
+        draw.text(x + 16, y + 51, "2    " .. (gear.sidearm and "P9 PISTOL" or "EMPTY"), 19, view.weapon_slot == "sidearm" and white or muted)
+        draw.text(x + 16, y + 78, gear.armor and "Kevlar equipped" or "No armor", 13, gear.armor and cyan or muted)
+    end
+    draw.rect(x + 16, y + 59, 164, 1, edge)
     for _, tool in ipairs(ecs.query({"Equipped", "Magazine"})) do
         local ammo = tool.Magazine
-        local label = tool.Reload and "Reloading..." or ammo.rounds .. " / " .. ammo.capacity .. "    [R]"
-        draw.rect(x, y - 32, 164, 28, "111b2bed")
-        draw.text(x + 12, y - 12, label, 15, mint)
+        local tint = ammo.rounds <= ammo.capacity * 0.25 and red or cyan
+        local top = tool.Rail and y - 90 or y - 66
+        draw.panel(x, top, 196, y - top - 5, ink, edge)
+        draw.icon(x + 25, top + 26, "rounds", 20, tint)
+        if tool.Reload then
+            draw.text(x + 48, top + 33, "RELOADING", 22, cyan)
+        else
+            draw.text(x + 46, top + 38, ammo.rounds, 34, white)
+            draw.text(x + 96, top + 34, "/ " .. ammo.capacity, 19, muted)
+            draw.text(x + 156, top + 32, "[R]", 13, tint)
+        end
+        draw.progress(x + 16, top + 46, 164, 3, ammo.rounds / math.max(1, ammo.capacity), edge, tint)
         if tool.Rail then
-            draw.rect(x, y - 58, 164, 26, "111b2bed")
-            draw.text(x + 12, y - 40, tool.Optic and "[H]  Stow scope" or "[H]  Fit scope", 13, white)
+            draw.text(x + 16, top + 70, tool.Optic and "[H]  Stow scope" or "[H]  Fit scope", 13, white)
             if tool.Camera then
                 local cx = view.width / 2
                 local cy = view.height / 2
-                draw.line(cx - 28, cy, cx - 10, cy, mint)
-                draw.line(cx + 10, cy, cx + 28, cy, mint)
-                draw.line(cx, cy + 10, cx, cy + 28, mint)
+                draw.line(cx - 28, cy, cx - 10, cy, cyan)
+                draw.line(cx + 10, cy, cx + 28, cy, cyan)
+                draw.line(cx, cy + 10, cx, cy + 28, cyan)
             end
         end
+        break
     end
-    draw.rect(x, y, 164, height, "111b2bed")
-    if view.data.weapon then
-        local d = view.data
-        local tint = d.team == "Blue" and shared.BLUE or shared.ORANGE
-        draw.text(x + 12, y + 21, "GUNFIGHT", 13, tint)
-        draw.text(x + 12, y + 46, d.weapon, 16, white)
-        draw.line(x + 12, y + 59, x + 152, y + 59, "405068")
-        draw.text(x + 12, y + 88, "[X]   Leave match", 13, muted)
-        return
-    end
-    if view.weapon_slot == "main" then
-        draw.rect(x, y + 5, 3, 22, mint)
-    elseif view.weapon_slot == "sidearm" then
-        draw.rect(x, y + 29, 3, 22, mint)
-    end
-    local main = view.weapon_slot == "main" and mint or muted
-    local sidearm = view.weapon_slot == "sidearm" and mint or muted
-    draw.text(x + 12, y + 21, "[1]   " .. (gear.main and "M4 Carbine" or "Empty"), 14, main)
-    draw.text(x + 12, y + 45, "[2]   " .. (gear.sidearm and "P9 Pistol" or "Empty"), 14, sidearm)
-    draw.line(x + 12, y + 57, x + 152, y + 57, "405068")
-    draw.text(x + 12, y + 76, gear.armor and "Kevlar equipped" or "No armor", 13, gear.armor and white or muted)
 end)
