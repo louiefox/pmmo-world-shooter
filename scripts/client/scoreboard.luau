@@ -117,19 +117,29 @@ hook.Add("Draw", "Raid.loadout", function()
     local y = view.height - 110
     if view.width < 420 then y -= 80 end
     local main = view.weapon_slot == "main"
+    local catalog = view.itemCatalog
     draw.panel(x, y, 196, 92, ink, edge)
     if d.weapon then
         local tint = d.team == "Blue" and shared.BLUE or shared.ORANGE
+        local weapon = catalog and view.tool.Item and catalog[view.tool.Item.kind]
         draw.text(x + 15, y + 21, "GUNFIGHT", 13, tint)
-        draw.label(x + 15, y + 49, 168, string.upper(d.weapon), 23, white, "left")
+        draw.label(x + 15, y + 49, 168, string.upper(d.weapon), 23, weapon and weapon.rarityColor or white, "left")
         draw.text(x + 15, y + 76, "[X]   Leave match", 13, muted)
     else
         if main or view.weapon_slot == "sidearm" then
             draw.rect(x, y + (main and 10 or 35), 4, 20, red)
         end
-        draw.text(x + 16, y + 26, "1    " .. (gear.main and "M4 CARBINE" or "EMPTY"), 19, main and white or muted)
-        draw.text(x + 16, y + 51, "2    " .. (gear.sidearm and "P9 PISTOL" or "EMPTY"), 19, view.weapon_slot == "sidearm" and white or muted)
-        draw.text(x + 16, y + 78, gear.armor and "Kevlar equipped" or "No armor", 13, gear.armor and cyan or muted)
+        local primary = catalog and gear.main and catalog[gear.main]
+        local sidearm = catalog and gear.sidearm and catalog[gear.sidearm]
+        local armor = catalog and gear.armor and catalog[gear.armor]
+        local first = primary and primary.name or (gear.main and "M4 Carbine" or "Empty")
+        local second = sidearm and sidearm.name or (gear.sidearm and "P9 Pistol" or "Empty")
+        draw.label(x + 16, y + 26, 168, "1    " .. string.upper(first), 19,
+            primary and primary.rarityColor or (main and white or muted), "left")
+        draw.label(x + 16, y + 51, 168, "2    " .. string.upper(second), 19,
+            sidearm and sidearm.rarityColor or (view.weapon_slot == "sidearm" and white or muted), "left")
+        draw.text(x + 16, y + 78, gear.armor and "Kevlar equipped" or "No armor", 13,
+            armor and armor.rarityColor or (gear.armor and cyan or muted))
     end
     draw.rect(x + 16, y + 59, 164, 1, edge)
     for _, tool in ipairs(ecs.query({"Equipped", "Magazine"})) do
