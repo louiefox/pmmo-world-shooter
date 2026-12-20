@@ -14,7 +14,7 @@ ecs.prefab("m4", {
     presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.128, -0.15, 0.09)},
     persist = {"Magazine", "Optic"},
-    replicate = {"Magazine", "Reload", "Camera", "Rail", "Optic"},
+    replicate = {"Firearm", "Magazine", "Reload", "Camera", "Rail", "Optic"},
 })
 
 ecs.system({"Automatic", "ToolInput"}, function(rifle)

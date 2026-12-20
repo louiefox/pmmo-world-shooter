@@ -12,7 +12,7 @@ ecs.prefab("swift", {
     stats = {damage = "Firearm.damage", range = "Ballistics.range", magazine = "Magazine.capacity"},
     presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.128, -0.15, 0.09)},
-    replicate = {"Magazine", "Reload", "Camera"},
+    replicate = {"Firearm", "Magazine", "Reload", "Camera"},
 })
 
 ecs.prefab("longshot", {
@@ -30,7 +30,7 @@ ecs.prefab("longshot", {
     stats = {damage = "Firearm.damage", range = "Hitscan.range", magazine = "Magazine.capacity"},
     presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.128, -0.15, 0.09)},
-    replicate = {"Magazine", "Reload", "Camera", "Rail", "Optic"},
+    replicate = {"Firearm", "Magazine", "Reload", "Camera", "Rail", "Optic"},
 })
 
 ecs.prefab("hammer", {
@@ -47,7 +47,7 @@ ecs.prefab("hammer", {
     stats = {damage = "Firearm.damage", range = "Hitscan.range", magazine = "Magazine.capacity"},
     presentation = shared.handgun,
     animations = {swap = shared.magazineChange(-0.105, 0.031, -0.23)},
-    replicate = {"Magazine", "Reload", "Camera"},
+    replicate = {"Firearm", "Magazine", "Reload", "Camera"},
 })
 
 ecs.prefab("breach", {
@@ -64,7 +64,7 @@ ecs.prefab("breach", {
     stats = {pellet_damage = "Firearm.damage", range = "Buckshot.range", magazine = "Magazine.capacity"},
     presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.102, -0.134, 0.05)},
-    replicate = {"Magazine", "Reload", "Camera"},
+    replicate = {"Firearm", "Magazine", "Reload", "Camera"},
 })
 
 ecs.prefab("viper", {
@@ -81,7 +81,7 @@ ecs.prefab("viper", {
     stats = {damage = "Firearm.damage", range = "Ballistics.range", magazine = "Magazine.capacity"},
     presentation = shared.handgun,
     animations = {swap = shared.magazineChange(-0.145, 0.039, -0.23)},
-    replicate = {"Magazine", "Reload", "Camera"},
+    replicate = {"Firearm", "Magazine", "Reload", "Camera"},
 })
 
 ecs.prefab("atlas", {
@@ -98,5 +98,5 @@ ecs.prefab("atlas", {
     stats = {damage = "Firearm.damage", range = "Ballistics.range", magazine = "Magazine.capacity"},
     presentation = shared.longGun,
     animations = {swap = shared.magazineChange(-0.093, -0.135, 0)},
-    replicate = {"Magazine", "Reload", "Camera"},
+    replicate = {"Firearm", "Magazine", "Reload", "Camera"},
 })
