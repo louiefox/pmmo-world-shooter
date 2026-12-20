@@ -127,7 +127,8 @@ hook.Add("DrawMenu", "Raid.recover", function(menu)
         local item = loot.items[i]
         local top = y + 48 + (i - start) * 38
         draw.rect(x + 12, top, w - 104, 32, "192437ac")
-        draw.label(x + 22, top + 22, w - 122, item.name, 17, white, "left")
+        local info = view.itemCatalog and view.itemCatalog[item.kind]
+        draw.label(x + 22, top + 22, w - 122, item.name, 17, info and info.rarityColor or white, "left")
         draw.button(item.id, x + w - 84, top, 66, 32, "Take", tile, cyan, true)
     end
     if count == 0 then draw.text(x + 18, y + 76, "EMPTY", 18, cyan) end
