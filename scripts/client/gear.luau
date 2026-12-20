@@ -19,8 +19,7 @@ end)
 
 hook.Add("MenuKey", "Gear.keys", function(menu, key)
     if menu == "recover" then
-        if key == "Tab" then open()
-        elseif key == "F" then ui.edit("take_all", {all = true}) end
+        if key == "Tab" then open() end
     elseif menu == "gear" then
         if key == "Tab" then ui.close()
         elseif key == "R" and held then turned = not turned end
@@ -159,8 +158,13 @@ local function place(target)
     local slot = parts[1]
     if slot == "equip" then slot = view.attachments[held.kind].slot end
     if #parts == 3 or table.find(view.profile.layout.slots, slot) then
-        ui.edit("move", {id = held.id, slot = slot, x = tonumber(parts[2]) or 0,
-            y = tonumber(parts[3]) or 0, rotated = turned})
+        net.start("move")
+        net.writeDouble(held.id)
+        net.writeString(slot)
+        net.writeUInt(tonumber(parts[2]) or 0, 8)
+        net.writeUInt(tonumber(parts[3]) or 0, 8)
+        net.writeBool(turned)
+        net.send()
         held = nil
     end
 end

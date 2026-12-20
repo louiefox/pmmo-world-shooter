@@ -118,12 +118,23 @@ hook.Add("DrawMenu", "Raid.recover", function(menu)
     end
 end)
 
+local function take(id)
+    if not view.storage or view.storage.id <= 0 then return end
+    net.start("loot")
+    net.writeDouble(view.storage.id)
+    net.writeString(id)
+    net.send()
+end
+
+hook.Add("MenuKey", "Loot.takeAll", function(menu, key)
+    if menu == "recover" and key == "F" then take("all") end
+end)
+
 hook.Add("Click", "Raid.recover", function(menu, id)
     if menu ~= "recover" then return end
     local rows = math.clamp(math.floor((view.height - 160) / 38), 1, 10)
     if id == "exit" then ui.close()
     elseif id == "prev" then start = math.max(1, start - rows)
     elseif id == "next" then start += rows
-    elseif id == "all" then ui.edit("take_all", {all = true})
-    else ui.edit("take", {id = id}) end
+    else take(id) end
 end)
