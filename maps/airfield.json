@@ -658,7 +658,6 @@
       "greeting": "Look for rifles in weapons cases. Every deployment includes a P9 if you have no gun.",
       "color": "a06b4f",
       "style": 0,
-      "beard": true,
       "outfit": "fatigues"
     },
     {
@@ -669,7 +668,6 @@
       "greeting": "A patrol pack holds sixteen cells. Stash anything you want to keep safe before deploying.",
       "color": "e4ac83",
       "style": 1,
-      "beard": false,
       "outfit": "fatigues"
     },
     {
@@ -680,7 +678,6 @@
       "greeting": "Check pockets and backpacks for field radios. Trade with other players back at the hub.",
       "color": "bc8460",
       "style": 2,
-      "beard": false,
       "outfit": "fatigues"
     },
     {
@@ -691,7 +688,6 @@
       "greeting": "Blue and orange gate for Gunfight. One player on each side is enough to start. Your gear stays safe there. Amber gate for raids. Hold a green pad for five seconds to extract or lose your gear on death.",
       "color": "f1c2a3",
       "style": 3,
-      "beard": false,
       "outfit": "fatigues"
     }
   ],
