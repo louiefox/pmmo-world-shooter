@@ -144,16 +144,15 @@
     "prefabs/signals.json",
     "prefabs/stores.json",
     "prefabs/timber.json",
-    "ui/manifest.json",
-    "ui/index.html",
-    "ui/style.css",
-    "ui/main.js",
-    "ui/screen.js",
-    "ui/assets/display.ttf",
-    "ui/inventory.js",
-    "ui/inventory.css",
-    "ui/sign.html",
-    "ui/sign.js",
-    "ui/sign.css"
-  ]
+    "fonts/display.ttf"
+  ],
+  "ui": {
+    "surfaces": {
+      "noticeboard": {
+        "width": 960,
+        "height": 288,
+        "interactive": false
+      }
+    }
+  }
 }

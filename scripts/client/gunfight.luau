@@ -86,6 +86,6 @@ end)
 
 hook.Add("Present", "Gunfight.score", function()
     if shooter then
-        ui.send("replay", {killer = shooter.name, victim = victim.name, progress = progress})
+        shared.replay(shooter.name,victim.name,progress)
     end
 end)

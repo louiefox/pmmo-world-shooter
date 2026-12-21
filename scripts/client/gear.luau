@@ -1,6 +1,16 @@
 local pending = nil
 local latest = 0
-local resultEvent = "action.result"
+local handlers, menus = {}, nil
+local function feedback(message)
+    menus.pack.feedback.text = message
+    menus.loot.feedback.text = message
+    if menus.workshop then menus.workshop.feedback.text = message end
+end
+local function request(action, data)
+    if pending then return end
+    data.requestId = latest + 1
+    handlers[action](data)
+end
 
 local function integer(n, max)
     return type(n) == "number" and n >= 0 and n <= max and n % 1 == 0
@@ -9,58 +19,49 @@ end
 local function finish(id, ok, reason)
     if pending ~= id then return end
     pending = nil
-    ui.send(resultEvent, {requestId = id, ok = ok, reason = reason})
+    world.cancel("Gear.timeout")
+    feedback(reason ~= "" and reason or ok and "Confirmed" or "Rejected")
+    if ok then menus.reset() end
 end
 
-local function begin(request, event)
+local function begin(request)
     if type(request) ~= "table" then return false end
     local id = request.requestId
     if not integer(id, 4294967295) or id <= latest or pending then return false end
     pending = id
     latest = id
-    resultEvent = event
+    feedback("Waiting for confirmation...")
+    world.every("Gear.timeout", 5, function()
+        if pending == id then
+            feedback("Refreshing result...")
+            handlers.refresh({requestId=id})
+        end
+    end)
     return true
 end
 
-local revision = 0
 local function snapshot()
-    if not view.menu then return end
-    revision += 1
-    ui.send("inventory", {revision = revision, storage = view.storage, loot = view.loot, profile = view.profile,
-        equipped = view.equipped, pending = pending, data = {panel = view.storage.panel.id}})
+    menus.update()
 end
 
 local function open()
     if view.player.hp <= 0 then return end
-    ui.send("menu", {name = "inventory"})
-    ui.storage()
-    snapshot()
+    ui.openMenu(menus.pack.root)
+    if view.menu == "inventory" then ui.storage() end
 end
-
+menus = ui.inventory({
+    title="LOADOUT", background="#111c24fa", accent="#8ee8cb",
+    request=request, feedback=feedback, open=open,
+})
 hook.Add("Input", "Gear.open", function(key, down)
     if key == "Tab" and down then open() end
 end)
-hook.Add("Loot", "Gear.loot", function()
-    ui.send("menu", {name = "loot"})
-    snapshot()
+hook.Add("Loot", "Gear.loot", function() ui.openMenu(menus.loot.root) end)
+hook.Add("MenuChanged", "Gear.reset", function()
+    menus.reset()
+    if not pending then feedback("") end
 end)
-ui.receive("inventory.open", function()
-    if view.menu == "loot" then open() end
-end)
-ui.receive("menu.close", function()
-    ui.send("menu", {name = ""})
-end)
-hook.Add("Snapshot", "Gear.state", snapshot)
-ui.receive("screen.ready", function()
-    local catalog = {}
-    for kind, item in pairs(view.attachments) do
-        table.insert(catalog, {kind = kind, name = item.name or kind, model = item.model or kind,
-            rarity = item.rarity or "common", width = item.size[1] or 1, height = item.size[2] or 1,
-            slot = item.slot or "", armor = item.armor or 0, rows = item.pack_rows or 0})
-    end
-    ui.send("catalog", catalog)
-    snapshot()
-end)
+hook.Add("Present", "Gear.state", snapshot)
 
 local function findItem(id)
     if view.storage and view.storage.id == 0 then
@@ -70,8 +71,8 @@ local function findItem(id)
     end
 end
 
-ui.receive("inventory.move", function(m)
-    if not begin(m, "inventory.result") then return end
+function handlers.move(m)
+    if not begin(m) then return end
     local item = findItem(m.itemId)
     local slot = m.slot
     local grid = slot == "pack" or slot == "pockets" or (slot == "stash" and view.storage and view.storage.panel)
@@ -90,10 +91,10 @@ ui.receive("inventory.move", function(m)
     net.writeUInt(m.y, 8)
     net.writeBool(m.rotated)
     net.send()
-end)
+end
 
-ui.receive("loot.take", function(r)
-    if not begin(r, "action.result") then return end
+function handlers.loot(r)
+    if not begin(r) then return end
     if view.menu ~= "loot" or not view.loot or not view.storage or view.storage.id <= 0 or type(r.id) ~= "string" then
         finish(r.requestId, false, "Container unavailable")
         return
@@ -111,7 +112,7 @@ ui.receive("loot.take", function(r)
     net.writeDouble(view.storage.id)
     net.writeString(r.id)
     net.send()
-end)
+end
 
 net.receive("actionResult", function()
     local id = net.readUInt(32)
@@ -121,7 +122,7 @@ net.receive("actionResult", function()
     snapshot()
 end)
 
-ui.receive("action.refresh", function(r)
+function handlers.refresh(r)
     if not pending or pending ~= r.requestId then
         snapshot()
         return
@@ -129,4 +130,4 @@ ui.receive("action.refresh", function(r)
     net.start("refreshUI")
     net.writeUInt(pending, 32)
     net.send()
-end)
+end

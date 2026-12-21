@@ -4,13 +4,15 @@ hook.Add("Update", "Raid.hit", function()
     if hit and hit.tick ~= lastHit then
         lastHit = hit.tick
         if not view.hudHidden then
-            ui.send("hit", {head = hit.part == "head", lethal = hit.lethal})
+            shared.hit(hit.part == "head",hit.lethal)
         end
     end
 end)
 
-hook.Add("Present", "Raid.sign", function()
-    for _, entity in ipairs(ecs.query({"Sign", "Display", "Position"})) do
-        ui.send("sign.title", {entityId = entity.id, title = entity.Sign.title})
-    end
+ui.surface("noticeboard",function(root,entityId)
+    local entity = ecs.find(entityId)
+    local title = entity and entity.Sign and entity.Sign.title or "BASE CAMP"
+    root.backgroundColor = title == "GUNFIGHT" and "#381b13" or "#11261e"
+    root.alignItems,root.justifyContent = "center","center"
+    ui.text(root,{text=title,font="display",fontSize=100,color="#fff1cf"})
 end)
