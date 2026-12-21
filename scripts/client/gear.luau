@@ -50,11 +50,13 @@ local function open()
     if view.menu == "inventory" then ui.storage() end
 end
 menus = ui.inventory({
-    title="LOADOUT", background="#111c24fa", accent="#8ee8cb",
+    title="Loadout", background="#0b101ef5", accent="#7eddfc", edge="#405372", tile="#192437", paper="#f4f8ff", stash=true,
     request=request, feedback=feedback, open=open,
 })
 hook.Add("Input", "Gear.open", function(key, down)
     if key == "Tab" and down then open() end
+    if key == "F" and down and view.menu == "loot" then request("loot",{id="all"}) end
+    if key == "R" and down and view.menu == "inventory" then menus.rotate() end
 end)
 hook.Add("Loot", "Gear.loot", function() ui.openMenu(menus.loot.root) end)
 hook.Add("MenuChanged", "Gear.reset", function()
