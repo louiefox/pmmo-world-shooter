@@ -1,10 +1,14 @@
+local design=shared.design
+local kit,c=design.kit,design.colors
+local px,pct=ui.px,ui.percent
 local pending = nil
 local latest = 0
 local handlers, menus = {}, nil
 local function feedback(message)
-    menus.pack.feedback.text = message
-    menus.loot.feedback.text = message
-    if menus.workshop then menus.workshop.feedback.text = message end
+    for _,section in ipairs({menus.pack,menus.loot}) do
+        section.feedback.text=message
+        section.feedback.visible=message~=""
+    end
 end
 local function request(action, data)
     if pending then return end
@@ -44,15 +48,87 @@ local function snapshot()
     menus.update()
 end
 
+-- The weapon thumbnails have transparent padding and a downward tilt.
+-- Level long guns to fit the entire barrel and stock in a single grid row.
+local function iconFrame(data,w,h)
+    if data.slot=="main" then
+        if w>h then return math.min(w*1.06,h*3.5),-0.25 end
+        return w*1.08,0.38
+    end
+    if data.slot=="sidearm" and w>h then return h*1.42,-0.25 end
+    return math.min(w,h)*(data.slot=="backpack" and 1.3 or 1.1),0
+end
 local function open()
     if view.player.hp <= 0 then return end
     ui.openMenu(menus.pack.root)
     if view.menu == "inventory" then ui.storage() end
 end
 menus = ui.inventory({
-    title="Loadout", background="#0b101ef5", accent="#7eddfc", edge="#405372", tile="#192437", paper="#f4f8ff", stash=true,
+    title="LOADOUT", theme=kit, scroll=true, tooltips=true,
+    equipment={main={0,0},sidearm={0,1.5},backpack={0,3},
+        helmet={4,0},shoulders={4,1},armor={4,2},thighs={4,3}},
+    slotIcons={main="slot_primary",sidearm="slot_sidearm",backpack="slot_pack",
+        helmet="slot_helmet",shoulders="slot_shoulders",armor="slot_vest",thighs="slot_thighs"},
+    iconFrame=iconFrame,
+    accent=c.signal, edge=c.edge, tile=c.tile, paper=c.paper, stash=true,
     request=request, feedback=feedback, open=open,
 })
+feedback("")
+local pack=menus.pack
+for _,section in ipairs({pack,menus.loot}) do
+    section.header.flexWrap="nowrap"
+    section.tabs.minWidth=px(0)
+    section.title.color=c.paper
+    section.divider.backgroundGradient=design.gradient(c.signal,c.edge)
+end
+menus.loot.title.text="LOOT"
+local status=kit.text(pack.tabs,{},"caption")
+local inspector=ui.node(pack.body,{visible=false,gap=px(10),flexDirection="column"})
+local name=kit.text(inspector,{color=c.signal},"title")
+local preview=ui.portrait(inspector,{width=pct(100),height=ui.vh(42),maxHeight=px(320),
+    label="Rotate and zoom item",borderRadius=px(4),
+    backgroundGradient={kind="radial",stops={{color="#293e4b"},{color=c.ink}}}})
+local function orbit(yaw,pitch,zoom)
+    preview.yaw,preview.pitch,preview.zoom=yaw%math.tau,math.clamp(pitch,-1.5,1.5),math.clamp(zoom,0.25,4)
+end
+preview.onView=function(v) orbit(v.yaw,v.pitch,v.zoom) end
+local function resetView()
+    local item=menus.selected()
+    local slot=item and view.attachments[item.kind].slot
+    local gun=slot=="main" or slot=="sidearm"
+    local yaw=gun and 1.27 or slot=="backpack" and math.pi+0.4 or 0.4
+    local zoom=gun and math.clamp(view.width/630,1,1.7) or 1.25
+    orbit(yaw,0.15,zoom)
+end
+local function inspect(item)
+    inspector.visible,pack.content.visible=item~=nil,item==nil
+    if item then
+        local info=view.attachments[item.kind]
+        name.text,preview.model=info.name or item.kind,info.model
+        resetView()
+    end
+end
+local look=menus.button(pack.actions,"Inspect",function()
+    local item=menus.selected()
+    if item and view.attachments[item.kind].model then inspect(item) end
+end)
+local tools=menus.row(inspector)
+menus.button(tools,"Back",function() inspect(nil) end)
+menus.button(tools,"Rotate",function() orbit(preview.yaw+math.pi/4,preview.pitch,preview.zoom) end)
+menus.button(tools,"Zoom in",function() orbit(preview.yaw,preview.pitch,preview.zoom*1.25) end)
+menus.button(tools,"Zoom out",function() orbit(preview.yaw,preview.pitch,preview.zoom/1.25) end)
+menus.button(tools,"Reset",resetView)
+pack.root.onBack=function()
+    if inspector.visible then inspect(nil) else ui.closeMenu(pack.root) end
+end
+hook.Add("Present","Gear.inspect",function()
+    if view.menu~="inventory" then return end
+    local item=menus.selected()
+    look.visible=item~=nil and view.attachments[item.kind].model~=nil
+    if inspector.visible and not item then inspect(nil) end
+    status.visible=view.width>=500
+    status.text=view.data.deployed and "PINE RIDGE" or view.data.weapon and "GUNFIGHT" or "BASE CAMP"
+end)
 hook.Add("Input", "Gear.open", function(key, down)
     if key == "Tab" and down then open() end
     if key == "F" and down and view.menu == "loot" then request("loot",{id="all"}) end
@@ -60,6 +136,7 @@ hook.Add("Input", "Gear.open", function(key, down)
 end)
 hook.Add("Loot", "Gear.loot", function() ui.openMenu(menus.loot.root) end)
 hook.Add("MenuChanged", "Gear.reset", function()
+    inspect(nil)
     menus.reset()
     if not pending then feedback("") end
 end)

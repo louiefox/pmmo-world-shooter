@@ -1,151 +1,166 @@
 local px,pct=ui.px,ui.percent
-local ink,accent,paper,muted="#0b101ef5","#7eddfc","#f4f8ff","#b9c8de"
+local style=shared.design
+local kit,c,row=style.kit,style.colors,style.row
 local root=ui.node(ui.hud(),{width=pct(100),height=pct(100)})
-local function panel(parent,width,stripe)
-    local p=ui.node(parent,{positionType="absolute",flexDirection="column",width=px(width),maxWidth=pct(94),
-        padding=px(15),gap=px(4),backgroundColor=ink,borderWidth=px(1),borderColor="#405372"})
-    ui.node(p,{positionType="absolute",top=px(0),left=px(0),width=px(3),height=pct(100),backgroundColor=stripe or "#ff5269"})
-    return p
+local function plate(width)
+    return kit.node(root,{
+        positionType="absolute",bottom=px(16),width=px(width),flexDirection="column",
+        paddingX=px(14),paddingY=px(10),gap=px(7),
+    },"plate")
 end
-local function text(parent,size,color)
-    return ui.text(parent,{fontSize=size,color=color or paper,font=size>=18 and "display" or nil})
+local vitals=plate(230)
+vitals.left=px(16)
+local health=row(vitals,8)
+local cross=style.icon(health,"medic",19,c.signal)
+local life=kit.text(health,{},"number")
+local maxLife=kit.text(health,{color=c.muted})
+local hp=kit.meter(vitals,{width=pct(100),height=px(8),segments=10,segmentGap=px(2),label="Health"})
+local armour=row(vitals,8)
+armour.flexWrap="wrap"
+local pieces={}
+for _,part in ipairs({{"helmet","HEAD"},{"armor","VEST"},{"shoulders","ARMS"},{"thighs","THIGHS"}}) do
+    pieces[part[1]]=kit.text(armour,{text=part[2],fontSize=10,letterSpacing=px(0.4)},"caption")
 end
-local function bar(parent)
-    return ui.meter(parent,{height=px(8),width=pct(100),color=accent,backgroundColor="#405372"})
+
+local gun=plate(252)
+gun.right=px(16)
+local magazine=row(gun,7)
+local rounds=style.icon(magazine,"rounds",20,c.signal)
+local ammo=kit.text(magazine,{},"number")
+local capacity=kit.text(magazine,{color=c.muted,flexGrow=1})
+local reload=row(magazine,6)
+style.key(reload,"R")
+local reloadText=kit.text(reload,{text="RELOAD"},"caption")
+local bar=kit.meter(gun,{width=pct(100),height=px(6),segmentGap=px(2),transition=0.06,label="Magazine"})
+local loading=kit.text(gun,{text="RELOADING",color=c.amber},"caption")
+local weapons={}
+for i,slot in ipairs({"main","sidearm"}) do
+    local box=row(gun,8)
+    local number=style.key(box,tostring(i))
+    local name=kit.text(box,{flexGrow=1})
+    local active=ui.node(box,{width=px(6),height=px(6),backgroundColor=c.signal,rotate=math.pi/4})
+    weapons[slot]={box=box,number=number,name=name,active=active}
 end
-local score=panel(root,440)
-score.left,score.translateX,score.top=pct(50),pct(-50),px(16)
-local title=text(score,22)
-local teams=ui.node(score,{justifyContent="spaceBetween"})
-local blue,clock,orange=text(teams,22,"#54bbff"),text(teams,22),text(teams,22,"#ff8354")
-local hint=text(score,13,muted)
-local extract=bar(score)
-local compass=ui.node(score,{positionType="absolute",right=px(16),top=px(12),width=px(46),height=px(46),
-    borderRadius=px(23),borderWidth=px(2),borderColor="#405372"})
-ui.node(compass,{positionType="absolute",top=px(4),left=px(20),width=px(2),height=px(10),backgroundColor=paper})
-local bearing=ui.node(compass,{positionType="absolute",width=px(8),height=px(8),borderRadius=px(4),backgroundColor="#62f8bd"})
-local vitals=panel(root,220)
-vitals.left,vitals.bottom,vitals.maxWidth=px(16),px(16),pct(40)
-local health=text(vitals,22)
-local hp=bar(vitals)
-local gun=panel(root,230,accent)
-gun.right,gun.bottom,gun.maxWidth=px(16),px(16),pct(48)
-local ammo=text(gun,28)
-local rounds=bar(gun)
-local optic=text(gun,13,muted)
-local weapons={main=text(gun,22),sidearm=text(gun,22)}
-local armour=text(gun,13,muted)
-local function center(size)
+local matchWeapon=kit.text(gun,{color=c.signal})
+local controls=row(gun,8)
+controls.flexWrap="wrap"
+local optic=row(controls,5)
+style.key(optic,"H")
+local scopeAction=kit.text(optic,{fontSize=12,color=c.muted})
+local leave=row(controls,5)
+style.key(leave,"X")
+kit.text(leave,{text="Leave match",fontSize=12,color=c.muted})
+
+local function centered(size)
     return ui.node(root,{positionType="absolute",left=pct(50),top=pct(50),translateX=pct(-50),translateY=pct(-50),
         width=px(size),height=px(size)})
 end
-local aim=center(6)
-aim.backgroundColor,aim.borderRadius=accent,px(3)
-local function reticle(size,thickness,arms)
-    local box=center(size)
+local aim=centered(6)
+aim.backgroundColor,aim.borderRadius=c.signal,px(3)
+aim.borderColor,aim.borderWidth=c.ink,px(1)
+local function reticle(size,arms,width)
+    local box=centered(size)
     local lines={}
-    for i=1,arms do
-        local vertical=i>2
-        local arm=ui.node(box,{positionType="absolute",backgroundColor=accent})
-        local mid=px((size-thickness)/2)
-        local edge=px((i==1 or i==4) and 0 or size*0.7)
-        arm.width,arm.height=vertical and px(thickness) or pct(30),vertical and pct(30) or px(thickness)
-        arm.left,arm.top=vertical and mid or edge,vertical and edge or mid
-        table.insert(lines,arm)
+    for i,points in ipairs(arms) do
+        lines[i]=ui.shape(box,{shape="line",positionType="absolute",width=pct(100),height=pct(100),
+            points=points,strokeWidth=px(width),strokeColor=c.paper})
     end
     return box,lines
 end
-local scope=reticle(58,2,3)
-local hit,hitLines=reticle(36,3,4)
-hit.rotate=math.pi/4
-local function callout()
-    return ui.text(root,{positionType="absolute",left=pct(50),translateX=pct(-50),maxWidth=pct(90),
-        fontSize=14,padding=px(10),color=accent,backgroundColor=ink})
-end
-local message,prompt=callout(),callout()
+local scope=reticle(58,{
+    {{0,0.5},{0.32,0.5}},{{0.68,0.5},{1,0.5}},{{0.5,0.68},{0.5,1}},
+},2)
+local hit,hitLines=reticle(32,{
+    {{0,0},{0.28,0.28}},{{1,0},{0.72,0.28}},{{0,1},{0.28,0.72}},{{1,1},{0.72,0.72}},
+},3)
 local untilHit=0
 function shared.hit(head,lethal)
-    for _,line in ipairs(hitLines) do line.backgroundColor=lethal and "#ff5269" or head and "#ffcd58" or "#ffffff" end
+    local tint=lethal and c.danger or head and c.amber or c.paper
+    for _,line in ipairs(hitLines) do line.strokeColor=tint end
     untilHit=world.time()+(lethal and 0.36 or 0.22)
+    ui.animate({target=hit,frames={
+        {time=0,props={scale=1.35,opacity=1}},
+        {time=0.09,props={scale=1,opacity=1}},
+        {time=lethal and 0.36 or 0.22,props={scale=1,opacity=0}},
+    }})
 end
-local replay=panel(ui.hud(),440)
-replay.left,replay.translateX,replay.bottom=pct(50),pct(-50),px(16)
-text(replay,14).text="KILL CAM"
-local timeline=bar(replay)
-local versus=text(replay,22)
-function shared.replay(killer,victim,progress)
-    versus.text=killer.."   /   "..victim
-    timeline.value=progress
+
+local alerts=ui.node(root,{positionType="absolute",left=pct(50),translateX=pct(-50),
+    flexDirection="column",alignItems="center",gap=px(6)})
+local function callout()
+    return kit.node(alerts,{maxWidth=pct(100),paddingX=px(12),paddingY=px(7),gap=px(8),alignItems="center"},"plate")
 end
+local notice=callout()
+local message=kit.text(notice,{color=c.signal,textAlign="center"})
+local hint=callout()
+style.key(hint,"F")
+local prompt=kit.text(hint,{})
+
 hook.Add("Present","Raid.hud",function()
-    local h,d,tool=view.hud,view.data,view.tool
     root.visible=not view.hudHidden and not view.menu
-    replay.visible=view.hudHidden==true and not view.menu
     if not root.visible then return end
+    local h,d,tool=view.hud,view.data,view.tool
     local narrow=view.width<600
-    message.bottom,prompt.bottom=narrow and pct(54) or px(154),narrow and pct(42) or px(105)
-    health.text="HP   "..h.hp.." / "..h.maxHp
+    local inset=narrow and 9 or 16
+    local available=(view.width-inset*3)/2
+    gun.right,vitals.left=px(inset),px(inset)
+    gun.maxWidth,vitals.maxWidth=px(available),px(available)
+    gun.paddingX,vitals.paddingX=px(narrow and 9 or 14),px(narrow and 9 or 14)
+    life.fontSize,ammo.fontSize=narrow and 24 or 32,narrow and 24 or 32
+    life.text,maxLife.text=tostring(h.hp),"/ "..h.maxHp
     hp.value,hp.maximum=h.hp,math.max(h.maxHp,1)
-    hp.color=h.hp<h.maxHp*0.3 and "#ff5269" or accent
+    local low=h.hp<=h.maxHp*0.3
+    local tint=low and c.danger or c.signal
+    hp.color,cross.color,life.color=tint,tint,low and c.danger or c.paper
+    local worn=false
+    for slot,label in pairs(pieces) do
+        label.visible=not d.weapon and view.equipped[slot]~=nil
+        if label.visible then worn=true end
+    end
+    armour.visible=worn
     aim.visible=h.aiming==true and h.hp>0
-    scope.visible=tool.Camera~=nil
+    scope.visible=tool.Camera~=nil and h.hp>0
     hit.visible=world.time()<untilHit
-    message.text=h.notice or h.reward or h.updated or ""
-    message.visible=message.text~=""
-    prompt.visible=h.interaction~=nil and h.interaction~=""
-    if prompt.visible then prompt.text="[F]   "..h.interaction end
-    local a=tool.Magazine
-    ammo.visible,rounds.visible=a~=nil,a~=nil
-    if a then
-        ammo.text=tool.Reload and "RELOADING" or a.rounds.." / "..a.capacity.."   [R]"
-        ammo.color=a.rounds<=a.capacity/4 and "#ff5269" or paper
-        rounds.value,rounds.maximum=a.rounds,math.max(1,a.capacity)
+
+    local mag=tool.Magazine
+    magazine.visible,bar.visible=mag~=nil,mag~=nil
+    loading.visible=mag~=nil and tool.Reload~=nil
+    if mag then
+        local ammoColor=tool.Reload and c.amber or mag.rounds<=mag.capacity/4 and c.danger or c.signal
+        ammo.text,capacity.text=tostring(mag.rounds),"/ "..mag.capacity
+        ammo.color,rounds.color,bar.color=ammoColor,ammoColor,ammoColor
+        reload.visible=not tool.Reload
+        reloadText.visible=not narrow
+        rounds.visible=view.width>=400
+        bar.value,bar.maximum=mag.rounds,math.max(1,mag.capacity)
+        bar.segments=math.clamp(mag.capacity,1,narrow and 12 or 36)
     end
-    optic.visible=tool.Rail~=nil
-    optic.text=tool.Optic and "[H] Stow scope" or "[H] Fit scope"
-    for slot,label in pairs(weapons) do
-        local info=view.attachments[view.equipped[slot]]
-        label.text=d.weapon and (slot=="main" and d.weapon or "[X] Leave match")
-            or (slot=="main" and "1   " or "2   ")..(info and info.name or "Empty")
-        label.color=slot==view.activeSlot and accent or paper
-        label.fontSize=narrow and 16 or 22
-    end
-    local worn={}
-    for _,pair in ipairs({{"helmet","HEAD"},{"armor","VEST"},{"shoulders","ARMS"},{"thighs","THIGHS"}}) do
-        if view.equipped[pair[1]] then table.insert(worn,pair[2]) end
-    end
-    armour.visible,armour.text=not d.weapon and #worn>0,table.concat(worn,"   ")
-    local heading,detail="BASE CAMP","Tab   Gear & stash    /    Gunfight left    /    Raid ahead"
-    score.visible=d.game~=nil or d.deployed~=nil
-    local gate=d.game=="gate"
-    teams.visible=d.game~=nil and not (gate and d.round~=nil)
-    blue.text=gate and "[B] BLUE   "..(d.blue or 0) or (d.blue or 0).."   "..(d.blueAlive or 0).." alive"
-    orange.text=gate and "[O] ORANGE   "..(d.orange or 0) or (d.orangeAlive or 0).." alive   "..(d.orange or 0)
-    clock.text=not gate and d.seconds and d.seconds.."s" or ""
-    extract.visible=d.progress~=nil
-    extract.value=d.progress or 0
-    compass.visible=false
-    if d.game=="gate" then
-        heading="GUNFIGHT   /   BEST OF "..shared.ROUNDS
-        detail=d.round and "Round "..d.round.." in progress" or d.open and "Close inventory to join"
-            or (d.team or "[B] Blue    [O] Orange").."    "..(d.seconds and "Starting in "..d.seconds.." s" or "Waiting for opponent")
-    elseif d.game then
-        heading="ROUND "..d.round.." / "..shared.ROUNDS.."    ".."TEAM "..d.team
-        detail=d.status.."   /   "..(d.game=="break" and "Next  "..d.nextWeapon or d.game=="result" and "To camp" or "Time limit counts lives, then HP")
-    elseif d.lost then heading,detail="RAID LOST","Returning to base camp"
-    elseif d.waiting then heading,detail="DEPLOYMENT","Close inventory to deploy"
-    elseif d.deployed then
-        heading,detail="PINE RIDGE   /   PvPvE","Searching for extraction"
-        if d.remaining then heading,detail="EXTRACTING   "..d.remaining.." s","Stay inside the green lines with inventory closed"
-        elseif d.distance then
-            compass.visible=true
-            local k=17/math.max(1,d.distance)
-            local c,s=math.cos(view.yaw),math.sin(view.yaw)
-            bearing.left,bearing.top=px(17+k*(d.dx*c-d.dz*s)),px(17+k*(d.dx*s+d.dz*c))
-            detail="Extract   "..d.distance.." m    /    Hold for "..shared.HOLD.." s"
+    for slot,weapon in pairs(weapons) do
+        weapon.box.visible=not d.weapon
+        if weapon.box.visible then
+            local info=view.attachments[view.equipped[slot]]
+            local active=slot==view.activeSlot
+            weapon.active.visible=active
+            weapon.name.text=info and info.name or "Empty"
+            weapon.name.color=active and c.signal or c.muted
+            weapon.number.color=weapon.name.color
         end
-    elseif d.queued then detail="Gunfight   "..d.queued.." queued" end
-    hint.maxWidth=compass.visible and pct(78) or pct(100)
-    title.text,hint.text=heading,detail
+    end
+    matchWeapon.visible=d.weapon~=nil
+    matchWeapon.text=d.weapon or ""
+    controls.visible=tool.Rail~=nil or d.weapon~=nil
+    optic.visible=tool.Rail~=nil
+    scopeAction.text=tool.Optic and "Stow scope" or "Fit scope"
+    leave.visible=d.weapon~=nil
+
+    local between=view.width>=850
+    local short=not between and view.height<520
+    alerts.left,alerts.translateX=short and px(inset) or pct(50),short and px(0) or pct(-50)
+    alerts.alignItems=short and "start" or "center"
+    alerts.width=px(between and math.min(430,view.width-550) or short and available or view.width-2*inset)
+    alerts.bottom=px(between and 26 or short and 128 or 184)
+    message.text=h.notice or h.reward or h.updated or ""
+    notice.visible=message.text~=""
+    hint.visible=h.interaction~=nil and h.interaction~=""
+    if hint.visible then prompt.text=h.interaction end
 end)
-ui.overlay({ink=ink,accent=accent,paper=paper,font="display"})
