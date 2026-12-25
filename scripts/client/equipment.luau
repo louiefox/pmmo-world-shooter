@@ -67,10 +67,12 @@ function shared.buildEquipment(request,open)
     end
     local function reset()
         picked,rotated,hover=nil,false,nil
+        input.touch("R")
     end
     local function select(item,x,y)
         picked,rotated=item.id,item.rotated==true
         grabX,grabY=x and x-item.x or 0,y and y-item.y or 0
+        input.touch("R","Rotate")
     end
     local function dimensions(item,r)
         local size=info(item).size or {1,1}
@@ -299,13 +301,14 @@ function shared.buildEquipment(request,open)
         grid(stash,stashCols,panel and panel.height or 0,cell,entries)
         local item=find(picked)
         if picked and not item then reset() end
-        clear.visible,turn.visible=item~=nil,item~=nil
+        clear.visible,turn.visible=item~=nil,item~=nil and not view.touch
         equip.visible=item~=nil and info(item).slot~=nil and info(item).slot~=item.slot
         if item then
             local w,h=dimensions(item,rotated)
             selected.text="Selected   "..w.." × "..h
         else
             selected.text=store.locked and "Storage locked"
+                or view.touch and "Tap or drag an item"
                 or "Select or drag an item   ·   R to rotate   ·   Esc to close"
         end
     end

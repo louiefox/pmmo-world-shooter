@@ -62,7 +62,8 @@ local function mission(d)
     else
         title.text="BASE CAMP"
         badge=d.queued and d.queued.." QUEUED" or ""
-        description.text=view.width<410 and "Tab  Gear & stash\nGunfight left    /    Raid ahead"
+        description.text=view.touch and "Gunfight left    /    Raid ahead"
+            or view.width<410 and "Tab  Gear & stash\nGunfight left    /    Raid ahead"
             or "Tab  Gear & stash     /     Gunfight left     /     Raid ahead"
     end
     tag.text,tag.color,tag.visible=badge,tint,badge~=""
@@ -85,7 +86,7 @@ local function side(label,color,reverse)
         team.letterSpacing=px(small and 0 or 1.4)
         panel.padding,panel.gap=px(small and 6 or 10),px(small and 4 or 8)
         points.fontSize=small and 24 or 32
-        info.text=gate and (selected and "Joined" or "["..string.sub(label,1,1).."] Join") or (alive or 0).." alive"
+        info.text=gate and (selected and "Joined" or (view.touch and "" or "["..string.sub(label,1,1).."] ").."Join") or (alive or 0).." alive"
     end
 end
 local blue=side("BLUE",c.blue,false)
@@ -97,7 +98,9 @@ local status=kit.text(board,{fontSize=13,marginX=px(8),marginY=px(7),textAlign="
 local function gunfight(d)
     local gate=d.game=="gate"
     local inProgress=gate and (d.round or 0)>0
-    local small=view.width<450
+    local short=view.touch~=nil and view.height<360
+    local small=view.width<450 or short
+    status.marginY=px(short and 2 or 7)
     scores.visible=not inProgress
     blue(d.blue,d.blueAlive,gate,d.team=="Blue",small)
     orange(d.orange,d.orangeAlive,gate,d.team=="Orange",small)
@@ -117,6 +120,7 @@ local function gunfight(d)
     end
 end
 
+local top={objective,board}
 local replay=banner(420)
 replay.top,replay.translateY=pct(100),pct(-100)
 replay.marginTop=px(-16)
@@ -133,11 +137,21 @@ end
 hook.Add("Present","Raid.score",function()
     local d=view.data
     local visible=not view.hudHidden and not view.menu
+    -- Fit beside the touch buttons in the top corner, or drop below them.
+    local corner=view.touch and view.touch.topLeft
+    local room=corner and view.width-2*(corner.width+8) or 0
+    for _,frame in ipairs(top) do
+        frame.top=px(corner and (room<300 and corner.height+8 or 8) or 16)
+        frame.maxWidth=room>=300 and px(room) or pct(94)
+    end
     replay.visible=view.hudHidden==true and not view.menu
     objective.visible=visible and not d.game and d.deployed~=nil
     board.visible=visible and d.game~=nil
     if objective.visible then mission(d) end
     if board.visible then gunfight(d) end
+    local joining=d.game=="gate" and (d.round or 0)==0
+    input.touch("B",joining and "Blue" or nil)
+    input.touch("O",joining and "Orange" or nil)
 end)
 ui.overlay({ink=c.ink,accent=c.signal,paper=c.paper,emblem="squad",font="display"})
 

@@ -47,6 +47,6 @@ local function icon(parent,name,size,color)
 end
 local function key(parent,caption)
     local box=ui.node(parent,{paddingX=px(6),paddingY=px(2),backgroundColor="#344550",borderRadius=px(3)})
-    return kit.text(box,{text=caption,fontSize=12})
+    return kit.text(box,{text=caption,fontSize=12}),box
 end
 shared.design={kit=kit,colors=c,gradient=gradient,row=row,icon=icon,key=key}

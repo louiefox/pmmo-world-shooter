@@ -36,10 +36,10 @@ local loading=kit.text(gun,{text="RELOADING",color=c.amber},"caption")
 local weapons={}
 for i,slot in ipairs({"main","sidearm"}) do
     local box=row(gun,8)
-    local number=style.key(box,tostring(i))
+    local number,cap=style.key(box,tostring(i))
     local name=kit.text(box,{flexGrow=1})
     local active=ui.node(box,{width=px(6),height=px(6),backgroundColor=c.signal,rotate=math.pi/4})
-    weapons[slot]={box=box,number=number,name=name,active=active}
+    weapons[slot]={box=box,number=number,cap=cap,name=name,active=active}
 end
 local matchWeapon=kit.text(gun,{color=c.signal})
 local controls=row(gun,8)
@@ -93,7 +93,7 @@ end
 local notice=callout()
 local message=kit.text(notice,{color=c.signal,textAlign="center"})
 local hint=callout()
-style.key(hint,"F")
+local use=style.key(hint,"F")
 local prompt=kit.text(hint,{})
 
 hook.Add("Present","Raid.hud",function()
@@ -103,8 +103,36 @@ hook.Add("Present","Raid.hud",function()
     local narrow=view.width<600
     local inset=narrow and 9 or 16
     local available=(view.width-inset*3)/2
-    gun.right,vitals.left=px(inset),px(inset)
+    local touch=view.touch
+    -- Thumb controls fill the lower corners, so share the space between them or sit on top of them.
+    local gap=touch and view.width-touch.bottomLeft.width-touch.bottomRight.width or 0
+    local between=gap>=400
+    local above=touch and not between
+    local cramped=above and view.height<360
+    if touch then
+        narrow=true
+        available=between and (gap-inset*3)/2 or math.min(available,190)
+    end
+    vitals.left=px(between and touch.bottomLeft.width+inset or inset)
+    gun.right=px(between and touch.bottomRight.width+inset or inset)
+    local floor=above and touch.bottomLeft.height
+    -- On a narrow screen the panel reaches over the buttons on the right.
+    if above and inset+available>view.width-touch.bottomRight.width then
+        floor=math.max(floor,touch.bottomRight.height)
+    end
+    vitals.bottom=px(above and floor+8 or touch and inset or 16)
+    gun.bottom=px(above and touch.bottomRight.height+8 or touch and inset or 16)
     gun.maxWidth,vitals.maxWidth=px(available),px(available)
+    local corner=cramped and touch.bottomRight.height>200
+    if corner then
+        -- Extra touch buttons leave no room above them, so use the corner beside the banner.
+        gun.bottom,gun.maxWidth=px(view.height-54),px(touch.topLeft.width-inset)
+    end
+    local both=not d.weapon and view.equipped.main and view.equipped.sidearm
+    input.touch("1",both and "Main" or nil)
+    input.touch("2",both and "Side" or nil)
+    input.touch("H",tool.Rail and "Scope" or nil)
+    input.touch("X",d.weapon and "Leave" or nil)
     gun.paddingX,vitals.paddingX=px(narrow and 9 or 14),px(narrow and 9 or 14)
     life.fontSize,ammo.fontSize=narrow and 24 or 32,narrow and 24 or 32
     life.text,maxLife.text=tostring(h.hp),"/ "..h.maxHp
@@ -123,24 +151,25 @@ hook.Add("Present","Raid.hud",function()
     hit.visible=world.time()<untilHit
 
     local mag=tool.Magazine
-    magazine.visible,bar.visible=mag~=nil,mag~=nil
+    magazine.visible,bar.visible=mag~=nil,mag~=nil and not cramped
     loading.visible=mag~=nil and tool.Reload~=nil
     if mag then
         local ammoColor=tool.Reload and c.amber or mag.rounds<=mag.capacity/4 and c.danger or c.signal
         ammo.text,capacity.text=tostring(mag.rounds),"/ "..mag.capacity
         ammo.color,rounds.color,bar.color=ammoColor,ammoColor,ammoColor
-        reload.visible=not tool.Reload
+        reload.visible=not tool.Reload and not touch
         reloadText.visible=not narrow
-        rounds.visible=view.width>=400
+        rounds.visible=view.width>=400 and not corner
         bar.value,bar.maximum=mag.rounds,math.max(1,mag.capacity)
         bar.segments=math.clamp(mag.capacity,1,narrow and 12 or 36)
     end
     for slot,weapon in pairs(weapons) do
-        weapon.box.visible=not d.weapon
+        weapon.box.visible=not d.weapon and (not touch or slot==view.activeSlot and not cramped)
         if weapon.box.visible then
             local info=view.attachments[view.equipped[slot]]
             local active=slot==view.activeSlot
             weapon.active.visible=active
+            weapon.cap.visible=not touch
             weapon.name.text=info and info.name or "Empty"
             weapon.name.color=active and c.signal or c.muted
             weapon.number.color=weapon.name.color
@@ -148,17 +177,29 @@ hook.Add("Present","Raid.hud",function()
     end
     matchWeapon.visible=d.weapon~=nil
     matchWeapon.text=d.weapon or ""
-    controls.visible=tool.Rail~=nil or d.weapon~=nil
+    controls.visible=not touch and (tool.Rail~=nil or d.weapon~=nil)
     optic.visible=tool.Rail~=nil
     scopeAction.text=tool.Optic and "Stow scope" or "Fit scope"
     leave.visible=d.weapon~=nil
 
-    local between=view.width>=850
-    local short=not between and view.height<520
+    use.text=touch and "Use" or "F"
+    local wide=view.width>=850
+    local short=not wide and view.height<520
     alerts.left,alerts.translateX=short and px(inset) or pct(50),short and px(0) or pct(-50)
     alerts.alignItems=short and "start" or "center"
-    alerts.width=px(between and math.min(430,view.width-550) or short and available or view.width-2*inset)
-    alerts.bottom=px(between and 26 or short and 128 or 184)
+    alerts.width=px(wide and math.min(430,view.width-550) or short and available or view.width-2*inset)
+    alerts.bottom=px(wide and 26 or short and 128 or 184)
+    if touch then
+        -- A short screen has no room above the panels, but leaves the gap between the thumbs free.
+        local low=above and gap>=150
+        alerts.alignItems,alerts.translateX="center",pct(-50)
+        alerts.left=gap>=150 and px(touch.bottomLeft.width+gap/2) or pct(50)
+        alerts.width=px(gap>=150 and gap-inset*2 or view.width-inset*2)
+        local rise=touch.bottomRight.height+96
+        -- Keep the middle of the screen clear for aiming.
+        if rise>view.height/2-60 then rise=view.height/2+20 end
+        alerts.bottom=px(low and inset or between and 92 or rise)
+    end
     message.text=h.notice or h.reward or h.updated or ""
     notice.visible=message.text~=""
     hint.visible=h.interaction~=nil and h.interaction~=""
