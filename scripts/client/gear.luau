@@ -48,40 +48,14 @@ local function snapshot()
     menus.update()
 end
 
--- The weapon thumbnails have transparent padding and a downward tilt.
--- Level long guns to fit the entire barrel and stock in a single grid row.
-local function iconFrame(data,w,h)
-    if data.slot=="main" then
-        if w>h then return math.min(w*1.06,h*3.5),-0.25 end
-        return w*1.08,0.38
-    end
-    if data.slot=="sidearm" and w>h then return h*1.42,-0.25 end
-    return math.min(w,h)*(data.slot=="backpack" and 1.3 or 1.1),0
-end
 local function open()
     if view.player.hp <= 0 then return end
-    ui.openMenu(menus.pack.root)
+    ui.openMenu(menus.pack.root,{"R"})
     if view.menu == "inventory" then ui.storage() end
 end
-menus = ui.inventory({
-    title="LOADOUT", theme=kit, scroll=true, tooltips=true,
-    equipment={main={0,0},sidearm={0,1.5},backpack={0,3},
-        helmet={4,0},shoulders={4,1},armor={4,2},thighs={4,3}},
-    slotIcons={main="slot_primary",sidearm="slot_sidearm",backpack="slot_pack",
-        helmet="slot_helmet",shoulders="slot_shoulders",armor="slot_vest",thighs="slot_thighs"},
-    iconFrame=iconFrame,
-    accent=c.signal, edge=c.edge, tile=c.tile, paper=c.paper, stash=true,
-    request=request, feedback=feedback, open=open,
-})
+menus = shared.buildEquipment(request,open)
 feedback("")
 local pack=menus.pack
-for _,section in ipairs({pack,menus.loot}) do
-    section.header.flexWrap="nowrap"
-    section.tabs.minWidth=px(0)
-    section.title.color=c.paper
-    section.divider.backgroundGradient=design.gradient(c.signal,c.edge)
-end
-menus.loot.title.text="LOOT"
 local status=kit.text(pack.tabs,{},"caption")
 local inspector=ui.node(pack.body,{visible=false,gap=px(10),flexDirection="column"})
 local name=kit.text(inspector,{color=c.signal},"title")
@@ -134,7 +108,7 @@ hook.Add("Input", "Gear.open", function(key, down)
     if key == "F" and down and view.menu == "loot" then request("loot",{id="all"}) end
     if key == "R" and down and view.menu == "inventory" then menus.rotate() end
 end)
-hook.Add("Loot", "Gear.loot", function() ui.openMenu(menus.loot.root) end)
+hook.Add("Loot", "Gear.loot", function(container) menus.openLoot(container) end)
 hook.Add("MenuChanged", "Gear.reset", function()
     inspect(nil)
     menus.reset()
@@ -174,13 +148,14 @@ end
 
 function handlers.loot(r)
     if not begin(r) then return end
-    if view.menu ~= "loot" or not view.loot or not view.storage or view.storage.id <= 0 or type(r.id) ~= "string" then
+    local items = view.storage and view.storage.external
+    if view.menu ~= "loot" or not items or type(r.id) ~= "string" then
         finish(r.requestId, false, "Container unavailable")
         return
     end
     local found = r.id == "all"
-    for _, item in ipairs(view.loot.entries) do
-        if item.id == r.id then found = true end
+    for _, item in ipairs(items) do
+        if tostring(item.id) == r.id then found = true end
     end
     if not found then
         finish(r.requestId, false, "Container unavailable")

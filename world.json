@@ -63,6 +63,7 @@
     "scripts/shared/rules.luau",
     "scripts/client/design.luau",
     "scripts/client/hud.luau",
+    "scripts/client/equipment.luau",
     "scripts/client/gear.luau",
     "scripts/client/scoreboard.luau",
     "scripts/client/gunfight.luau",
